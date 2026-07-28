@@ -31,12 +31,12 @@ function Monolith() {
   });
 
   return (
-    <group ref={group}>
+    <group ref={group} position={[1.9, 0.2, 0]} scale={0.9}>
       <mesh castShadow>
         <icosahedronGeometry args={[1.55, 0]} />
         <meshPhysicalMaterial
-          color="#0f3d31"
-          roughness={0.08}
+          color="#1c6b52"
+          roughness={0.06}
           metalness={0.2}
           transmission={0.92}
           thickness={2.4}
@@ -76,7 +76,7 @@ function ScrollDrift() {
   useFrame(() => {
     const y = typeof window === "undefined" ? 0 : window.scrollY;
     const progress = Math.min(y / 1400, 1);
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, 6 + progress * 2.6, 0.06);
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, 7 + progress * 2.6, 0.06);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, progress * 1.1, 0.06);
     camera.lookAt(0, 0, 0);
   });
@@ -95,7 +95,7 @@ export default function Scene() {
   return (
     <Canvas
       dpr={[1, compact ? 1.5 : 2]}
-      camera={{ position: [0, 0, 6], fov: 42 }}
+      camera={{ position: [0, 0, 7], fov: 40 }}
       gl={{ antialias: true, alpha: true }}
     >
       <color attach="background" args={["#04140f"]} />
