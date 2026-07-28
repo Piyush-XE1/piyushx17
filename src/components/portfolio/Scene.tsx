@@ -31,7 +31,7 @@ function Monolith() {
   });
 
   return (
-    <group ref={group} position={[1.9, 0.2, 0]} scale={0.9}>
+    <group ref={group} position={[1.75, 0.15, 0]} scale={0.72}>
       <mesh castShadow>
         <icosahedronGeometry args={[1.55, 0]} />
         <meshPhysicalMaterial
