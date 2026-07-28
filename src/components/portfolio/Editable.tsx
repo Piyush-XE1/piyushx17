@@ -21,8 +21,10 @@ export function EditableText({
   const { editing, update } = useEditor();
 
   if (!editing) {
-    return <Tag className={className}>{value}</Tag>;
+    const Cmp = Tag as ElementType<{ className?: string; children?: React.ReactNode }>;
+    return <Cmp className={className}>{value}</Cmp>;
   }
+
 
   const shared =
     "w-full bg-primary/5 outline-none ring-1 ring-primary/30 focus:ring-primary/70 rounded-sm px-2 py-1 transition";
