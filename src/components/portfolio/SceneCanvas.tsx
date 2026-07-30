@@ -29,7 +29,9 @@ export function SceneCanvas() {
       />
       {ready && supported && (
         <Suspense fallback={null}>
-          <Scene />
+          <div className="absolute inset-0 opacity-55">
+            <Scene />
+          </div>
         </Suspense>
       )}
     </div>
