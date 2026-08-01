@@ -500,8 +500,9 @@ export default function World() {
     <Canvas
       dpr={[1, small ? 1.4 : 1.8]}
       camera={{ position: [0, 0, 8], fov: 46 }}
-      gl={{ antialias: !small, alpha: true, powerPreference: "high-performance" }}
+      gl={{ antialias: !small, alpha: false, powerPreference: "high-performance" }}
     >
+      <color attach="background" args={["#020202"]} />
       <fog attach="fog" args={["#020202", 9, 34]} />
       <ambientLight intensity={0.2} />
 
