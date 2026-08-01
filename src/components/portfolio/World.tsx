@@ -130,7 +130,7 @@ void main(){
 
   float fade = smoothstep(1.05, 0.15, radial);
   vec3 col = mix(uColA, uColB, ripple * 0.6 + pointer * 0.5);
-  float a = l * fade * (0.05 + pointer * 0.16 + ripple * 0.03);
+  float a = l * fade * (0.018 + pointer * 0.07 + ripple * 0.012);
 
   gl_FragColor = vec4(col, a);
 }
@@ -142,7 +142,7 @@ function Grid({ reduced }: { reduced: boolean }) {
       uTime: { value: 0 },
       uPointer: { value: new THREE.Vector2() },
       uColA: { value: new THREE.Color("#2563eb") },
-      uColB: { value: new THREE.Color("#06b6d4") },
+      uColB: { value: new THREE.Color("#2b4f8f") },
     }),
     [],
   );
@@ -195,7 +195,7 @@ function Beams({ reduced }: { reduced: boolean }) {
       const b = beams[i];
       child.position.y = Math.sin(t * b.speed + b.phase) * 5;
       const m = (child as THREE.Mesh).material as THREE.MeshBasicMaterial;
-      m.opacity = 0.05 + 0.06 * (0.5 + 0.5 * Math.sin(t * b.speed * 1.7 + b.phase));
+      m.opacity = 0.012 + 0.016 * (0.5 + 0.5 * Math.sin(t * b.speed * 1.7 + b.phase));
     });
   });
 
@@ -203,11 +203,11 @@ function Beams({ reduced }: { reduced: boolean }) {
     <group ref={group}>
       {beams.map((b, i) => (
         <mesh key={i} position={[b.x, 0, b.z]} rotation={[0, 0, b.rot]}>
-          <planeGeometry args={[1.6, 46]} />
+          <planeGeometry args={[1.1, 46]} />
           <meshBasicMaterial
             color={b.color}
             transparent
-            opacity={0.07}
+            opacity={0.02}
             depthWrite={false}
             blending={THREE.AdditiveBlending}
             side={THREE.DoubleSide}
