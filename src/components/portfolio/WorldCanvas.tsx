@@ -39,7 +39,7 @@ export function WorldCanvas() {
         className="absolute -inset-[20%] mix-blend-screen"
         style={{
           background:
-            "radial-gradient(45% 40% at 62% 22%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%), radial-gradient(38% 34% at 20% 78%, color-mix(in oklab, var(--violet) 16%, transparent), transparent 72%)",
+            "radial-gradient(45% 40% at 62% 22%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%), radial-gradient(38% 34% at 20% 78%, color-mix(in oklab, var(--violet) 9%, transparent), transparent 72%)",
           filter: "blur(40px)",
           animation: "fog-shift 26s ease-in-out infinite",
         }}
