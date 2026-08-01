@@ -80,7 +80,7 @@ function Portfolio() {
         ))}
       </nav>
 
-      <main className="relative">
+      <main className="relative z-10">
         <HeroScene />
         <JourneyScene />
         <SkillsScene />
@@ -89,7 +89,7 @@ function Portfolio() {
         <ContactScene />
       </main>
 
-      <footer className="relative px-7 pt-6 pb-20 md:px-16">
+      <footer className="relative z-10 px-7 pt-6 pb-20 md:px-16">
         <span className="hairline-x mb-6 block" />
         <p className="micro">
           {content.hero.name} — {new Date().getFullYear()}

@@ -49,7 +49,7 @@ void main(){
   float d = length(c);
   if (d > 0.5) discard;
   float a = smoothstep(0.5, 0.0, d) * vTw;
-  gl_FragColor = vec4(vec3(0.86, 0.92, 1.0), a * 0.85);
+  gl_FragColor = vec4(vec3(0.86, 0.92, 1.0), a * 0.42);
 }
 `;
 
@@ -130,7 +130,7 @@ void main(){
 
   float fade = smoothstep(1.05, 0.15, radial);
   vec3 col = mix(uColA, uColB, ripple * 0.6 + pointer * 0.5);
-  float a = l * fade * (0.10 + pointer * 0.30 + ripple * 0.05);
+  float a = l * fade * (0.05 + pointer * 0.16 + ripple * 0.03);
 
   gl_FragColor = vec4(col, a);
 }
@@ -249,7 +249,7 @@ void main(){
   float flick = 0.55 + 0.45 * sin(uTime * 2.2 + aSeed * 30.0);
   vGlow = flick;
   vRadius = aRadius;
-  gl_PointSize = (1.0 + aSeed * 2.6) * flick * (150.0 / -mv.z);
+  gl_PointSize = (0.5 + aSeed * 1.3) * flick * (90.0 / -mv.z);
   gl_Position = projectionMatrix * mv;
 }
 `;
@@ -268,7 +268,7 @@ void main(){
   float core = smoothstep(0.5, 0.0, d);
   vec3 col = mix(uViolet, uBlue, clamp(vRadius, 0.0, 1.0));
   col = mix(col, uCyan, pow(clamp(1.0 - vRadius, 0.0, 1.0), 2.0) * 0.8);
-  gl_FragColor = vec4(col * (0.6 + vGlow * 0.8), core * (0.35 + vGlow * 0.5));
+  gl_FragColor = vec4(col * (0.22 + vGlow * 0.30), core * (0.10 + vGlow * 0.16));
 }
 `;
 
@@ -405,7 +405,7 @@ function Cortex({ reduced, small }: { reduced: boolean; small: boolean }) {
       );
       group.current.position.z = THREE.MathUtils.lerp(
         group.current.position.z,
-        -1 - p * 9,
+        -4.5 - p * 9,
         0.06,
       );
       group.current.rotation.z = THREE.MathUtils.lerp(
@@ -425,7 +425,7 @@ function Cortex({ reduced, small }: { reduced: boolean; small: boolean }) {
   const scale = small ? 0.72 : 1;
 
   return (
-    <group ref={group} position={[small ? 0 : 3.15, small ? 2.1 : 0.2, -1]} scale={scale}>
+    <group ref={group} position={[small ? 0 : 3.15, small ? 2.1 : 0.2, -4.5]} scale={scale}>
       <group ref={inner}>
         <points geometry={geo} frustumCulled={false}>
           <shaderMaterial
@@ -442,7 +442,7 @@ function Cortex({ reduced, small }: { reduced: boolean; small: boolean }) {
           <lineBasicMaterial
             color="#4b6bd8"
             transparent
-            opacity={0.14}
+            opacity={0.07}
             depthWrite={false}
             blending={THREE.AdditiveBlending}
           />
@@ -454,7 +454,7 @@ function Cortex({ reduced, small }: { reduced: boolean; small: boolean }) {
             <meshBasicMaterial
               color={r.color}
               transparent
-              opacity={0.4}
+              opacity={0.18}
               depthWrite={false}
               blending={THREE.AdditiveBlending}
             />
@@ -517,7 +517,7 @@ export default function World() {
 
       <EffectComposer enableNormalPass={false}>
         <DepthOfField focusDistance={0.02} focalLength={0.24} bokehScale={small ? 1.2 : 2.2} />
-        <Bloom intensity={0.75} luminanceThreshold={0.14} luminanceSmoothing={0.5} mipmapBlur />
+        <Bloom intensity={0.32} luminanceThreshold={0.62} luminanceSmoothing={0.35} mipmapBlur />
         
         <Noise opacity={0.035} />
         <Vignette eskil={false} offset={0.24} darkness={1.05} />
