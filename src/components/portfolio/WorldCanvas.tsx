@@ -25,18 +25,6 @@ export function WorldCanvas() {
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background">
-      {/* volumetric fog */}
-      <div
-        aria-hidden
-        className="absolute -inset-[20%]"
-        style={{
-          background:
-            "radial-gradient(45% 40% at 62% 22%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%), radial-gradient(38% 34% at 20% 78%, color-mix(in oklab, var(--violet) 16%, transparent), transparent 72%)",
-          filter: "blur(40px)",
-          animation: "fog-shift 26s ease-in-out infinite",
-        }}
-      />
-
       {ready && supported && (
         <Suspense fallback={null}>
           <div className="absolute inset-0">
@@ -44,6 +32,18 @@ export function WorldCanvas() {
           </div>
         </Suspense>
       )}
+
+      {/* volumetric fog */}
+      <div
+        aria-hidden
+        className="absolute -inset-[20%] mix-blend-screen"
+        style={{
+          background:
+            "radial-gradient(45% 40% at 62% 22%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%), radial-gradient(38% 34% at 20% 78%, color-mix(in oklab, var(--violet) 16%, transparent), transparent 72%)",
+          filter: "blur(40px)",
+          animation: "fog-shift 26s ease-in-out infinite",
+        }}
+      />
 
       {/* noise texture */}
       <div
