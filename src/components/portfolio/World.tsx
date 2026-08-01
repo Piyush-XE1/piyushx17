@@ -132,7 +132,7 @@ void main(){
   vec3 col = mix(uColA, uColB, ripple * 0.6 + pointer * 0.5);
   float a = l * fade * (0.018 + pointer * 0.07 + ripple * 0.012);
 
-  gl_FragColor = vec4(col, a);
+  gl_FragColor = vec4(col, a * 0.35);
 }
 `;
 
@@ -249,7 +249,7 @@ void main(){
   float flick = 0.55 + 0.45 * sin(uTime * 2.2 + aSeed * 30.0);
   vGlow = flick;
   vRadius = aRadius;
-  gl_PointSize = (0.5 + aSeed * 1.3) * flick * (90.0 / -mv.z);
+  gl_PointSize = (0.4 + aSeed * 1.0) * flick * (70.0 / -mv.z);
   gl_Position = projectionMatrix * mv;
 }
 `;
@@ -268,7 +268,7 @@ void main(){
   float core = smoothstep(0.5, 0.0, d);
   vec3 col = mix(uViolet, uBlue, clamp(vRadius, 0.0, 1.0));
   col = mix(col, uCyan, pow(clamp(1.0 - vRadius, 0.0, 1.0), 2.0) * 0.8);
-  gl_FragColor = vec4(col * (0.22 + vGlow * 0.30), core * (0.10 + vGlow * 0.16));
+  gl_FragColor = vec4(col * (0.22 + vGlow * 0.30), core * (0.030 + vGlow * 0.045));
 }
 `;
 
