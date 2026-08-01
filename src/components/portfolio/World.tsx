@@ -132,7 +132,7 @@ void main(){
   vec3 col = mix(uColA, uColB, ripple * 0.6 + pointer * 0.5);
   float a = l * fade * (0.018 + pointer * 0.07 + ripple * 0.012);
 
-  gl_FragColor = vec4(col, a * 0.35);
+  gl_FragColor = vec4(col, a * 0.18);
 }
 `;
 
@@ -268,7 +268,7 @@ void main(){
   float core = smoothstep(0.5, 0.0, d);
   vec3 col = mix(uViolet, uBlue, clamp(vRadius, 0.0, 1.0));
   col = mix(col, uCyan, pow(clamp(1.0 - vRadius, 0.0, 1.0), 2.0) * 0.8);
-  gl_FragColor = vec4(col * (0.22 + vGlow * 0.30), core * (0.030 + vGlow * 0.045));
+  gl_FragColor = vec4(col * (0.22 + vGlow * 0.30), core * (0.014 + vGlow * 0.022));
 }
 `;
 
@@ -415,14 +415,14 @@ function Cortex({ reduced, small }: { reduced: boolean; small: boolean }) {
       );
       group.current.rotation.x = THREE.MathUtils.lerp(
         group.current.rotation.x,
-        0.34 + pointer.current.y * 0.14 - p * 0.5,
+        0.75 + pointer.current.y * 0.14 - p * 0.5,
         0.04,
       );
     }
     if (inner.current && !reduced) inner.current.rotation.y += dt * 0.06;
   });
 
-  const scale = small ? 0.72 : 1;
+  const scale = small ? 0.55 : 0.8;
 
   return (
     <group ref={group} position={[small ? 0 : 3.15, small ? 2.1 : 0.2, -4.5]} scale={scale}>
@@ -517,7 +517,7 @@ export default function World() {
 
       <EffectComposer enableNormalPass={false}>
         <DepthOfField focusDistance={0.02} focalLength={0.24} bokehScale={small ? 1.2 : 2.2} />
-        <Bloom intensity={0.32} luminanceThreshold={0.62} luminanceSmoothing={0.35} mipmapBlur />
+        <Bloom intensity={0.16} luminanceThreshold={0.8} luminanceSmoothing={0.35} mipmapBlur />
         
         <Noise opacity={0.035} />
         <Vignette eskil={false} offset={0.24} darkness={1.05} />
