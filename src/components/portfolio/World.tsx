@@ -515,13 +515,13 @@ export default function World() {
 
       <Rig reduced={reduced} />
 
-      <mesh position={[2.5,0,0]}><boxGeometry args={[2,2,2]}/><meshBasicMaterial color="#ff0000"/></mesh>
-      {false && <EffectComposer enableNormalPass={false}>
+      <EffectComposer enableNormalPass={false}>
+        <DepthOfField focusDistance={0.02} focalLength={0.24} bokehScale={small ? 1.2 : 2.2} />
         <Bloom intensity={0.75} luminanceThreshold={0.14} luminanceSmoothing={0.5} mipmapBlur />
         
         <Noise opacity={0.035} />
         <Vignette eskil={false} offset={0.24} darkness={1.05} />
-      </EffectComposer>}
+      </EffectComposer>
     </Canvas>
   );
 }

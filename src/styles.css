@@ -133,7 +133,8 @@
   }
 
   body {
-    background-color: var(--color-background);
+    /* html carries the base colour so the fixed 3D world can sit behind content */
+    background-color: transparent;
     color: var(--color-foreground);
     font-family: var(--font-body);
     font-weight: 300;
