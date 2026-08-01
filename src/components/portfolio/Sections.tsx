@@ -11,7 +11,7 @@ import { newId } from "@/lib/content-types";
 /* ------------------------------------------------------------------ */
 
 export function HeroScene() {
-  const { content } = useEditor();
+  const { content, editing } = useEditor();
   const { hero } = content;
   const reduced = useReducedMotion();
 
@@ -35,7 +35,7 @@ export function HeroScene() {
           </div>
         </Emerge>
 
-        {useEditor().editing ? (
+        {editing ? (
           <EditableText
             path={["hero", "name"]}
             value={hero.name}
