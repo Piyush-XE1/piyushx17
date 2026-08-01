@@ -509,7 +509,6 @@ export default function World() {
       <Suspense fallback={null}>
         <Starfield count={small ? 1400 : 4200} reduced={reduced} />
         <Grid reduced={reduced} />
-        <Beams reduced={reduced} />
         <Cortex reduced={reduced} small={small} />
       </Suspense>
 
