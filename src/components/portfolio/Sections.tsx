@@ -1,236 +1,577 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ArrowDown } from "lucide-react";
 import { useEditor } from "./EditorContext";
 import { AddButton, EditableImage, EditableText, ItemControls } from "./Editable";
-import { Reveal, SectionShell } from "./Section";
+import { Emerge, Magnetic, Scene } from "./Section";
 import { newId } from "@/lib/content-types";
 
-export function HeroSection() {
-  const { content, editing } = useEditor();
-  const hero = content.hero;
+/* ------------------------------------------------------------------ */
+/* HERO — full screen, no cards, no panels                             */
+/* ------------------------------------------------------------------ */
+
+export function HeroScene() {
+  const { content } = useEditor();
+  const { hero } = content;
+  const reduced = useReducedMotion();
+
+  const letters = hero.name.split("");
 
   return (
-    <header className="relative flex min-h-[100svh] flex-col justify-center px-6 py-24">
-      <div className="mx-auto w-full max-w-5xl">
-        <Reveal>
-          <EditableText
-            path={["hero", "eyebrow"]}
-            value={hero.eyebrow}
-            as="p"
-            className="font-body text-[0.7rem] tracking-[0.45em] text-primary/80 uppercase"
-          />
-        </Reveal>
-
-        <Reveal delay={120}>
-          <h1 className="mt-6 text-6xl leading-[0.9] tracking-tight md:text-8xl">
-            <EditableText path={["hero", "name"]} value={hero.name} as="span" className="block" />
+    <section
+      id="hero"
+      className="relative flex min-h-[100svh] w-full items-end px-7 pt-32 pb-24 md:items-center md:px-16 md:pb-16"
+    >
+      <div className="relative w-full max-w-2xl">
+        <Emerge>
+          <div className="mb-9 flex items-center gap-4">
+            <span className="hairline-x w-14" />
             <EditableText
-              path={["hero", "title"]}
-              value={hero.title}
+              path={["hero", "eyebrow"]}
+              value={hero.eyebrow}
               as="span"
-              multiline
-              className="mt-3 block text-2xl leading-tight text-muted-foreground italic md:text-4xl"
+              className="micro"
             />
-          </h1>
-        </Reveal>
+          </div>
+        </Emerge>
 
-        <Reveal delay={240}>
-          <div className="gold-rule mt-10 max-w-xs" />
+        {useEditor().editing ? (
+          <EditableText
+            path={["hero", "name"]}
+            value={hero.name}
+            className="font-display text-6xl leading-[0.86] md:text-[8rem]"
+          />
+        ) : (
+          <h1
+            aria-label={hero.name}
+            className="font-display text-[3.4rem] leading-[0.85] tracking-[-0.02em] md:text-[8.5rem]"
+          >
+            {letters.map((ch, i) => (
+              <motion.span
+                key={`${ch}-${i}`}
+                aria-hidden
+                className="inline-block"
+                initial={reduced ? { opacity: 1 } : { opacity: 0, y: 40, filter: "blur(14px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{
+                  duration: 1.2,
+                  delay: 0.15 + i * 0.035,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
+                {ch === " " ? "\u00A0" : ch}
+              </motion.span>
+            ))}
+          </h1>
+        )}
+
+        <Emerge delay={520} className="mt-8 max-w-md space-y-2">
+          <EditableText
+            path={["hero", "title"]}
+            value={hero.title}
+            as="p"
+            className="text-lg text-foreground/90 md:text-2xl"
+          />
           <EditableText
             path={["hero", "subtitle"]}
             value={hero.subtitle}
             as="p"
+            className="text-sm leading-relaxed text-muted-foreground md:text-base"
             multiline
-            className="mt-6 max-w-xl font-body text-base leading-relaxed text-muted-foreground"
           />
-        </Reveal>
+        </Emerge>
 
-        <Reveal delay={360}>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+        <Emerge delay={760} className="mt-14">
+          <Magnetic>
             <a
-              href={hero.ctaHref || "#projects"}
-              className="group inline-flex items-center gap-3 border border-primary/50 px-7 py-3 font-body text-xs tracking-[0.25em] text-primary uppercase transition-all duration-300 hover:bg-primary hover:text-primary-foreground"
+              href={hero.ctaHref || "#journey"}
+              className="group inline-flex items-center gap-4 text-sm tracking-[0.28em] uppercase"
             >
-              {editing ? (
-                <EditableText
-                  path={["hero", "ctaLabel"]}
-                  value={hero.ctaLabel}
-                  className="w-40 text-xs"
-                />
-              ) : (
-                hero.ctaLabel
-              )}
-              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className="relative">
+                <EditableText path={["hero", "ctaLabel"]} value={hero.ctaLabel} as="span" />
+                <span className="absolute -bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-cyan transition-transform duration-700 group-hover:scale-x-100" />
+              </span>
+              <ArrowDown className="h-4 w-4 text-cyan transition-transform duration-500 group-hover:translate-y-1" />
             </a>
-            {editing && (
-              <EditableText
-                path={["hero", "ctaHref"]}
-                value={hero.ctaHref}
-                className="w-52 font-body text-xs"
-              />
-            )}
-          </div>
-        </Reveal>
+          </Magnetic>
+        </Emerge>
       </div>
-
-      <div className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 font-body text-[0.6rem] tracking-[0.45em] text-muted-foreground/60 uppercase">
-        Scroll
-      </div>
-    </header>
+    </section>
   );
 }
 
-export function AboutSection() {
-  const { content } = useEditor();
-  const about = content.about;
+/* ------------------------------------------------------------------ */
+/* JOURNEY — a timeline the camera travels through                     */
+/* ------------------------------------------------------------------ */
+
+function JourneyEntry({
+  index,
+  item,
+  onRemove,
+}: {
+  index: number;
+  item: { id: string; year: string; title: string; description: string };
+  onRemove: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const z = useTransform(scrollYProgress, [0, 0.5, 1], reduced ? [1, 1, 1] : [0.86, 1, 0.86]);
+  const x = useTransform(
+    scrollYProgress,
+    [0, 1],
+    reduced ? [0, 0] : index % 2 ? [60, -20] : [-60, 20],
+  );
 
   return (
-    <SectionShell
-      id="about"
-      index="01"
-      heading={<EditableText path={["about", "heading"]} value={about.heading} />}
+    <motion.div
+      ref={ref}
+      style={{ scale: z, x }}
+      className="group relative grid grid-cols-[auto_1fr] gap-6 py-10 md:gap-12"
     >
-      <div className="grid gap-10 md:grid-cols-[1.4fr_1fr] md:items-start">
-        <Reveal>
+      <ItemControls onRemove={onRemove} className="top-8 right-0" />
+      <div className="relative flex flex-col items-center">
+        <span className="mt-2 h-2 w-2 rotate-45 border border-cyan/70 transition-all duration-500 group-hover:bg-cyan group-hover:shadow-[0_0_22px_4px_color-mix(in_oklab,var(--cyan)_45%,transparent)]" />
+        <span className="hairline-y mt-3 flex-1" />
+      </div>
+
+      <div className="max-w-xl">
+        <EditableText
+          path={["achievements", "items", index, "year"]}
+          value={item.year}
+          as="span"
+          className="micro"
+        />
+        <EditableText
+          path={["achievements", "items", index, "title"]}
+          value={item.title}
+          as="h3"
+          className="font-display mt-3 text-3xl leading-none transition-colors duration-500 group-hover:text-white md:text-5xl"
+        />
+        <EditableText
+          path={["achievements", "items", index, "description"]}
+          value={item.description}
+          as="p"
+          className="mt-3 text-sm leading-relaxed text-muted-foreground"
+          multiline
+        />
+      </div>
+    </motion.div>
+  );
+}
+
+export function JourneyScene() {
+  const { content, update } = useEditor();
+  const items = content.achievements.items;
+
+  return (
+    <Scene id="journey" label="II — Journey" className="min-h-[100svh] items-start pt-36">
+      <div className="mx-auto w-full max-w-4xl">
+        <Emerge>
           <EditableText
-            path={["about", "body"]}
-            value={about.body}
-            multiline
-            as="p"
-            className="font-body text-lg leading-relaxed text-foreground/85"
+            path={["achievements", "heading"]}
+            value={content.achievements.heading}
+            as="h2"
+            className="font-display mb-16 text-5xl leading-none md:text-7xl"
           />
-        </Reveal>
-        <Reveal delay={150}>
-          <EditableImage
-            path={["about", "imageUrl"]}
-            value={about.imageUrl}
-            alt="Portrait"
-            className="glass-panel aspect-[4/5] w-full rounded-sm"
+        </Emerge>
+
+        <div className="relative">
+          <span className="hairline-y absolute top-0 left-[3px] h-full" />
+          {items.map((item, i) => (
+            <JourneyEntry
+              key={item.id}
+              index={i}
+              item={item}
+              onRemove={() =>
+                update(
+                  ["achievements", "items"],
+                  items.filter((entry) => entry.id !== item.id),
+                )
+              }
+            />
+          ))}
+        </div>
+
+        <div className="mt-10 pl-12">
+          <AddButton
+            label="Add milestone"
+            onClick={() =>
+              update(
+                ["achievements", "items"],
+                [
+                  ...items,
+                  { id: newId("j"), year: "Next", title: "New milestone", description: "" },
+                ],
+              )
+            }
           />
-        </Reveal>
+        </div>
       </div>
-    </SectionShell>
+    </Scene>
   );
 }
 
-export function ProjectsSection() {
-  const { content, update, editing } = useEditor();
-  const projects = content.projects;
+/* ------------------------------------------------------------------ */
+/* SKILLS — floating objects, not cards                                */
+/* ------------------------------------------------------------------ */
+
+const ORBIT = [
+  { top: "6%", left: "4%", d: 9 },
+  { top: "26%", left: "58%", d: 12 },
+  { top: "48%", left: "12%", d: 10 },
+  { top: "70%", left: "62%", d: 14 },
+  { top: "16%", left: "34%", d: 11 },
+  { top: "58%", left: "38%", d: 8 },
+  { top: "82%", left: "18%", d: 13 },
+  { top: "36%", left: "80%", d: 10 },
+];
+
+function SkillNode({
+  label,
+  slot,
+  path,
+}: {
+  label: string;
+  slot: (typeof ORBIT)[number];
+  path: (string | number)[];
+}) {
+  const { editing } = useEditor();
+  const ref = useRef<HTMLDivElement>(null);
 
   return (
-    <SectionShell
-      id="projects"
-      index="02"
-      heading={<EditableText path={["projects", "heading"]} value={projects.heading} />}
+    <div
+      ref={ref}
+      data-magnetic
+      className="md:absolute"
+      style={
+        editing
+          ? undefined
+          : {
+              top: slot.top,
+              left: slot.left,
+              animation: `float-node ${slot.d}s ease-in-out infinite`,
+            }
+      }
+      onPointerMove={(e) => {
+        if (!ref.current || editing) return;
+        const r = ref.current.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+        const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        ref.current.style.setProperty("--tx", `${dx * 10}px`);
+        ref.current.style.setProperty("--ty", `${dy * 10}px`);
+        ref.current.style.setProperty("--rx", `${-dy * 12}deg`);
+        ref.current.style.setProperty("--ry", `${dx * 14}deg`);
+      }}
+      onPointerLeave={() => {
+        ref.current?.style.setProperty("--tx", "0px");
+        ref.current?.style.setProperty("--ty", "0px");
+        ref.current?.style.setProperty("--rx", "0deg");
+        ref.current?.style.setProperty("--ry", "0deg");
+      }}
     >
-      <div className="grid gap-8 md:grid-cols-2">
-        {projects.items.map((project, i) => (
-          <Reveal key={project.id} delay={i * 120}>
-            <article className="glass-panel group relative h-full rounded-sm p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-gold)]">
-              <ItemControls
-                onRemove={() =>
-                  update(
-                    ["projects", "items"],
-                    projects.items.filter((p) => p.id !== project.id),
-                  )
-                }
-              />
-              <EditableImage
-                path={["projects", "items", i, "imageUrl"]}
-                value={project.imageUrl}
-                alt={project.title}
-                className="mb-6 aspect-video w-full rounded-sm border border-primary/10"
-              />
-              <EditableText
-                path={["projects", "items", i, "title"]}
-                value={project.title}
-                as="h3"
-                className="text-3xl"
-              />
-              <EditableText
-                path={["projects", "items", i, "description"]}
-                value={project.description}
-                multiline
-                as="p"
-                className="mt-3 font-body text-sm leading-relaxed text-muted-foreground"
-              />
+      <span className="skill-node">
+        <EditableText path={path} value={label} as="span" />
+      </span>
+    </div>
+  );
+}
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.tags.map((tag, ti) => (
-                  <span
-                    key={ti}
-                    className="border border-primary/25 px-3 py-1 font-body text-[0.65rem] tracking-[0.2em] text-primary/80 uppercase"
-                  >
-                    {editing ? (
+export function SkillsScene() {
+  const { content, update, editing } = useEditor();
+  const groups = content.skills.groups;
+  const flat = groups.flatMap((group, gi) =>
+    group.items.map((item, ii) => ({ group, gi, ii, item })),
+  );
+
+  return (
+    <Scene id="skills" label="III — Skills">
+      <div className="mx-auto w-full max-w-5xl">
+        <Emerge>
+          <EditableText
+            path={["skills", "heading"]}
+            value={content.skills.heading}
+            as="h2"
+            className="font-display mb-4 text-5xl leading-none md:text-7xl"
+          />
+        </Emerge>
+
+        <div className="relative mt-12 flex flex-wrap gap-4 md:h-[62vh] md:min-h-[420px] md:block">
+          {flat.map(({ gi, ii, item }, k) => (
+            <SkillNode
+              key={`${gi}-${ii}`}
+              label={item}
+              slot={ORBIT[k % ORBIT.length]}
+              path={["skills", "groups", gi, "items", ii]}
+            />
+          ))}
+        </div>
+
+        {editing && (
+          <div className="mt-14 space-y-6">
+            {groups.map((group, gi) => (
+              <div key={group.id} className="relative">
+                <ItemControls
+                  onRemove={() =>
+                    update(
+                      ["skills", "groups"],
+                      groups.filter((g) => g.id !== group.id),
+                    )
+                  }
+                  className="top-0 right-0"
+                />
+                <EditableText
+                  path={["skills", "groups", gi, "label"]}
+                  value={group.label}
+                  as="span"
+                  className="micro"
+                />
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {group.items.map((item, ii) => (
+                    <div key={ii} className="flex items-center gap-2">
                       <EditableText
-                        path={["projects", "items", i, "tags", ti]}
-                        value={tag}
-                        className="w-24 text-[0.65rem]"
+                        path={["skills", "groups", gi, "items", ii]}
+                        value={item}
+                        as="span"
+                        className="text-sm"
                       />
-                    ) : (
-                      tag
-                    )}
-                  </span>
-                ))}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          update(
+                            ["skills", "groups", gi, "items"],
+                            group.items.filter((_, x) => x !== ii),
+                          )
+                        }
+                        className="micro text-destructive"
+                      >
+                        remove
+                      </button>
+                    </div>
+                  ))}
+                  <AddButton
+                    label="Add skill"
+                    onClick={() =>
+                      update(["skills", "groups", gi, "items"], [...group.items, "New skill"])
+                    }
+                  />
+                </div>
+              </div>
+            ))}
+            <AddButton
+              label="Add group"
+              onClick={() =>
+                update(
+                  ["skills", "groups"],
+                  [...groups, { id: newId("s"), label: "New group", items: ["Skill"] }],
+                )
+              }
+            />
+          </div>
+        )}
+      </div>
+    </Scene>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* PROJECTS — spaces, not a grid                                       */
+/* ------------------------------------------------------------------ */
+
+function ProjectSpace({
+  index,
+  item,
+  onRemove,
+}: {
+  index: number;
+  item: { id: string; title: string; description: string; tags: string[]; link: string; imageUrl: string };
+  onRemove: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { content, update, editing } = useEditor();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [90, -90]);
+  const titleX = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [40, -40]);
+  const glow = useTransform(scrollYProgress, [0, 0.5, 1], [0, 0.45, 0]);
+
+  return (
+    <div
+      ref={ref}
+      className="relative flex min-h-[100svh] items-center px-7 py-24 md:px-16"
+      id={index === 0 ? "projects" : undefined}
+    >
+      <ItemControls onRemove={onRemove} className="top-28 right-7" />
+
+      {/* full-bleed depth layer instead of a card */}
+      <motion.div
+        style={{ y: imgY, opacity: glow }}
+        className="pointer-events-none absolute inset-0 -z-[1]"
+      >
+        <div
+          className="absolute top-1/2 right-0 h-[70vh] w-[70vw] -translate-y-1/2"
+          style={{
+            background:
+              "radial-gradient(50% 50% at 60% 50%, color-mix(in oklab, var(--violet) 30%, transparent), transparent 70%)",
+            filter: "blur(20px)",
+          }}
+        />
+      </motion.div>
+
+      <div className="grid w-full gap-12 md:grid-cols-[1.1fr_0.9fr] md:items-center">
+        <div>
+          <span className="micro">{String(index + 1).padStart(2, "0")}</span>
+          <motion.div style={{ x: titleX }}>
+            <EditableText
+              path={["projects", "items", index, "title"]}
+              value={item.title}
+              as="h3"
+              className="font-display mt-4 text-[2.6rem] leading-[0.9] md:text-[5.5rem]"
+            />
+          </motion.div>
+
+          <EditableText
+            path={["projects", "items", index, "description"]}
+            value={item.description}
+            as="p"
+            className="mt-6 max-w-lg text-sm leading-relaxed text-muted-foreground md:text-base"
+            multiline
+          />
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
+            {item.tags.map((tag, ti) => (
+              <span key={ti} className="flex items-center gap-3">
+                <EditableText
+                  path={["projects", "items", index, "tags", ti]}
+                  value={tag}
+                  as="span"
+                  className="micro text-foreground/70"
+                />
                 {editing && (
                   <button
                     type="button"
                     onClick={() =>
-                      update(["projects", "items", i, "tags"], [...project.tags, "New tag"])
+                      update(
+                        ["projects", "items", index, "tags"],
+                        item.tags.filter((_, x) => x !== ti),
+                      )
                     }
-                    className="border border-dashed border-primary/40 px-3 py-1 font-body text-[0.65rem] tracking-[0.2em] text-primary uppercase"
+                    className="micro text-destructive"
                   >
-                    + tag
+                    x
                   </button>
                 )}
-                {editing && project.tags.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      update(["projects", "items", i, "tags"], project.tags.slice(0, -1))
-                    }
-                    className="border border-dashed border-destructive/40 px-3 py-1 font-body text-[0.65rem] tracking-[0.2em] text-destructive uppercase"
-                  >
-                    - tag
-                  </button>
+                {ti < item.tags.length - 1 && !editing && (
+                  <span className="text-muted-foreground/40">/</span>
                 )}
-              </div>
+              </span>
+            ))}
+            {editing && (
+              <AddButton
+                label="Tag"
+                onClick={() =>
+                  update(["projects", "items", index, "tags"], [...item.tags, "New tag"])
+                }
+              />
+            )}
+          </div>
 
-              {editing ? (
-                <EditableText
-                  path={["projects", "items", i, "link"]}
-                  value={project.link}
-                  className="mt-5 font-body text-xs"
+          {editing ? (
+            <div className="mt-6">
+              <span className="micro">Link</span>
+              <EditableText
+                path={["projects", "items", index, "link"]}
+                value={item.link}
+                className="mt-2 text-sm"
+              />
+            </div>
+          ) : (
+            item.link && (
+              <Magnetic className="mt-9 block">
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-3 text-sm tracking-[0.28em] uppercase"
+                >
+                  Enter
+                  <span className="h-px w-10 bg-cyan transition-all duration-500 group-hover:w-16" />
+                </a>
+              </Magnetic>
+            )
+          )}
+        </div>
+
+        <motion.div style={{ y: imgY }} className="relative">
+          <div className="project-veil">
+            <EditableImage
+              path={["projects", "items", index, "imageUrl"]}
+              value={item.imageUrl}
+              alt={item.title}
+              className="aspect-[4/5] w-full"
+              fallback={
+                <div
+                  className="h-full w-full"
+                  style={{
+                    background:
+                      "linear-gradient(160deg, color-mix(in oklab, var(--primary) 22%, transparent), transparent 55%), radial-gradient(60% 50% at 40% 30%, color-mix(in oklab, var(--cyan) 18%, transparent), transparent 70%)",
+                  }}
                 />
-              ) : (
-                project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 font-body text-xs tracking-[0.25em] text-primary uppercase"
-                  >
-                    Visit <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )
-              )}
-            </article>
-          </Reveal>
-        ))}
+              }
+            />
+          </div>
+          <span className="hairline-x mt-6 block w-2/3" />
+          <span className="micro mt-3 block">{content.projects.heading}</span>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+export function ProjectsScenes() {
+  const { content, update } = useEditor();
+  const items = content.projects.items;
+
+  return (
+    <div className="relative">
+      <div className="px-7 pt-24 md:px-16">
+        <Emerge>
+          <EditableText
+            path={["projects", "heading"]}
+            value={content.projects.heading}
+            as="h2"
+            className="font-display text-5xl leading-none md:text-7xl"
+          />
+        </Emerge>
       </div>
 
-      <div className="mt-8">
+      {items.map((item, i) => (
+        <ProjectSpace
+          key={item.id}
+          index={i}
+          item={item}
+          onRemove={() =>
+            update(
+              ["projects", "items"],
+              items.filter((entry) => entry.id !== item.id),
+            )
+          }
+        />
+      ))}
+
+      <div className="px-7 pb-10 md:px-16">
         <AddButton
           label="Add project"
           onClick={() =>
             update(
               ["projects", "items"],
               [
-                ...projects.items,
+                ...items,
                 {
                   id: newId("p"),
                   title: "New project",
-                  description: "What it does and why it matters.",
-                  tags: ["Tag"],
+                  description: "",
+                  tags: [],
                   link: "",
                   imageUrl: "",
                 },
@@ -239,220 +580,105 @@ export function ProjectsSection() {
           }
         />
       </div>
-    </SectionShell>
+    </div>
   );
 }
 
-export function AchievementsSection() {
-  const { content, update } = useEditor();
-  const achievements = content.achievements;
+/* ------------------------------------------------------------------ */
+/* VISION                                                              */
+/* ------------------------------------------------------------------ */
+
+export function VisionScene() {
+  const { content } = useEditor();
 
   return (
-    <SectionShell
-      id="achievements"
-      index="03"
-      heading={<EditableText path={["achievements", "heading"]} value={achievements.heading} />}
-    >
-      <div className="relative border-l border-primary/20 pl-8">
-        {achievements.items.map((item, i) => (
-          <Reveal key={item.id} delay={i * 100}>
-            <div className="relative pb-12">
-              <span className="absolute top-2 -left-[2.15rem] h-2 w-2 rotate-45 bg-primary" />
-              <ItemControls
-                className="top-0 right-0"
-                onRemove={() =>
-                  update(
-                    ["achievements", "items"],
-                    achievements.items.filter((a) => a.id !== item.id),
-                  )
-                }
-              />
-              <EditableText
-                path={["achievements", "items", i, "year"]}
-                value={item.year}
-                as="span"
-                className="font-body text-[0.65rem] tracking-[0.4em] text-primary/70 uppercase"
-              />
-              <EditableText
-                path={["achievements", "items", i, "title"]}
-                value={item.title}
-                as="h3"
-                className="mt-2 text-2xl md:text-3xl"
-              />
-              <EditableText
-                path={["achievements", "items", i, "description"]}
-                value={item.description}
-                multiline
-                as="p"
-                className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-muted-foreground"
-              />
-            </div>
-          </Reveal>
-        ))}
-        <AddButton
-          label="Add milestone"
-          onClick={() =>
-            update(
-              ["achievements", "items"],
-              [
-                ...achievements.items,
-                {
-                  id: newId("a"),
-                  year: "2026",
-                  title: "New milestone",
-                  description: "What you accomplished.",
-                },
-              ],
-            )
-          }
-        />
+    <Scene id="vision" label="V — Vision">
+      <div className="mx-auto max-w-3xl text-center">
+        <Emerge>
+          <span className="hairline-x mx-auto mb-10 block w-24" />
+          <EditableText
+            path={["about", "heading"]}
+            value={content.about.heading}
+            as="h2"
+            className="font-display text-5xl leading-none md:text-7xl"
+          />
+        </Emerge>
+        <Emerge delay={180}>
+          <EditableText
+            path={["about", "body"]}
+            value={content.about.body}
+            as="p"
+            className="mt-10 text-base leading-[1.85] text-foreground/80 md:text-2xl md:leading-[1.7]"
+            multiline
+          />
+          <span className="hairline-x mx-auto mt-12 block w-24" />
+        </Emerge>
       </div>
-    </SectionShell>
+    </Scene>
   );
 }
 
-export function SkillsSection() {
+/* ------------------------------------------------------------------ */
+/* CONTACT                                                             */
+/* ------------------------------------------------------------------ */
+
+export function ContactScene() {
   const { content, update, editing } = useEditor();
-  const skills = content.skills;
+  const { contact } = content;
 
   return (
-    <SectionShell
-      id="skills"
-      index="04"
-      heading={<EditableText path={["skills", "heading"]} value={skills.heading} />}
-    >
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.groups.map((group, gi) => (
-          <Reveal key={group.id} delay={gi * 100}>
-            <div className="glass-panel relative h-full rounded-sm p-6">
-              <ItemControls
-                onRemove={() =>
-                  update(
-                    ["skills", "groups"],
-                    skills.groups.filter((g) => g.id !== group.id),
-                  )
-                }
-              />
-              <EditableText
-                path={["skills", "groups", gi, "label"]}
-                value={group.label}
-                as="h3"
-                className="text-xl text-primary"
-              />
-              <div className="gold-rule my-4" />
-              <ul className="space-y-2">
-                {group.items.map((item, ii) => (
-                  <li key={ii} className="font-body text-sm text-foreground/85">
-                    {editing ? (
-                      <EditableText
-                        path={["skills", "groups", gi, "items", ii]}
-                        value={item}
-                        className="text-sm"
-                      />
-                    ) : (
-                      item
-                    )}
-                  </li>
-                ))}
-              </ul>
-              {editing && (
-                <div className="mt-4 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      update(["skills", "groups", gi, "items"], [...group.items, "New skill"])
-                    }
-                    className="border border-dashed border-primary/40 px-3 py-1 font-body text-[0.65rem] tracking-[0.2em] text-primary uppercase"
-                  >
-                    + skill
-                  </button>
-                  {group.items.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        update(["skills", "groups", gi, "items"], group.items.slice(0, -1))
-                      }
-                      className="border border-dashed border-destructive/40 px-3 py-1 font-body text-[0.65rem] tracking-[0.2em] text-destructive uppercase"
-                    >
-                      - skill
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          </Reveal>
-        ))}
-      </div>
-      <div className="mt-8">
-        <AddButton
-          label="Add skill group"
-          onClick={() =>
-            update(
-              ["skills", "groups"],
-              [...skills.groups, { id: newId("s"), label: "New group", items: ["Skill"] }],
-            )
-          }
-        />
-      </div>
-    </SectionShell>
-  );
-}
+    <Scene id="contact" label="VI — Contact">
+      <div className="mx-auto w-full max-w-4xl">
+        <Emerge>
+          <EditableText
+            path={["contact", "heading"]}
+            value={contact.heading}
+            as="h2"
+            className="font-display text-5xl leading-none md:text-7xl"
+          />
+          <EditableText
+            path={["contact", "body"]}
+            value={contact.body}
+            as="p"
+            className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base"
+            multiline
+          />
+        </Emerge>
 
-export function ContactSection() {
-  const { content, update, editing } = useEditor();
-  const contact = content.contact;
-
-  return (
-    <SectionShell
-      id="contact"
-      index="05"
-      heading={<EditableText path={["contact", "heading"]} value={contact.heading} />}
-    >
-      <Reveal>
-        <EditableText
-          path={["contact", "body"]}
-          value={contact.body}
-          multiline
-          as="p"
-          className="max-w-xl font-body text-lg leading-relaxed text-muted-foreground"
-        />
-      </Reveal>
-
-      <Reveal delay={120}>
-        <div className="mt-10 flex flex-wrap items-center gap-6">
+        <Emerge delay={160} className="mt-14">
           {editing ? (
             <EditableText
               path={["contact", "email"]}
               value={contact.email}
-              className="w-72 font-body"
+              className="font-display text-3xl"
             />
           ) : (
-            <a
-              href={`mailto:${contact.email}`}
-              className="inline-flex items-center gap-3 text-2xl text-primary transition hover:text-gold-soft md:text-4xl"
-            >
-              <Mail className="h-6 w-6" />
-              {contact.email}
-            </a>
+            <Magnetic strength={10}>
+              <a
+                href={`mailto:${contact.email}`}
+                className="font-display group inline-block text-3xl leading-none break-all md:text-6xl"
+              >
+                {contact.email}
+                <span className="mt-3 block h-px w-full origin-left scale-x-0 bg-cyan transition-transform duration-700 group-hover:scale-x-100" />
+              </a>
+            </Magnetic>
           )}
-        </div>
-      </Reveal>
+        </Emerge>
 
-      <Reveal delay={200}>
-        <div className="mt-10 flex flex-wrap gap-3">
-          {contact.links.map((link, li) => (
+        <div className="mt-16 flex flex-wrap gap-x-10 gap-y-6">
+          {contact.links.map((link, i) => (
             <div key={link.id} className="relative">
               {editing ? (
-                <div className="glass-panel flex flex-col gap-2 rounded-sm p-3">
+                <div className="space-y-2">
                   <EditableText
-                    path={["contact", "links", li, "label"]}
+                    path={["contact", "links", i, "label"]}
                     value={link.label}
-                    className="w-44 font-body text-sm"
+                    className="text-sm"
                   />
                   <EditableText
-                    path={["contact", "links", li, "href"]}
+                    path={["contact", "links", i, "href"]}
                     value={link.href}
-                    className="w-44 font-body text-xs"
+                    className="text-sm"
                   />
                   <button
                     type="button"
@@ -462,21 +688,23 @@ export function ContactSection() {
                         contact.links.filter((l) => l.id !== link.id),
                       )
                     }
-                    className="font-body text-[0.65rem] tracking-[0.2em] text-destructive uppercase"
+                    className="micro text-destructive"
                   >
-                    Remove
+                    remove
                   </button>
                 </div>
               ) : (
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 border border-primary/30 px-5 py-2.5 font-body text-xs tracking-[0.25em] text-primary uppercase transition hover:bg-primary/10"
-                >
-                  {link.label}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                <Magnetic>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-3 text-sm tracking-[0.28em] uppercase text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                    <span className="h-px w-6 bg-cyan/60 transition-all duration-500 group-hover:w-12" />
+                  </a>
+                </Magnetic>
               )}
             </div>
           ))}
@@ -485,12 +713,12 @@ export function ContactSection() {
             onClick={() =>
               update(
                 ["contact", "links"],
-                [...contact.links, { id: newId("l"), label: "New link", href: "https://" }],
+                [...contact.links, { id: newId("l"), label: "New link", href: "" }],
               )
             }
           />
         </div>
-      </Reveal>
-    </SectionShell>
+      </div>
+    </Scene>
   );
 }
