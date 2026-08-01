@@ -516,7 +516,7 @@ export default function World() {
 
       <EffectComposer enableNormalPass={false}>
         <Bloom intensity={0.75} luminanceThreshold={0.14} luminanceSmoothing={0.5} mipmapBlur />
-        <DepthOfField focusDistance={0.012} focalLength={0.06} bokehScale={small ? 1.4 : 2.6} />
+        
         <Noise opacity={0.035} />
         <Vignette eskil={false} offset={0.24} darkness={1.05} />
       </EffectComposer>
