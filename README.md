@@ -1,6 +1,12 @@
 # Portfolio
 
-I'm a first semester BTech CSE Student with a little prior knowledge of few programming languages and cs skills! I'm an ai enthusias who created two projects using vibe coding via lovable! And few more achievements! I want a 3D portfolio website that could stand out from my classmates! Extraordinary design, UI/UX, 3D visuals and effects! Mind-blowing! I want the v1 to be edited from the website itself, so that we could save credits in editing texts and pictures from the chat! Changes made in the website should be updated for every user! We'll later hide that edit option so only I have access to edit!
+A minimal portfolio with professional, lightweight motion graphics — built with TanStack Start, React and Tailwind CSS v4. No WebGL, no heavy rendering: every animation runs on GPU-friendly opacity/transform transitions.
+
+## Editing the content
+
+**All site content lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).**
+
+Open it, change any text/link/number, save — the site updates. You can add or remove projects, milestones, skills and links by copying/deleting entries in the arrays.
 
 This project was built with [Lovable](https://lovable.dev).
 
