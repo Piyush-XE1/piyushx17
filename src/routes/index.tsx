@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of a first-year BTech CSE student and AI enthusiast — projects, milestones, skills and contact.",
+          "Portfolio of Piyush Yadav, a Computer Science Engineering student at AKGEC building web projects through experimentation and AI-assisted development.",
       },
       {
         property: "og:title",
@@ -29,7 +29,8 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content: "First-year BTech CSE student. I build with AI and ship fast.",
+        content:
+          "Computer Science Engineering student turning ideas into digital products through building, experimentation, and AI-assisted development.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

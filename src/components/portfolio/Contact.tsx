@@ -45,7 +45,7 @@ export function Contact() {
             {contact.email ? (
               <a
                 href={`mailto:${contact.email}`}
-                className="contact-primary-link"
+                className="contact-primary-link is-email"
                 data-cursor="Email"
                 data-rv-item
               >

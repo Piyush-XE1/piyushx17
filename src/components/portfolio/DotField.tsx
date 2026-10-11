@@ -7,7 +7,7 @@ import { hasFinePointer, prefersReducedMotion, useMotionTier } from "@/lib/motio
  *
  *  Plain canvas 2D (no WebGL context to lose, ~2 kB of code): an evenly spaced
  *  grid, displaced by a damped ripple that follows the pointer, drifting on a
- *  slow sinusoid when idle. Colour stays paper at ~10% — the accent only
+ *  slow sinusoid when idle. Colour stays ink at ~10% — the accent only
  *  appears within ~90px of the cursor. DPR capped at 2, paused when offscreen
  * or on a hidden tab, and skipped for reduced motion and touch-first devices.
  * -------------------------------------------------------------------------*/
@@ -18,12 +18,12 @@ const INFLUENCE = 160; // cursor influence radius
 const PUSH = 20; // max displacement, px
 const ACCENT_R = 92; // radius where the accent starts mixing in
 
-const INK_DIM = "rgba(23, 23, 23, 0.055)";
-const INK_MID = "rgba(23, 23, 23, 0.11)";
-const INK_HIGH = "rgba(23, 23, 23, 0.2)";
-const SIGNAL_LOW = "rgba(49, 85, 231, 0.25)";
-const SIGNAL_MID = "rgba(49, 85, 231, 0.5)";
-const SIGNAL_HIGH = "rgba(49, 85, 231, 0.82)";
+const INK_DIM = "rgba(29, 31, 33, 0.055)";
+const INK_MID = "rgba(29, 31, 33, 0.11)";
+const INK_HIGH = "rgba(29, 31, 33, 0.2)";
+const SIGNAL_LOW = "rgba(37, 84, 215, 0.25)";
+const SIGNAL_MID = "rgba(37, 84, 215, 0.5)";
+const SIGNAL_HIGH = "rgba(37, 84, 215, 0.82)";
 
 export function DotField({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

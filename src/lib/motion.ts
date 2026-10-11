@@ -328,37 +328,8 @@ export function lockScroll(locked: boolean) {
 }
 
 /* ============================================================================
- *  CALM MODE — a visitor-controlled switch that quiets ambient motion.
- *  Lives on <html> as .px-calm so CSS and JS read the same source of truth.
- * ==========================================================================*/
-
-const CALM_KEY = "px:calm";
-export const CALM_CLASS = "px-calm";
-
-export function isCalm(): boolean {
-  return typeof document !== "undefined" && document.documentElement.classList.contains(CALM_CLASS);
-}
-
-export function readCalmPreference(): boolean {
-  try {
-    return window.localStorage.getItem(CALM_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-export function setCalm(next: boolean) {
-  document.documentElement.classList.toggle(CALM_CLASS, next);
-  try {
-    window.localStorage.setItem(CALM_KEY, next ? "1" : "0");
-  } catch {
-    /* storage unavailable — the choice simply lasts for this page view */
-  }
-}
-
-/* ============================================================================
  *  TILT — a restrained 3D lean toward the pointer, plus a light sheen that
- *  follows it. Fine pointers only, never in reduced or calm motion.
+ *  follows it. Fine pointers only, and skipped for reduced-motion preferences.
  * ==========================================================================*/
 
 export function useTilt<T extends HTMLElement>(enabled: boolean, max = 4): RefObject<T | null> {
@@ -377,7 +348,6 @@ export function useTilt<T extends HTMLElement>(enabled: boolean, max = 4): RefOb
       const py = (event.clientY - rect.top) / rect.height;
       el.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
       el.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
-      if (isCalm()) return;
       rotateY((px - 0.5) * max * 2);
       rotateX(-(py - 0.5) * max * 2);
     };

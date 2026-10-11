@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Orator neon-wave banner</title>
+  <desc id="desc">A glowing amber orb sends out nested orange and cyan crescent waves across a deep black field, echoing the Orator logo.</desc>
+  <defs>
+    <radialGradient id="field-glow" cx="58%" cy="50%" r="48%">
+      <stop offset="0" stop-color="#071923" stop-opacity=".92"/>
+      <stop offset=".52" stop-color="#041017" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#020609" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber-light" cx="42%" cy="45%" r="68%">
+      <stop offset="0" stop-color="#fff27a"/>
+      <stop offset=".28" stop-color="#ffc52e"/>
+      <stop offset=".72" stop-color="#ff8624"/>
+      <stop offset="1" stop-color="#ff5127"/>
+    </radialGradient>
+    <linearGradient id="inner-wave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe165"/>
+      <stop offset=".44" stop-color="#ffb62d"/>
+      <stop offset="1" stop-color="#ff6726"/>
+    </linearGradient>
+    <linearGradient id="cyan-wave" x1="0" y1="0" x2=".85" y2="1">
+      <stop offset="0" stop-color="#42faff"/>
+      <stop offset=".48" stop-color="#00ddf1"/>
+      <stop offset="1" stop-color="#00a7f4"/>
+    </linearGradient>
+    <linearGradient id="outer-wave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb44b"/>
+      <stop offset=".5" stop-color="#ff792a"/>
+      <stop offset="1" stop-color="#ff552b"/>
+    </linearGradient>
+    <filter id="amber-glow" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="19" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="cyan-glow" x="-70%" y="-50%" width="240%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="17" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="outer-glow" x="-60%" y="-35%" width="220%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="13" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="fine-glow" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#020609"/>
+  <rect width="1600" height="1000" fill="url(#field-glow)"/>
+
+  <g fill="none" stroke="#49d8e5" stroke-opacity=".13" stroke-width="1">
+    <path d="M470 170h660M470 830h660"/>
+    <path d="M470 170v18m660-18v18M470 830v-18m660 18v-18"/>
+  </g>
+  <g fill="#93aab0" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2" opacity=".52">
+    <text x="470" y="151">VOICE / EXPRESSION / PRACTICE</text>
+    <text x="1130" y="853" text-anchor="end">ORATOR — 01</text>
+  </g>
+
+  <g filter="url(#amber-glow)">
+    <circle cx="535" cy="500" r="34" fill="url(#amber-light)"/>
+  </g>
+  <circle cx="535" cy="500" r="34" fill="url(#amber-light)" filter="url(#fine-glow)"/>
+
+  <path d="M592 345C696 356 757 411 760 493C763 575 711 641 592 657C636 615 654 560 653 499C652 438 633 384 592 345Z"
+    fill="url(#inner-wave)" stroke="#ffd45b" stroke-opacity=".9" stroke-width="2" filter="url(#amber-glow)"/>
+  <path d="M665 253C832 265 923 360 929 494C935 628 843 728 665 747C734 677 773 594 772 500C771 405 732 320 665 253Z"
+    fill="url(#cyan-wave)" stroke="#6bfaff" stroke-opacity=".88" stroke-width="2" filter="url(#cyan-glow)"/>
+  <path d="M804 143C1015 199 1129 326 1136 493C1143 660 1035 795 804 857C905 769 951 638 950 500C949 360 904 231 804 143Z"
+    fill="url(#outer-wave)" stroke="#ff9b42" stroke-opacity=".86" stroke-width="2" filter="url(#outer-glow)"/>
+
+  <g fill="none" stroke="#d6f5f4" stroke-opacity=".28" stroke-width="1">
+    <path d="M510 930h90m400 0h90"/>
+    <circle cx="1540" cy="62" r="4" fill="#ff9b42" stroke="none"/>
+    <circle cx="60" cy="938" r="4" fill="#00ddf1" stroke="none"/>
+  </g>
+</svg>

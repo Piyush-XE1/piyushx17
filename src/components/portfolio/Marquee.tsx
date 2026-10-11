@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { portfolio } from "@/data/portfolio";
-import { bootGsap, hasFinePointer, isCalm, prefersReducedMotion } from "@/lib/motion";
+import { bootGsap, hasFinePointer, prefersReducedMotion } from "@/lib/motion";
 
 function MarqueeSet({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -25,8 +25,8 @@ function MarqueeSet({ hidden = false }: { hidden?: boolean }) {
 
 /**
  * A duplicated track keeps the loop seamless. With JS it is driven by GSAP so
- * scrolling speeds it up and it eases back to rest; without JS (or with reduced
- * motion / calm mode) the CSS loop or a still track takes over.
+ * scrolling speeds it up and it eases back to rest. Without JS, CSS owns the
+ * loop; operating-system reduced-motion preferences leave the track still.
  */
 export function Marquee() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -55,10 +55,6 @@ export function Marquee() {
     let pausedByHover = false;
     let speed = 1;
     const tick = () => {
-      if (isCalm()) {
-        loop.timeScale(0);
-        return;
-      }
       const target = pausedByHover ? 0 : 1 + Math.min(Math.abs(velocity) / 1400, 5);
       speed += (target - speed) * 0.08;
       velocity *= 0.92;
@@ -87,7 +83,7 @@ export function Marquee() {
   }, []);
 
   return (
-    <section className="marquee" aria-label="Technical themes">
+    <section className="marquee" aria-label="Portfolio themes">
       <p className="sr-only">{portfolio.marquee.join(", ")}</p>
       <div ref={trackRef} className="marquee-track" aria-hidden="true">
         <MarqueeSet hidden />
