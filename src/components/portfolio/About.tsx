@@ -3,6 +3,7 @@ import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
 import { bootGsap, prefersReducedMotion, useReveals } from "@/lib/motion";
+import { withAccent } from "@/lib/text";
 import { SectionHead } from "./SectionHead";
 
 function useWordScrub(paragraphRef: React.RefObject<HTMLParagraphElement | null>) {
@@ -84,7 +85,7 @@ export function About() {
               A little context
             </p>
             <h2 id="about-heading" className="section-title about-heading" data-rv="mask">
-              <span className="rv-inner">{portfolio.about.heading}</span>
+              <span className="rv-inner">{withAccent(portfolio.about.heading)}</span>
             </h2>
 
             <p ref={paragraphRef} className="about-copy">

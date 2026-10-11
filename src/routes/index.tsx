@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { portfolio } from "@/data/portfolio";
 import { About } from "@/components/portfolio/About";
 import { Contact, SiteFooter } from "@/components/portfolio/Contact";
+import { Controls } from "@/components/portfolio/Controls";
 import { Cursor } from "@/components/portfolio/Cursor";
 import { Hero } from "@/components/portfolio/Hero";
 import { Intro } from "@/components/portfolio/Intro";
@@ -45,6 +46,7 @@ function Portfolio() {
       <Intro />
       <div className="grain" aria-hidden="true" />
       <Nav />
+      <Controls />
 
       <main className="relative">
         <Hero />

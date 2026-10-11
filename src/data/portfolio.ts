@@ -74,13 +74,13 @@ export const portfolio = {
   about: {
     label: "(01) About",
     note: "The person behind the screen",
-    heading: "Learning through the work.",
+    heading: "Learning *through* the work.",
     paragraph:
       "I'm Piyush, a first-year BTech Computer Science student graduating in 2029. I wrote my first lines of code in 2025, before college, and kept going. I work in C, C++, Python and JavaScript — and I use *AI tooling daily* as leverage: prompting, pairing, reviewing, shipping. Most of what I know came from *building small things* and opening them in a browser.",
     log: {
       label: "(03) Milestones",
       note: "The log so far",
-      title: "A short record of becoming a developer.",
+      title: "A short record of *becoming* a developer.",
       entries: [
         {
           year: "2025",
@@ -105,7 +105,7 @@ export const portfolio = {
   work: {
     label: "(02) Selected work",
     note: "Real projects, real repositories",
-    heading: "Things built to be used.",
+    heading: "Things built *to be used.*",
     projects: [
       {
         index: "01",
@@ -137,7 +137,7 @@ export const portfolio = {
   toolkit: {
     label: "(04) Toolkit",
     note: "What I actually use",
-    heading: "Tools I reach for.",
+    heading: "Tools I *reach for.*",
     rows: [
       {
         label: "Programming",
