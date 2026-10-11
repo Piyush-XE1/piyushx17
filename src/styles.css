@@ -407,6 +407,9 @@ html.lenis body {
 }
 
 .button-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   min-height: 3.25rem;
   align-items: center;
@@ -421,14 +424,39 @@ html.lenis body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition:
-    background-color var(--dur-fast) var(--ease-px),
+    color var(--dur) var(--ease-px),
     transform var(--dur-fast) var(--ease-px);
+}
+
+/* A paper-coloured wipe rises behind the label on hover. */
+.button-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-paper);
+  transform: translateY(101%);
+  transition: transform var(--dur) var(--ease-px);
 }
 
 .button-primary:hover,
 .button-primary:focus-visible {
-  background: #2443c5;
+  color: var(--color-ink);
   transform: translateY(-2px);
+}
+
+.button-primary:hover::before,
+.button-primary:focus-visible::before {
+  transform: translateY(0);
+}
+
+.button-primary .arrow {
+  transition: transform var(--dur-fast) var(--ease-px);
+}
+
+.button-primary:hover .arrow,
+.button-primary:focus-visible .arrow {
+  transform: translate(0.22rem, -0.22rem);
 }
 
 .button-primary:active {
@@ -1494,6 +1522,9 @@ html.lenis body {
 }
 
 .journey-marker {
+  transition:
+    transform var(--dur) var(--ease-px),
+    box-shadow var(--dur) var(--ease-px);
   position: absolute;
   top: 0.45rem;
   left: calc(clamp(1.75rem, 3vw, 3rem) * -1 - 0.32rem);
@@ -1528,6 +1559,7 @@ html.lenis body {
 }
 
 .journey-title {
+  transition: color var(--dur) var(--ease-px);
   max-width: 14ch;
   font-size: clamp(1.6rem, 2.7vw, 3rem);
   line-height: 1.02;
@@ -2414,4 +2446,293 @@ html.lenis body {
   .button-primary:active {
     transform: none !important;
   }
+}
+
+/* ============================================================================
+ *  UPGRADE — typography, micro-interactions, motion, page controllers
+ * ==========================================================================*/
+
+/* Typography: finer rendering and numerals everywhere, italic serif accents. */
+body {
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+}
+
+.meta,
+.section-head-label,
+.section-head-note,
+.hero-meta-row dd,
+.journey-year,
+.tool-item,
+.toolkit-row-number,
+.project-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.accent {
+  display: inline-block;
+  padding-right: 0.05em;
+  margin-right: -0.05em;
+  color: var(--color-signal);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.section-title .accent {
+  font-size: 1.04em;
+  line-height: 0.86;
+}
+
+/* Scroll progress hairline across the top of the viewport. */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 2px;
+  background: var(--color-signal);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Section rail: desktop with a fine pointer only. */
+.section-rail {
+  position: fixed;
+  top: 50%;
+  right: clamp(1rem, 2vw, 2.25rem);
+  z-index: 60;
+  display: none;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 64rem) and (pointer: fine) {
+  .section-rail {
+    display: block;
+  }
+}
+
+.section-rail ol {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rail-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  color: var(--muted-readable);
+  transition: color var(--dur-fast) var(--ease-px);
+}
+
+.rail-label {
+  display: inline-flex;
+  gap: 0.6rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity var(--dur-fast) var(--ease-px),
+    transform var(--dur-fast) var(--ease-px);
+}
+
+.rail-index {
+  color: var(--muted-readable);
+}
+
+.rail-tick {
+  width: 1.1rem;
+  height: 1px;
+  background: currentColor;
+  transition:
+    width var(--dur) var(--ease-px),
+    background-color var(--dur-fast) var(--ease-px);
+}
+
+.rail-link:hover .rail-label,
+.rail-link:focus-visible .rail-label,
+.rail-link[aria-current="location"] .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+.rail-link:hover,
+.rail-link:focus-visible,
+.rail-link[aria-current="location"] {
+  color: var(--color-signal);
+}
+
+.rail-link[aria-current="location"] .rail-tick {
+  width: 2.8rem;
+}
+
+/* Calm motion switch: bottom-right, remembered between visits. */
+.calm-toggle {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-hair-strong);
+  border-radius: 999px;
+  background: rgb(244 240 232 / 88%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    border-color var(--dur-fast) var(--ease-px),
+    color var(--dur-fast) var(--ease-px),
+    transform var(--dur-fast) var(--ease-px);
+}
+
+.calm-toggle:hover,
+.calm-toggle:focus-visible {
+  border-color: var(--color-signal);
+  color: var(--color-signal);
+  transform: translateY(-2px);
+}
+
+.calm-toggle-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-signal);
+}
+
+.calm-toggle[aria-pressed="false"] .calm-toggle-dot {
+  animation: calm-pulse 2.4s var(--ease-px) infinite;
+}
+
+.calm-toggle[aria-pressed="true"] .calm-toggle-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-signal);
+}
+
+@keyframes calm-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(49 85 231 / 45%);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 0.55rem rgb(49 85 231 / 0%);
+  }
+}
+
+/* Marquee: GSAP drives it when JS runs; CSS keeps the no-JS loop. */
+.js .marquee-track {
+  animation: none;
+}
+
+/* Project media: a perspective parent lets the card lean toward the pointer. */
+.project-media {
+  perspective: 1400px;
+}
+
+.project-media-button {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-media-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgb(255 255 255 / 26%),
+    transparent 46%
+  );
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  transition: opacity var(--dur-fast) var(--ease-px);
+}
+
+.project-media-button:hover::after {
+  opacity: 1;
+}
+
+/* Journey: the timeline line draws itself, and the current entry lights up. */
+.journey-list::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 1px;
+  background: var(--color-signal);
+  transform-origin: top center;
+  transform: scaleY(var(--draw, 1));
+  pointer-events: none;
+}
+
+.journey-entry.is-current .journey-marker {
+  transform: scale(1.55);
+  box-shadow:
+    0 0 0 5px rgb(49 85 231 / 16%),
+    0 0 0 1px var(--color-signal);
+}
+
+.journey-entry.is-current .journey-title {
+  color: var(--color-signal);
+}
+
+/* Toolkit: rows gain a quiet hover fill and the numbers pick up the accent. */
+.toolkit-row:hover .toolkit-row-number {
+  color: var(--color-paper);
+}
+
+.toolkit-row-number {
+  transition: color var(--dur-fast) var(--ease-px);
+}
+
+/* Calm motion: ambient loops are held still. */
+.px-calm *,
+.px-calm *::before,
+.px-calm *::after {
+  animation-play-state: paused !important;
+}
+
+.px-calm .calm-toggle-dot {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .calm-toggle-dot {
+    animation: none !important;
+  }
+
+  .rail-label,
+  .rail-tick,
+  .button-primary::before,
+  .button-primary .arrow {
+    transition: none !important;
+  }
+}
+
+/* Keep the italic overhang of the serif surname inside its mask. */
+.hero-title-line-serif {
+  padding-right: 0.1em;
 }
