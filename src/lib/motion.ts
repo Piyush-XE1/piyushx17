@@ -113,9 +113,10 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
         if (!inner.length) return;
         gsap.fromTo(
           inner,
-          { yPercent: 115 },
+          { yPercent: 115, y: 0 },
           {
             yPercent: 0,
+            y: 0,
             duration: DUR.slow,
             stagger: 0.07,
             scrollTrigger: { trigger: el, start: "top 88%", once: true },
@@ -126,14 +127,46 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
       root.querySelectorAll<HTMLElement>('[data-rv="fade"]').forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0 },
+          { opacity: 0, y: 20 },
           {
             opacity: 1,
+            y: 0,
             duration: DUR.base,
             delay: Number(el.dataset.rvDelay ?? 0),
             scrollTrigger: { trigger: el, start: "top 94%", once: true },
           },
         );
+      });
+
+      root.querySelectorAll<HTMLElement>('[data-rv="stagger"]').forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>("[data-rv-item]");
+        if (!items.length) return;
+        gsap.fromTo(
+          items,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: DUR.base,
+            stagger: 0.08,
+            scrollTrigger: { trigger: group, start: "top 90%", once: true },
+          },
+        );
+      });
+
+      root.querySelectorAll<HTMLElement>('[data-rv="image"]').forEach((frame) => {
+        const image = frame.querySelector<HTMLElement>(".project-image");
+        const timeline = gsap.timeline({
+          scrollTrigger: { trigger: frame, start: "top 90%", once: true },
+        });
+        timeline.fromTo(
+          frame,
+          { clipPath: "inset(0 0 100% 0)" },
+          { clipPath: "inset(0 0 0% 0)", duration: DUR.slow },
+        );
+        if (image) {
+          timeline.fromTo(image, { scale: 1.06 }, { scale: 1, duration: DUR.slow }, 0);
+        }
       });
 
       root.querySelectorAll<HTMLElement>('[data-rv="rule"]').forEach((el) => {
@@ -267,7 +300,7 @@ export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   if (scrollApi.lenis) {
-    scrollApi.lenis.scrollTo(el, { duration: DUR.slow, offset: 0 });
+    scrollApi.lenis.scrollTo(el, { duration: DUR.slow, offset: -72 });
     return;
   }
   el.scrollIntoView({

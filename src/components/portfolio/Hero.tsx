@@ -2,123 +2,191 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
-import { DUR, bootGsap, onIntroDone, prefersReducedMotion, useMotionTier } from "@/lib/motion";
+import { bootGsap, prefersReducedMotion, scrollToId, useMotionTier } from "@/lib/motion";
+import { ArrowIcon } from "./ArrowIcon";
 import { DotField } from "./DotField";
 
 function LiveClock() {
-  const [time, setTime] = useState("--:--:--");
+  const [time, setTime] = useState("--:--");
 
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Kolkata",
       hour: "2-digit",
       minute: "2-digit",
-      second: "2-digit",
       hour12: false,
     });
     const tick = () => setTime(formatter.format(new Date()));
     tick();
-    const id = window.setInterval(tick, 1000);
+    const id = window.setInterval(tick, 30_000);
     return () => window.clearInterval(id);
   }, []);
 
   return <span className="tabular-nums">{time} IST</span>;
 }
 
-const Sep = () => <span aria-hidden="true" className="h-3 w-px shrink-0 bg-hair-strong" />;
+function AnchorButton({
+  href,
+  children,
+  variant = "primary",
+}: {
+  href: string;
+  children: React.ReactNode;
+  variant?: "primary" | "text";
+}) {
+  const id = href.slice(1);
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        event.preventDefault();
+        scrollToId(id);
+        window.history.replaceState(null, "", href);
+      }}
+      className={variant === "primary" ? "button-primary" : "arrow-link"}
+      data-cursor="Go"
+    >
+      <span>{children}</span>
+      <ArrowIcon direction="down-right" />
+    </a>
+  );
+}
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const wordRef = useRef<HTMLHeadingElement>(null);
-  const metaRef = useRef<HTMLDivElement>(null);
+  const ornamentRef = useRef<HTMLDivElement>(null);
   const tier = useMotionTier();
 
   useEffect(() => {
-    const word = wordRef.current;
-    const meta = metaRef.current;
-    if (!word || !meta) return;
+    const section = sectionRef.current;
+    if (!section) return;
 
-    const letters = word.querySelectorAll<HTMLElement>(".rv-inner");
-    const extras = meta.querySelectorAll<HTMLElement>("[data-hero-fade]");
+    const lines = section.querySelectorAll<HTMLElement>("[data-hero-line] .rv-inner");
+    const extras = section.querySelectorAll<HTMLElement>("[data-hero-fade]");
+    const ornament = ornamentRef.current;
 
     if (tier === "reduced" || prefersReducedMotion() || !bootGsap()) {
-      gsap.set([...letters, ...extras], { clearProps: "all", opacity: 1, yPercent: 0 });
+      gsap.set([...lines, ...extras, ornament], {
+        clearProps: "all",
+        opacity: 1,
+        y: 0,
+        yPercent: 0,
+      });
       return;
     }
 
-    let timeline: gsap.core.Timeline | null = null;
-    const unsubscribe = onIntroDone(() => {
-      timeline = gsap.timeline();
-      timeline
-        .fromTo(
-          letters,
-          { yPercent: 112 },
-          { yPercent: 0, duration: 0.95, stagger: 0.05, ease: "px" },
-        )
+    const ctx = gsap.context(() => {
+      const intro = gsap.timeline({ defaults: { ease: "px" }, delay: 0.08 });
+      intro
+        .fromTo(lines, { yPercent: 112, y: 0 }, { yPercent: 0, y: 0, duration: 1.05, stagger: 0.1 })
         .fromTo(
           extras,
-          { opacity: 0 },
-          { opacity: 1, duration: DUR.base, stagger: 0.08, ease: "px" },
-          "-=0.8",
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, stagger: 0.07 },
+          "-=0.72",
         );
-    });
 
-    return () => {
-      unsubscribe();
-      timeline?.kill();
-    };
+      if (ornament) {
+        intro.fromTo(
+          ornament,
+          { scale: 0.86, rotate: -8, opacity: 0 },
+          { scale: 1, rotate: 0, opacity: 1, duration: 1.1 },
+          0.18,
+        );
+        gsap.to(ornament, {
+          yPercent: 20,
+          rotate: 7,
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      }
+    }, section);
+
+    return () => ctx.revert();
   }, [tier]);
 
   return (
-    <section
-      id="top"
-      ref={sectionRef}
-      aria-labelledby="hero-title"
-      className="relative flex min-h-svh flex-col overflow-hidden pt-24"
-    >
-      <DotField className="absolute inset-0 h-full w-full" />
+    <section id="top" ref={sectionRef} aria-labelledby="hero-title" className="hero">
+      <DotField className="hero-dots" />
 
-      <div className="frame relative z-10 flex flex-1 items-end pb-[4svh]">
-        <h1 id="hero-title" ref={wordRef} className="wordmark" aria-label={portfolio.identity.name}>
-          {portfolio.identity.wordmark.split("").map((letter, index) => (
-            <span key={`${letter}-${index}`} className="mask" data-hero-letter aria-hidden="true">
-              <span className="rv-inner">{letter}</span>
-            </span>
-          ))}
-        </h1>
+      <div ref={ornamentRef} className="hero-orbit" aria-hidden="true">
+        <span className="hero-orbit-code">{"{ }"}</span>
+        <span className="hero-orbit-label">BUILD / TEST / LEARN</span>
       </div>
 
-      <div ref={metaRef} className="relative z-10 border-t border-hair">
-        <div className="frame grid grid-cols-12 items-baseline gap-x-gutter gap-y-4 py-6 md:py-7">
-          <p className="dsp-3 col-span-12 max-w-[36ch] text-paper lg:col-span-6" data-hero-fade>
-            {portfolio.hero.line}
-          </p>
-
-          <ul className="col-span-12 flex flex-wrap items-center gap-x-5 gap-y-3 lg:col-span-6 lg:justify-end">
-            {portfolio.hero.meta.map((item, index) => (
-              <li key={item.label} className="flex items-center gap-5" data-hero-fade>
-                {index > 0 ? <Sep /> : null}
-                {index === 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="size-[5px] shrink-0 rounded-full bg-signal"
-                    title="Availability"
-                  />
-                ) : null}
-                <span className="meta text-paper">
-                  <span className="sr-only">{item.label}: </span>
-                  {item.value}
-                </span>
-              </li>
-            ))}
-            <li className="flex items-center gap-5" data-hero-fade>
-              <Sep />
-              <span className="meta text-paper">
-                <LiveClock />
-              </span>
-            </li>
-          </ul>
+      <div className="frame hero-inner">
+        <div className="hero-topline" data-hero-fade>
+          <p className="meta text-paper">{portfolio.hero.eyebrow}</p>
+          <p className="meta hero-folio">Portfolio / 2026</p>
         </div>
+
+        <h1 id="hero-title" className="hero-title" aria-label={portfolio.identity.name}>
+          <span className="mask hero-title-mask" data-hero-line>
+            <span className="rv-inner hero-title-line">{portfolio.identity.firstName}</span>
+          </span>
+          <span className="hero-title-row">
+            <span className="mask hero-title-mask" data-hero-line>
+              <span className="rv-inner hero-title-line hero-title-line-serif">
+                {portfolio.identity.lastName}
+              </span>
+            </span>
+            <span className="hero-title-aside" data-hero-fade aria-hidden="true">
+              <span>Software</span>
+              <span>Developer</span>
+            </span>
+          </span>
+        </h1>
+
+        <div className="hero-bottom">
+          <div className="hero-intro" data-hero-fade>
+            <p className="hero-statement">{portfolio.hero.line}</p>
+            <div className="hero-actions">
+              <AnchorButton href="#work">Explore work</AnchorButton>
+              <AnchorButton href="#contact" variant="text">
+                Let's talk
+              </AnchorButton>
+            </div>
+          </div>
+
+          <dl className="hero-meta" data-hero-fade>
+            {portfolio.hero.meta.map((item) => (
+              <div key={item.label} className="hero-meta-row">
+                <dt>{item.label}</dt>
+                <dd>
+                  {item.label === "Status" ? (
+                    <span className="status-dot" aria-hidden="true" />
+                  ) : null}
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+            <div className="hero-meta-row">
+              <dt>Local time</dt>
+              <dd>
+                <LiveClock />
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <a
+          href="#about"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollToId("about");
+          }}
+          className="hero-scroll"
+          data-hero-fade
+          data-cursor="Scroll"
+        >
+          <span>Scroll to discover</span>
+          <span className="hero-scroll-line" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );
