@@ -1,18 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+
 import { portfolio } from "@/data/portfolio";
-import { AmbientBackground } from "@/components/site/background";
-import { ScrollProgress } from "@/components/site/motion";
-import { Nav } from "@/components/site/nav";
-import {
-  About,
-  Contact,
-  Footer,
-  Hero,
-  Marquee,
-  Milestones,
-  Skills,
-  Work,
-} from "@/components/site/sections";
+import { About } from "@/components/portfolio/About";
+import { Contact, SiteFooter } from "@/components/portfolio/Contact";
+import { Cursor } from "@/components/portfolio/Cursor";
+import { Hero } from "@/components/portfolio/Hero";
+import { Intro } from "@/components/portfolio/Intro";
+import { Nav } from "@/components/portfolio/Nav";
+import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
+import { Toolkit } from "@/components/portfolio/Toolkit";
+import { Work } from "@/components/portfolio/Work";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,7 +26,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content: "A minimal portfolio with professional motion graphics.",
+        content: "First-year BTech CSE student. I build with AI and ship fast.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,21 +38,21 @@ export const Route = createFileRoute("/")({
 function Portfolio() {
   return (
     <>
-      <AmbientBackground />
-      <ScrollProgress />
+      <SmoothScroll />
+      <Cursor />
+      <Intro />
+      <div className="grain" aria-hidden="true" />
       <Nav />
 
       <main className="relative">
         <Hero />
-        <Marquee />
-        <About />
         <Work />
-        <Milestones />
-        <Skills />
+        <About />
+        <Toolkit />
         <Contact />
       </main>
 
-      <Footer />
+      <SiteFooter />
     </>
   );
 }
