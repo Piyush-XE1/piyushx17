@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
+import { withAccent } from "@/lib/text";
 import { bootGsap, prefersReducedMotion, scrollToId, useMotionTier } from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
-import { DotField } from "./DotField";
 
 function LiveClock() {
   const [time, setTime] = useState("--:--");
@@ -25,48 +25,28 @@ function LiveClock() {
   return <span className="tabular-nums">{time} IST</span>;
 }
 
-function AnchorButton({
-  href,
-  children,
-  variant = "primary",
-}: {
-  href: string;
-  children: React.ReactNode;
-  variant?: "primary" | "text";
-}) {
-  const id = href.slice(1);
-  return (
-    <a
-      href={href}
-      onClick={(event) => {
-        event.preventDefault();
-        scrollToId(id);
-        window.history.replaceState(null, "", href);
-      }}
-      className={variant === "primary" ? "button-primary" : "arrow-link"}
-      data-cursor="Go"
-    >
-      <span>{children}</span>
-      <ArrowIcon direction="down-right" />
-    </a>
-  );
-}
-
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const ornamentRef = useRef<HTMLDivElement>(null);
+  const artworkRef = useRef<HTMLDivElement>(null);
   const tier = useMotionTier();
+  const bioSnippet = portfolio.about.paragraphs.introduction.split(" I explore")[0];
+  const outboundLinks = [
+    ...(portfolio.contact.email
+      ? [{ label: "Email", href: `mailto:${portfolio.contact.email}` }]
+      : []),
+    ...portfolio.contact.links,
+  ];
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
 
     const lines = section.querySelectorAll<HTMLElement>("[data-hero-line] .rv-inner");
-    const extras = section.querySelectorAll<HTMLElement>("[data-hero-fade]");
-    const ornament = ornamentRef.current;
+    const extras = section.querySelectorAll<HTMLElement>("[data-hero-fade]:not(.hero-art)");
+    const artwork = artworkRef.current;
 
     if (tier === "reduced" || prefersReducedMotion() || !bootGsap()) {
-      gsap.set([...lines, ...extras, ornament], {
+      gsap.set([...lines, ...extras, artwork], {
         clearProps: "all",
         opacity: 1,
         y: 0,
@@ -81,20 +61,20 @@ export function Hero() {
         .fromTo(lines, { yPercent: 112, y: 0 }, { yPercent: 0, y: 0, duration: 1.05, stagger: 0.1 })
         .fromTo(
           extras,
-          { y: 18, opacity: 0 },
+          { y: 16, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.75, stagger: 0.07 },
           "-=0.72",
         );
 
-      if (ornament) {
+      if (artwork) {
         intro.fromTo(
-          ornament,
-          { scale: 0.86, rotate: -8, opacity: 0 },
-          { scale: 1, rotate: 0, opacity: 1, duration: 1.1 },
+          artwork,
+          { y: 18, rotate: 0, opacity: 0 },
+          { y: 0, rotate: 5, opacity: 1, duration: 0.9 },
           0.18,
         );
-        gsap.to(ornament, {
-          yPercent: 20,
+        gsap.to(artwork, {
+          yPercent: 9,
           rotate: 7,
           ease: "none",
           scrollTrigger: {
@@ -112,81 +92,114 @@ export function Hero() {
 
   return (
     <section id="top" ref={sectionRef} aria-labelledby="hero-title" className="hero">
-      <DotField className="hero-dots" />
-
-      <div ref={ornamentRef} className="hero-orbit" aria-hidden="true">
-        <span className="hero-orbit-code">{"{ }"}</span>
-        <span className="hero-orbit-label">BUILD / TEST / LEARN</span>
-      </div>
-
       <div className="frame hero-inner">
         <div className="hero-topline" data-hero-fade>
-          <p className="meta text-paper">{portfolio.hero.eyebrow}</p>
+          <p className="meta">{portfolio.hero.eyebrow}</p>
           <p className="meta hero-folio">Portfolio / 2026</p>
         </div>
 
         <h1 id="hero-title" className="hero-title" aria-label={portfolio.identity.name}>
-          <span className="mask hero-title-mask" data-hero-line>
-            <span className="rv-inner hero-title-line">{portfolio.identity.firstName}</span>
+          <span className="mask hero-title-mask hero-title-row hero-title-row-first" data-hero-line>
+            <span className="rv-inner hero-title-line hero-title-line-first">
+              {portfolio.identity.firstName}
+            </span>
           </span>
-          <span className="hero-title-row">
-            <span className="mask hero-title-mask" data-hero-line>
-              <span className="rv-inner hero-title-line hero-title-line-serif">
-                {portfolio.identity.lastName}
+          <span className="mask hero-title-mask hero-title-row hero-title-row-last" data-hero-line>
+            <span className="rv-inner hero-title-line hero-title-line-last">
+              {portfolio.identity.lastName}
+              <span className="hero-period" aria-hidden="true">
+                .
               </span>
             </span>
-            <span className="hero-title-aside" data-hero-fade aria-hidden="true">
-              <span>Software</span>
-              <span>Developer</span>
-            </span>
+          </span>
+          <span className="hero-title-side-note" aria-hidden="true">
+            <span>Field notes / 01</span>
+            <span>{portfolio.hero.meta[0]?.value}</span>
           </span>
         </h1>
 
-        <div className="hero-bottom">
+        <div className="hero-editorial-grid">
           <div className="hero-intro" data-hero-fade>
-            <p className="hero-statement">{portfolio.hero.line}</p>
-            <div className="hero-actions">
-              <AnchorButton href="#work">Explore work</AnchorButton>
-              <AnchorButton href="#contact" variant="text">
-                Let's talk
-              </AnchorButton>
-            </div>
+            <span className="hero-asterisk" aria-hidden="true">
+              *
+            </span>
+            <p className="hero-statement">{withAccent(portfolio.hero.line)}</p>
+            <a
+              href="#work"
+              className="arrow-link hero-work-link"
+              onClick={(event) => {
+                event.preventDefault();
+                scrollToId("work");
+                window.history.replaceState(null, "", "#work");
+              }}
+            >
+              <span>Explore selected work</span>
+              <ArrowIcon />
+            </a>
           </div>
 
-          <dl className="hero-meta" data-hero-fade>
-            {portfolio.hero.meta.map((item) => (
-              <div key={item.label} className="hero-meta-row">
-                <dt>{item.label}</dt>
-                <dd>
-                  {item.label === "Status" ? (
-                    <span className="status-dot" aria-hidden="true" />
-                  ) : null}
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-            <div className="hero-meta-row">
-              <dt>Local time</dt>
-              <dd>
-                <LiveClock />
-              </dd>
+          <figure className="hero-art">
+            <div ref={artworkRef} className="hero-art-square" aria-hidden="true">
+              <span className="hero-art-issue">Portfolio / 2026</span>
+              <span className="hero-art-monogram">{portfolio.identity.monogram}</span>
+              <span className="hero-art-star">✳</span>
+              <span className="hero-art-side">Ideas into software</span>
+              <span className="hero-art-footer">{portfolio.hero.meta[0]?.value}</span>
             </div>
-          </dl>
+            <figcaption className="hero-art-caption" data-hero-fade>
+              <span>{portfolio.hero.eyebrow}</span>
+              <span>{portfolio.identity.role}</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <a
-          href="#about"
-          onClick={(event) => {
-            event.preventDefault();
-            scrollToId("about");
-          }}
-          className="hero-scroll"
-          data-hero-fade
-          data-cursor="Scroll"
-        >
-          <span>Scroll to discover</span>
-          <span className="hero-scroll-line" aria-hidden="true" />
-        </a>
+        <div className="hero-bottom" data-hero-fade>
+          <div className="hero-bottom-cell hero-bio">
+            <p className="meta hero-cell-label">Profile / 01</p>
+            <p className="hero-bio-copy">{withAccent(bioSnippet)}</p>
+          </div>
+
+          <div className="hero-bottom-cell hero-details">
+            <p className="meta hero-cell-label">Details / 02</p>
+            <dl className="hero-meta">
+              {portfolio.hero.meta.map((item) => (
+                <div key={item.label} className="hero-meta-row">
+                  <dt>{item.label}</dt>
+                  <dd>
+                    {item.label === "Status" ? (
+                      <span className="status-dot" aria-hidden="true" />
+                    ) : null}
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+              <div className="hero-meta-row">
+                <dt>Local time</dt>
+                <dd>
+                  <LiveClock />
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="hero-bottom-cell hero-outbound">
+            <p className="meta hero-cell-label">Elsewhere / 03</p>
+            <ul>
+              {outboundLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={link.href.startsWith("mailto:") ? undefined : "noreferrer noopener"}
+                  >
+                    <span>{link.label}</span>
+                    <ArrowIcon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

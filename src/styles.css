@@ -1,92 +1,36 @@
 @import "tailwindcss" source(none);
 @source "../src";
 
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk-latin-400-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk-latin-500-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk-latin-600-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk-latin-700-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "DM Serif Display";
-  src: url("/fonts/dm-serif-display-latin-400-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "DM Serif Display";
-  src: url("/fonts/dm-serif-display-latin-400-italic.woff2") format("woff2");
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
 /* ============================================================================
- *  DESIGN TOKENS — warm editorial surface, deep ink, one electric accent.
+ *  DESIGN TOKENS — warm ivory surface, deep ink, electric cobalt accent.
  *  The legacy token names remain so existing Tailwind utilities keep working:
  *  ink = page surface, paper = foreground text.
  * ==========================================================================*/
 
 @theme {
-  --color-ink: #f4f0e8;
-  --color-paper: #171717;
-  --color-signal: #3155e7;
-  --color-muted: #77756f;
-  --color-hair: #d9d4ca;
-  --color-hair-strong: #aaa59c;
+  --color-ink: #f5f2eb;
+  --color-ink: oklch(0.963 0.013 87);
+  --color-paper: #1d1f21;
+  --color-paper: oklch(0.19 0.006 80);
+  --color-signal: #2554d7;
+  --color-signal: oklch(0.48 0.23 264);
+  --color-muted: #6e6d68;
+  --color-muted: oklch(0.46 0.01 80);
+  --color-hair: rgb(29 31 33 / 22%);
+  --color-hair: oklch(0.19 0.006 80 / 22%);
+  --color-hair-strong: rgb(29 31 33 / 38%);
+  --color-hair-strong: oklch(0.19 0.006 80 / 38%);
+  --color-paper-secondary: #e8e5dd;
+  --color-paper-secondary: oklch(0.91 0.012 87);
 
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --ease-px: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --spacing-frame: clamp(1.25rem, 3.3vw, 3.75rem);
+  --spacing-frame: clamp(1.25rem, 3.43vw, 3rem);
   --spacing-rhythm: clamp(7rem, 11vw, 12rem);
   --spacing-gutter: clamp(1rem, 1.7vw, 1.9rem);
 }
@@ -101,8 +45,8 @@
     --dur-fast: 0.45s;
     --dur: 0.72s;
     --dur-slow: 1.05s;
-    /* Small secondary copy needs a darker companion to the #77756F palette token. */
-    --muted-readable: #66645f;
+    --muted-readable: #6e6d68;
+    --muted-readable: oklch(0.46 0.01 80);
   }
 
   *,
@@ -470,7 +414,7 @@ html.lenis body {
   flex: 0 0 auto;
   border-radius: 50%;
   background: var(--color-signal);
-  box-shadow: 0 0 0 0.22rem rgb(49 85 231 / 14%);
+  box-shadow: 0 0 0 0.22rem rgb(37 84 215 / 14%);
 }
 
 /* subtle print texture; fixed and completely non-interactive */
@@ -553,9 +497,9 @@ html.lenis body {
 
 .site-nav.is-scrolled,
 .site-nav.is-open {
-  border-color: rgb(217 212 202 / 82%);
-  background: rgb(244 240 232 / 94%);
-  box-shadow: 0 0.7rem 2.5rem rgb(23 23 23 / 4%);
+  border-color: rgb(29 31 33 / 22%);
+  background: rgb(245 242 235 / 94%);
+  box-shadow: 0 0.7rem 2.5rem rgb(29 31 33 / 4%);
 }
 
 .site-nav-inner {
@@ -821,7 +765,7 @@ html.lenis body {
   width: clamp(16rem, 32vw, 35rem);
   aspect-ratio: 1;
   place-items: center;
-  border: 1px solid rgb(49 85 231 / 42%);
+  border: 1px solid rgb(37 84 215 / 42%);
   border-radius: 50%;
   color: var(--color-signal);
   will-change: transform;
@@ -836,7 +780,7 @@ html.lenis body {
 
 .hero-orbit::before {
   inset: 13%;
-  border: 1px dashed rgb(49 85 231 / 28%);
+  border: 1px dashed rgb(37 84 215 / 28%);
 }
 
 .hero-orbit::after {
@@ -845,7 +789,7 @@ html.lenis body {
   width: 0.7rem;
   height: 0.7rem;
   background: var(--color-signal);
-  box-shadow: 0 0 0 0.35rem rgb(49 85 231 / 12%);
+  box-shadow: 0 0 0 0.35rem rgb(37 84 215 / 12%);
 }
 
 .hero-orbit-code {
@@ -1158,6 +1102,15 @@ html.lenis body {
   letter-spacing: -0.052em;
 }
 
+.about-copy-secondary {
+  max-width: 48ch;
+  margin-top: 2.25rem;
+  font-size: clamp(1.05rem, 1.55vw, 1.4rem);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+}
+
 .about-word {
   opacity: 1;
 }
@@ -1214,7 +1167,7 @@ html.lenis body {
  * ==========================================================================*/
 
 .work-section {
-  background: #efeae1;
+  background: var(--color-paper-secondary);
 }
 
 .work-heading-row {
@@ -1270,7 +1223,7 @@ html.lenis body {
   display: block;
   width: 100%;
   overflow: hidden;
-  background: #ddd8ce;
+  background: var(--color-paper-secondary);
   text-align: left;
 }
 
@@ -1287,10 +1240,7 @@ html.lenis body {
   display: grid;
   place-items: center;
   border: 1px solid var(--color-hair);
-  background:
-    linear-gradient(var(--color-hair) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-hair) 1px, transparent 1px);
-  background-size: 2.5rem 2.5rem;
+  background: var(--color-paper-secondary);
 }
 
 .project-media-action {
@@ -1331,6 +1281,15 @@ html.lenis body {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-stage {
+  margin-top: 0.8rem;
+  color: var(--color-signal);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -1419,7 +1378,7 @@ html.lenis body {
   justify-content: space-between;
   gap: 2rem;
   border-bottom: 1px solid var(--color-hair);
-  background: rgb(244 240 232 / 96%);
+  background: rgb(245 242 235 / 96%);
 }
 
 .project-dialog-close {
@@ -1571,7 +1530,7 @@ html.lenis body {
  * ==========================================================================*/
 
 .toolkit-section {
-  background: #eae5dc;
+  background: var(--color-paper-secondary);
 }
 
 .toolkit-heading-row {
@@ -1606,7 +1565,7 @@ html.lenis body {
 
 .toolkit-row:hover {
   padding-inline: 1rem;
-  background: rgb(49 85 231 / 5%);
+  background: rgb(37 84 215 / 5%);
 }
 
 .toolkit-row-number,
@@ -1682,7 +1641,7 @@ html.lenis body {
 }
 
 .contact-section .rule {
-  background: rgb(244 240 232 / 22%);
+  background: rgb(245 242 235 / 22%);
 }
 
 .contact-section .section-head-label {
@@ -1690,7 +1649,7 @@ html.lenis body {
 }
 
 .contact-section .section-head-note {
-  color: rgb(244 240 232 / 55%);
+  color: rgb(245 242 235 / 55%);
 }
 
 .contact-eyebrow {
@@ -1698,7 +1657,7 @@ html.lenis body {
   align-items: center;
   gap: 0.8rem;
   margin-bottom: 2rem;
-  color: rgb(244 240 232 / 65%);
+  color: rgb(245 242 235 / 65%);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
@@ -1717,7 +1676,7 @@ html.lenis body {
 }
 
 .contact-title-serif {
-  color: #6f88f0;
+  color: var(--color-signal);
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
@@ -1730,12 +1689,12 @@ html.lenis body {
   gap: clamp(3rem, 8vw, 10rem);
   margin-top: clamp(4rem, 8vw, 8rem);
   padding-top: 1.5rem;
-  border-top: 1px solid rgb(244 240 232 / 22%);
+  border-top: 1px solid rgb(245 242 235 / 22%);
 }
 
 .contact-body {
   max-width: 41ch;
-  color: rgb(244 240 232 / 62%);
+  color: rgb(245 242 235 / 62%);
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   line-height: 1.65;
 }
@@ -1750,7 +1709,7 @@ html.lenis body {
   justify-content: space-between;
   gap: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgb(244 240 232 / 35%);
+  border-bottom: 1px solid rgb(245 242 235 / 35%);
   color: var(--color-ink);
   font-size: clamp(1.8rem, 3.8vw, 4.5rem);
   font-weight: 500;
@@ -1761,6 +1720,16 @@ html.lenis body {
     border-color var(--dur-fast) var(--ease-px);
 }
 
+.contact-primary-link.is-email {
+  font-size: clamp(1rem, 2.1vw, 2rem);
+  letter-spacing: -0.025em;
+}
+
+.contact-primary-link.is-email > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .contact-primary-link .arrow {
   width: 0.72em;
   height: 0.72em;
@@ -1768,8 +1737,8 @@ html.lenis body {
 
 .contact-primary-link:hover,
 .contact-primary-link:focus-visible {
-  border-color: #6f88f0;
-  color: #8ca0f5;
+  border-color: var(--color-signal);
+  color: var(--color-signal);
 }
 
 .contact-email-note {
@@ -1777,8 +1746,8 @@ html.lenis body {
   justify-content: space-between;
   gap: 2rem;
   padding-block: 1rem;
-  border-bottom: 1px solid rgb(244 240 232 / 18%);
-  color: rgb(244 240 232 / 52%);
+  border-bottom: 1px solid rgb(245 242 235 / 18%);
+  color: rgb(245 242 235 / 52%);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.1em;
@@ -1799,8 +1768,8 @@ html.lenis body {
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1rem;
-  border-bottom: 1px solid rgb(244 240 232 / 18%);
-  color: rgb(244 240 232 / 70%);
+  border-bottom: 1px solid rgb(245 242 235 / 18%);
+  color: rgb(245 242 235 / 70%);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.09em;
@@ -1810,13 +1779,13 @@ html.lenis body {
 
 .contact-social-link:hover,
 .contact-social-link:focus-visible {
-  color: #8ca0f5;
+  color: var(--color-signal);
 }
 
 .site-footer {
-  border-top: 1px solid rgb(244 240 232 / 16%);
+  border-top: 1px solid rgb(245 242 235 / 16%);
   background: var(--color-paper);
-  color: rgb(244 240 232 / 52%);
+  color: rgb(245 242 235 / 52%);
 }
 
 .site-footer-inner {
@@ -1847,7 +1816,7 @@ html.lenis body {
 
 .site-footer-inner button:hover,
 .site-footer-inner button:focus-visible {
-  color: #8ca0f5;
+  color: var(--color-signal);
 }
 
 /* ============================================================================
@@ -1865,7 +1834,7 @@ html.lenis body {
   place-items: center;
   border: 1px solid var(--color-signal);
   border-radius: 50%;
-  background: rgb(244 240 232 / 88%);
+  background: rgb(245 242 235 / 88%);
   color: var(--color-signal);
   pointer-events: none;
   opacity: 0;
@@ -2157,6 +2126,11 @@ html.lenis body {
     max-width: none;
     margin-top: 3rem;
     font-size: clamp(1.65rem, 7.7vw, 2.7rem);
+  }
+
+  .about-copy-secondary {
+    margin-top: 1.5rem;
+    font-size: 1rem;
   }
 
   .about-facts {
@@ -2452,9 +2426,12 @@ html.lenis body {
  *  UPGRADE — typography, micro-interactions, motion, page controllers
  * ==========================================================================*/
 
-/* Typography: finer rendering and numerals everywhere, italic serif accents. */
+/* Shared refinements for text rendering, labels and small interaction details. */
 body {
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-feature-settings:
+    "kern" 1,
+    "liga" 1,
+    "calt" 1;
   text-rendering: optimizeLegibility;
 }
 
@@ -2578,66 +2555,6 @@ body {
   width: 2.8rem;
 }
 
-/* Calm motion switch: bottom-right, remembered between visits. */
-.calm-toggle {
-  position: fixed;
-  bottom: 1.25rem;
-  right: 1.25rem;
-  z-index: 60;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--color-hair-strong);
-  border-radius: 999px;
-  background: rgb(244 240 232 / 88%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: var(--color-paper);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition:
-    border-color var(--dur-fast) var(--ease-px),
-    color var(--dur-fast) var(--ease-px),
-    transform var(--dur-fast) var(--ease-px);
-}
-
-.calm-toggle:hover,
-.calm-toggle:focus-visible {
-  border-color: var(--color-signal);
-  color: var(--color-signal);
-  transform: translateY(-2px);
-}
-
-.calm-toggle-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--color-signal);
-}
-
-.calm-toggle[aria-pressed="false"] .calm-toggle-dot {
-  animation: calm-pulse 2.4s var(--ease-px) infinite;
-}
-
-.calm-toggle[aria-pressed="true"] .calm-toggle-dot {
-  background: transparent;
-  box-shadow: inset 0 0 0 1px var(--color-signal);
-}
-
-@keyframes calm-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(49 85 231 / 45%);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 0.55rem rgb(49 85 231 / 0%);
-  }
-}
-
 /* Marquee: GSAP drives it when JS runs; CSS keeps the no-JS loop. */
 .js .marquee-track {
   animation: none;
@@ -2651,26 +2568,6 @@ body {
 .project-media-button {
   transform-style: preserve-3d;
   will-change: transform;
-}
-
-.project-media-button::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(
-    circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
-    rgb(255 255 255 / 26%),
-    transparent 46%
-  );
-  opacity: 0;
-  pointer-events: none;
-  mix-blend-mode: soft-light;
-  transition: opacity var(--dur-fast) var(--ease-px);
-}
-
-.project-media-button:hover::after {
-  opacity: 1;
 }
 
 /* Journey: the timeline line draws itself, and the current entry lights up. */
@@ -2690,7 +2587,7 @@ body {
 .journey-entry.is-current .journey-marker {
   transform: scale(1.55);
   box-shadow:
-    0 0 0 5px rgb(49 85 231 / 16%),
+    0 0 0 5px rgb(37 84 215 / 16%),
     0 0 0 1px var(--color-signal);
 }
 
@@ -2707,20 +2604,8 @@ body {
   transition: color var(--dur-fast) var(--ease-px);
 }
 
-/* Calm motion: ambient loops are held still. */
-.px-calm *,
-.px-calm *::before,
-.px-calm *::after {
-  animation-play-state: paused !important;
-}
-
-.px-calm .calm-toggle-dot {
-  animation: none !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track,
-  .calm-toggle-dot {
+  .marquee-track {
     animation: none !important;
   }
 
@@ -2735,13 +2620,4 @@ body {
 /* Keep the italic overhang of the serif surname inside its mask. */
 .hero-title-line-serif {
   padding-right: 0.1em;
-}
-
-/* Smaller motion pill on phones so it never crowds the content. */
-@media (max-width: 47.99rem) {
-  .calm-toggle {
-    right: 0.9rem;
-    bottom: 0.9rem;
-    padding: 0.45rem 0.7rem;
-  }
 }
