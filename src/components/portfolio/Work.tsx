@@ -2,51 +2,45 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { portfolio, type Project } from "@/data/portfolio";
-import {
-  DUR,
-  bootGsap,
-  lockScroll,
-  prefersReducedMotion,
-  useFinePointer,
-  useMotionTier,
-  useReveals,
-  useTilt,
-} from "@/lib/motion";
+import { DUR, bootGsap, lockScroll, prefersReducedMotion, useReveals } from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
 import { withAccent } from "@/lib/text";
 import { SectionHead } from "./SectionHead";
 
 function ProjectFrame({ project, eager = false }: { project: Project; eager?: boolean }) {
-  if (!project.image) {
-    return (
-      <div className="project-image project-image-placeholder">
-        <span className="meta">Preview not available</span>
-      </div>
-    );
-  }
+  const artworkMark = project.index === "02" ? "✳" : "";
 
   return (
-    <img
-      src={project.image}
-      alt={project.imageAlt || project.title}
-      width={1600}
-      height={1000}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      className="project-image"
-    />
+    <span
+      className={`project-image project-art project-art-${project.index}`}
+      role="img"
+      aria-label={`${project.title} editorial artwork${project.imageAlt ? ` featuring ${project.imageAlt}` : ""}`}
+    >
+      {project.image ? (
+        <img
+          src={project.image}
+          alt=""
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          className="project-art-image"
+        />
+      ) : null}
+      <span className="project-art-content" aria-hidden="true">
+        <span className="project-art-overline">
+          {project.index} / {project.year}
+        </span>
+        {artworkMark ? <span className="project-art-mark">{artworkMark}</span> : null}
+        <span className="project-art-title">{project.title}</span>
+        {project.stage ? <span className="project-art-stage">{project.stage}</span> : null}
+      </span>
+    </span>
   );
 }
 
-/** The project media button leans toward the pointer and carries a sheen. */
+/** Flat typographic artwork remains keyboard-accessible and opens project details. */
 function ProjectMediaButton({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const fine = useFinePointer();
-  const tier = useMotionTier();
-  const ref = useTilt<HTMLButtonElement>(fine && tier === "full", 3.5);
-
   return (
     <button
-      ref={ref}
       type="button"
       onClick={onOpen}
       aria-label={`Open details for ${project.title}`}
@@ -158,7 +152,9 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
           </div>
 
           <div className="project-dialog-copy">
-            <p className="section-kicker">{project.year} / Case study</p>
+            <p className="section-kicker">
+              {project.year} / {project.stage ?? "Case study"}
+            </p>
             <h2 id="project-detail-title" className="project-dialog-title">
               {project.title}
             </h2>
@@ -218,7 +214,7 @@ export function Work() {
             <span className="rv-inner">{withAccent(portfolio.work.heading)}</span>
           </h2>
           <p className="work-heading-note body-copy" data-rv="fade">
-            Selected products built across the browser, local-first state and AI-assisted workflows.
+            {portfolio.work.intro}
           </p>
         </div>
 
@@ -237,6 +233,12 @@ export function Work() {
                   <span>{project.index}</span>
                   <span>{project.year}</span>
                 </div>
+
+                {project.stage ? (
+                  <p className="project-stage" data-rv-item>
+                    {project.stage}
+                  </p>
+                ) : null}
 
                 <h3 className="project-title" data-rv-item>
                   {project.title}

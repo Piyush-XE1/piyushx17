@@ -1,20 +1,20 @@
 # Piyush Yadav — Portfolio
 
-A typography-led developer portfolio with an editorial visual system, asymmetric layouts and restrained motion. Built with TanStack Start, React 19, Tailwind CSS v4, GSAP ScrollTrigger and Lenis.
+A typography-first developer portfolio with the energy of a cut-and-paste print zine: oversized display type, serif interruptions, highlighter colors, paper scraps and asymmetric project spreads. Built with TanStack Start, React 19, Tailwind CSS v4, GSAP ScrollTrigger and Lenis.
 
 ## Design system
 
-- **Palette:** warm ivory `#F4F0E8`, deep ink `#171717`, electric cobalt `#3155E7`, muted text `#77756F` and hairlines `#D9D4CA`.
-- **Typography:** self-hosted Space Grotesk, DM Serif Display and IBM Plex Mono. Font files and their licenses live in `public/fonts/`.
-- **Layout:** oversized fluid type, a twelve-column editorial grid, thin rules and deliberately asymmetric section compositions.
-- **Motion:** shared reveal primitives in `src/lib/motion.ts`, GSAP ScrollTrigger for one-time entrances, a lightweight canvas response in the hero, and CSS-only marquee/hover details.
+- **Palette:** warm ivory `oklch(0.963 0.013 87)`, deep ink `oklch(0.19 0.006 80)`, cobalt `oklch(0.48 0.23 264)`, acid-lime highlighter, paprika-coral marks, muted ink and hairlines.
+- **Typography:** Bebas Neue for loud condensed display, Instrument Serif for expressive italic interruptions, Space Grotesk for body and navigation, and local IBM Plex Mono for precise labels.
+- **Layout:** a 1400px folio grid, 48px fluid page gutters, split oversize wordmark, stamp-like section labels, cut-paper fact notes, asymmetric project spreads and outlined marquee type.
+- **Motion:** page motion runs automatically by default, with shared reveal primitives in `src/lib/motion.ts`, GSAP ScrollTrigger, shallow artwork parallax, image-only project hover movement and a compact ticker. Operating-system reduced-motion preferences disable transitions and marquee motion.
 - **Accessibility:** visible keyboard focus, semantic landmarks, modal focus management, native cursor preserved, no-JS-readable reveal states and a complete `prefers-reduced-motion` path.
 
 ## Content
 
 Portfolio facts, navigation, project records, milestones, toolkit entries and contact destinations live in [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
-The selected work uses real public project information and repositories. Project visuals in `public/work/` are sourced from those projects' existing assets. An empty URL or email is rendered honestly as unavailable instead of being replaced with a fabricated destination.
+The selected work uses real project information and working destinations. Each project has a dedicated local banner in `public/work/`: SkillSync uses its product mark, The Wandering Nomads pairs its public-repository hero photo with a typographic reconstruction of its supplied hiking wordmark, Orator's vector banner echoes its supplied neon-wave logo, and CampusConnect uses a radar-screen illustration. Prototype and working-title labels remain explicit; empty destinations are rendered as unavailable rather than fabricated.
 
 ## Structure
 
