@@ -1,204 +1,161 @@
 /* ============================================================================
- *  PORTFOLIO CONTENT — EDIT THIS FILE TO CHANGE THE WEBSITE
+ *  PORTFOLIO CONTENT — the only file you need to edit.
  *  --------------------------------------------------------------------------
- *  Every piece of text, link and number shown on the site lives here.
- *  Change a string, save, and the site updates. No other file needs editing.
+ *  Facts, links and copy live here. Anything tagged [REPLACE] is a placeholder
+ *  waiting for your real content:
  *
- *  Tips:
- *  - Keep the keys (e.g. `headline:`) — only change the values on the right.
- *  - Arrays (projects, milestones, skillGroups, links…) can hold as many or
- *    as few items as you like. Copy a block and paste it below to add more.
- *  - Leave a link as "" to hide it.
+ *    - contact.email          → your real email address
+ *    - projects[].title       → real project names
+ *    - projects[].description → what the thing actually does
+ *    - projects[].image       → path to a screenshot in /public
+ *    - projects[].link        → live URL ("" renders a placeholder label)
+ *
+ *  Everything strings, lists and links. No other file needs editing.
  * ==========================================================================*/
 
-/* ------------------------------- types ---------------------------------- */
-
-export type HeadlineLine = {
-  text: string;
-  /** Renders the line in serif italic — use it to accent one line. */
-  accent?: boolean;
-};
-
 export type Project = {
+  /** Row number shown in the index, e.g. "01". */
+  index: string;
   title: string;
   year: string;
   description: string;
-  tags: string[];
-  /** Full URL. Leave "" to hide the link. */
+  /** Rendered as plain mono text — a stack, not a badge wall. */
+  stack: readonly string[];
+  /** Live URL. "" renders a clearly marked placeholder. */
   link: string;
+  /** Image in /public, e.g. "/work/project-one.png". "" renders a placeholder frame. */
+  image: string;
+  /** Alt text for the image. */
+  imageAlt: string;
 };
 
-export type Milestone = {
+export type LogEntry = {
   year: string;
   title: string;
-  description: string;
+  detail: string;
 };
 
-export type SkillGroup = {
+export type ToolkitRow = {
   label: string;
-  items: string[];
+  items: readonly string[];
 };
 
-export type SocialLink = {
-  label: string;
-  href: string;
-};
-
-export type Stat = {
-  value: number;
-  suffix?: string;
-  label: string;
-};
-
-export type Portfolio = {
-  identity: {
-    name: string;
-    /** Small monogram shown in the nav. */
-    initials: string;
-    role: string;
-    availability: string;
-  };
-  hero: {
-    eyebrow: string;
-    headline: HeadlineLine[];
-    intro: string;
-    cta: { label: string; href: string };
-    secondaryCta: { label: string; href: string };
-  };
-  /** Words scrolling in the marquee strip under the hero. */
-  marquee: string[];
-  about: {
-    paragraphs: string[];
-    stats: Stat[];
-  };
-  projects: Project[];
-  milestones: Milestone[];
-  skillGroups: SkillGroup[];
-  contact: {
-    heading: string;
-    /** Rendered right after `heading` in serif-italic gold. */
-    headingAccent: string;
-    body: string;
-    email: string;
-    links: SocialLink[];
-  };
-  footer: {
-    note: string;
-  };
-};
-
-/* ------------------------------ the content ------------------------------ */
-
-export const portfolio: Portfolio = {
+export const portfolio = {
   identity: {
     name: "Piyush",
-    initials: "P.",
+    /** Wordmark letters, rendered individually for the masked reveal. */
+    wordmark: "PIYUSH",
+    /** Nav monogram. */
+    monogram: "PX",
     role: "BTech CSE · AI Enthusiast",
-    availability: "Open to internships & collaborations",
   },
+
+  nav: [
+    { id: "work", label: "Work" },
+    { id: "about", label: "About" },
+    { id: "toolkit", label: "Toolkit" },
+    { id: "contact", label: "Contact" },
+  ],
 
   hero: {
-    eyebrow: "First-year BTech CSE · Semester 01",
-    headline: [
-      { text: "Turning ideas into" },
-      { text: "real software,", accent: true },
-      { text: "with AI as my co-pilot." },
+    line: "First-year CSE student. I build with AI and ship fast.",
+    meta: [
+      { label: "Course", value: "BTech CSE '29" },
+      { label: "Status", value: "Open to internships" },
     ],
-    intro:
-      "I'm a first-semester Computer Science student who already ships. I use AI tooling every day to design, build and launch working products — faster than the syllabus moves.",
-    cta: { label: "View my work", href: "#work" },
-    secondaryCta: { label: "Get in touch", href: "#contact" },
   },
 
-  marquee: [
-    "AI Enthusiast",
-    "Vibe Coding",
-    "Prompt Engineering",
-    "BTech CSE '29",
-    "Always Building",
-    "Ship > Perfect",
-  ],
+  /* (01) WORK — replace with your real projects. */
+  work: {
+    label: "(01) Work",
+    note: "Selected projects",
+    projects: [
+      {
+        index: "01",
+        title: "Project One [REPLACE]",
+        year: "2026",
+        description:
+          "[REPLACE] What it does, who it is for, and the one problem it solves. Keep it to two or three plain sentences — no adjectives doing the work of facts.",
+        stack: ["JavaScript", "Prompt Engineering", "Lovable"],
+        link: "https://piyushx17.lovable.app",
+        image: "",
+        imageAlt: "",
+      },
+      {
+        index: "02",
+        title: "Project Two [REPLACE]",
+        year: "2026",
+        description:
+          "[REPLACE] What it does, who it is for, and the one problem it solves. Keep it to two or three plain sentences — no adjectives doing the work of facts.",
+        stack: ["Python", "AI Pair Programming"],
+        link: "",
+        image: "",
+        imageAlt: "",
+      },
+    ],
+  },
 
+  /* (02) ABOUT — one oversized paragraph, then the Log. */
   about: {
-    paragraphs: [
-      "I started coding before college and never stopped being curious about how things work. Now in my first semester of BTech Computer Science, I treat every idea as an excuse to build something real.",
-      "My workflow is modern on purpose: I pair classic programming fundamentals with AI tools — designing, iterating and launching products that people can actually use.",
-    ],
-    stats: [
-      { value: 2, label: "AI-built products shipped" },
-      { value: 4, suffix: "+", label: "Languages explored" },
-      { value: 10, suffix: "+", label: "AI tools in daily rotation" },
-    ],
+    label: "(02) About",
+    note: "Plain version",
+    paragraph:
+      "I'm Piyush, a first-year BTech Computer Science student graduating in 2029. I wrote my first lines of code in 2025, before college, and kept going. I work in C, C++, Python and JavaScript — and I use AI tooling daily as leverage: prompting, pairing, reviewing, shipping. Most of what I know came from building small things and opening them in a browser.",
+    log: {
+      title: "Log",
+      entries: [
+        {
+          year: "2025",
+          title: "First lines of code",
+          detail: "[REPLACE] How you started — what you built, what made it click.",
+        },
+        {
+          year: "2026",
+          title: "Shipped first AI-built product",
+          detail: "[REPLACE] What the product is and where it lives.",
+        },
+        {
+          year: "2026",
+          title: "Started BTech CSE",
+          detail: "[REPLACE] Semesters, coursework or focus areas worth naming.",
+        },
+      ] satisfies LogEntry[],
+    },
   },
 
-  /* Replace these two placeholders with your real projects. */
-  projects: [
-    {
-      title: "Project One",
-      year: "2026",
-      description:
-        "An AI-built web app designed and shipped through vibe coding with Lovable — from prompt to production without a traditional codebase grind.",
-      tags: ["AI", "Lovable", "Web App"],
-      link: "https://piyushx17.lovable.app",
-    },
-    {
-      title: "Project Two",
-      year: "2026",
-      description:
-        "A second experiment in prompt-driven development: turning a rough idea into a working product in days, not months.",
-      tags: ["GenAI", "Prompting", "Product"],
-      link: "",
-    },
-  ],
+  /* (03) TOOLKIT — typographic table, no icons. */
+  toolkit: {
+    label: "(03) Toolkit",
+    note: "What I actually use",
+    rows: [
+      { label: "Programming", items: ["C / C++", "Python", "JavaScript", "HTML & CSS"] },
+      {
+        label: "AI & Tools",
+        items: ["Prompt Engineering", "Lovable", "Vibe Coding", "AI Pair Programming"],
+      },
+      {
+        label: "Mindset",
+        items: ["Fast iteration", "Learning in public", "Product thinking", "Problem solving"],
+      },
+    ] satisfies ToolkitRow[],
+  },
 
-  /* Replace with your real milestones. */
-  milestones: [
-    {
-      year: "2026",
-      title: "Shipped my first AI-built product",
-      description: "Took an idea from a single prompt to a live website — my first real launch.",
-    },
-    {
-      year: "2026",
-      title: "Started BTech in Computer Science",
-      description: "Semester one, already ahead of the curve with hands-on project experience.",
-    },
-    {
-      year: "2025",
-      title: "Wrote my first lines of code",
-      description:
-        "Taught myself the basics of a few programming languages before college even began.",
-    },
-  ],
-
-  skillGroups: [
-    {
-      label: "Programming",
-      items: ["C / C++", "Python", "JavaScript", "HTML & CSS"],
-    },
-    {
-      label: "AI & Tools",
-      items: ["Prompt Engineering", "Lovable", "Vibe Coding", "AI Pair Programming"],
-    },
-    {
-      label: "Mindset",
-      items: ["Fast iteration", "Learning in public", "Product thinking", "Problem solving"],
-    },
-  ],
-
+  /* (04) CONTACT — [REPLACE] the email address. */
   contact: {
-    heading: "Let's build something",
-    headingAccent: "together.",
-    body: "I'm open to internships, collaborations and interesting problems. If you're working on something cool — or want an AI-obsessed first-year on your team — say hi.",
+    label: "(04) Contact",
+    note: "Open to internships",
+    eyebrow: "Email",
     email: "hello@example.com",
+    body: "Open to internships, collaborations and problems worth solving. Email is the fastest way to reach me.",
     links: [
       { label: "GitHub", href: "https://github.com/Piyush-XE17" },
-      { label: "Live App", href: "https://piyushx17.lovable.app" },
-      { label: "LinkedIn", href: "" },
+      { label: "Live app", href: "https://piyushx17.lovable.app" },
     ],
+    footer: {
+      note: "Designed and built by Piyush",
+      stack: "React · GSAP · Lenis",
+    },
   },
+} as const;
 
-  footer: {
-    note: "Designed & built with curiosity",
-  },
-};
+export type Portfolio = typeof portfolio;

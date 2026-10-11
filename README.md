@@ -1,10 +1,16 @@
-# Portfolio
+# Portfolio — "Editorial terminal"
 
-A minimal portfolio with professional, lightweight motion graphics — built with TanStack Start, React and Tailwind CSS v4. No WebGL, no heavy rendering: every animation runs on GPU-friendly opacity/transform transitions.
+A portfolio for Piyush: printed-tech-zine typography on a code-editor grid. One accent colour, hard hairline rules, masked type reveals and one interactive dot field. Built with TanStack Start (React 19 + Vite) and Tailwind CSS v4, with GSAP ScrollTrigger and Lenis for motion.
+
+- **Colour / type / rhythm** live in one place: design tokens in `src/styles.css` (`@theme`). Background `#0D0D0B`, text `#ECE8DF`, muted `#8A867C`, one accent `#FF4F1F`, hairlines at 12% — plus Inter Tight (display), Instrument Serif (emphasis), JetBrains Mono (metadata).
+- **Motion system** lives in `src/lib/motion.ts`: one easing (`cubic-bezier(0.22, 1, 0.36, 1)`, as a CSS token *and* a GSAP CustomEase), three durations (0.6 / 0.8 / 1.1s), declarative reveals via `data-rv="mask|fade|rule"`, `useMagnetic()`, the intro handshake and the shared scroll API.
+- **Reduced motion**: `prefers-reduced-motion: reduce` turns off smooth scroll, the canvas, the intro, the custom cursor and every transform — content appears as-is.
 
 ## Editing the content
 
 **All site content lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).**
+
+Anything marked `[REPLACE]` on the page is a placeholder waiting for real content — the contact email, both project titles/descriptions, their images (`public/` + the `image` field), links and the three Log entries.
 
 Open it, change any text/link/number, save — the site updates. You can add or remove projects, milestones, skills and links by copying/deleting entries in the arrays.
 
