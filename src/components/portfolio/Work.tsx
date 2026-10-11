@@ -2,8 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { portfolio, type Project } from "@/data/portfolio";
-import { DUR, bootGsap, lockScroll, prefersReducedMotion, useReveals } from "@/lib/motion";
+import {
+  DUR,
+  bootGsap,
+  lockScroll,
+  prefersReducedMotion,
+  useFinePointer,
+  useMotionTier,
+  useReveals,
+  useTilt,
+} from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
+import { withAccent } from "@/lib/text";
 import { SectionHead } from "./SectionHead";
 
 function ProjectFrame({ project, eager = false }: { project: Project; eager?: boolean }) {
@@ -25,6 +35,30 @@ function ProjectFrame({ project, eager = false }: { project: Project; eager?: bo
       decoding="async"
       className="project-image"
     />
+  );
+}
+
+/** The project media button leans toward the pointer and carries a sheen. */
+function ProjectMediaButton({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  const fine = useFinePointer();
+  const tier = useMotionTier();
+  const ref = useTilt<HTMLButtonElement>(fine && tier === "full", 3.5);
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onOpen}
+      aria-label={`Open details for ${project.title}`}
+      aria-haspopup="dialog"
+      className="project-media-button"
+      data-cursor="View"
+    >
+      <ProjectFrame project={project} />
+      <span className="project-media-action" aria-hidden="true">
+        View case <ArrowIcon />
+      </span>
+    </button>
   );
 }
 
@@ -181,7 +215,7 @@ export function Work() {
 
         <div className="work-heading-row">
           <h2 id="work-heading" className="section-title max-w-[11ch]" data-rv="mask">
-            <span className="rv-inner">{portfolio.work.heading}</span>
+            <span className="rv-inner">{withAccent(portfolio.work.heading)}</span>
           </h2>
           <p className="work-heading-note body-copy" data-rv="fade">
             Selected products built across the browser, local-first state and AI-assisted workflows.
@@ -195,19 +229,7 @@ export function Work() {
               className={index % 2 ? "project-case is-reversed" : "project-case"}
             >
               <div className="project-media" data-rv="image">
-                <button
-                  type="button"
-                  onClick={() => setOpenProject(project)}
-                  aria-label={`Open details for ${project.title}`}
-                  aria-haspopup="dialog"
-                  className="project-media-button"
-                  data-cursor="View"
-                >
-                  <ProjectFrame project={project} />
-                  <span className="project-media-action" aria-hidden="true">
-                    View case <ArrowIcon />
-                  </span>
-                </button>
+                <ProjectMediaButton project={project} onOpen={() => setOpenProject(project)} />
               </div>
 
               <div className="project-copy" data-rv="stagger">
