@@ -1,38 +1,47 @@
-# Portfolio — "Editorial terminal"
+# Piyush Yadav — Portfolio
 
-A portfolio for Piyush: printed-tech-zine typography on a code-editor grid. One accent colour, hard hairline rules, masked type reveals and one interactive dot field. Built with TanStack Start (React 19 + Vite) and Tailwind CSS v4, with GSAP ScrollTrigger and Lenis for motion.
+A typography-led developer portfolio with an editorial visual system, asymmetric layouts and restrained motion. Built with TanStack Start, React 19, Tailwind CSS v4, GSAP ScrollTrigger and Lenis.
 
-- **Colour / type / rhythm** live in one place: design tokens in `src/styles.css` (`@theme`). Background `#0D0D0B`, text `#ECE8DF`, muted `#8A867C`, one accent `#FF4F1F`, hairlines at 12% — plus Inter Tight (display), Instrument Serif (emphasis), JetBrains Mono (metadata).
-- **Motion system** lives in `src/lib/motion.ts`: one easing (`cubic-bezier(0.22, 1, 0.36, 1)`, as a CSS token *and* a GSAP CustomEase), three durations (0.6 / 0.8 / 1.1s), declarative reveals via `data-rv="mask|fade|rule"`, `useMagnetic()`, the intro handshake and the shared scroll API.
-- **Reduced motion**: `prefers-reduced-motion: reduce` turns off smooth scroll, the canvas, the intro, the custom cursor and every transform — content appears as-is.
+## Design system
 
-## Editing the content
+- **Palette:** warm ivory `#F4F0E8`, deep ink `#171717`, electric cobalt `#3155E7`, muted text `#77756F` and hairlines `#D9D4CA`.
+- **Typography:** self-hosted Space Grotesk, DM Serif Display and IBM Plex Mono. Font files and their licenses live in `public/fonts/`.
+- **Layout:** oversized fluid type, a twelve-column editorial grid, thin rules and deliberately asymmetric section compositions.
+- **Motion:** shared reveal primitives in `src/lib/motion.ts`, GSAP ScrollTrigger for one-time entrances, a lightweight canvas response in the hero, and CSS-only marquee/hover details.
+- **Accessibility:** visible keyboard focus, semantic landmarks, modal focus management, native cursor preserved, no-JS-readable reveal states and a complete `prefers-reduced-motion` path.
 
-**All site content lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).**
+## Content
 
-Anything marked `[REPLACE]` on the page is a placeholder waiting for real content — the contact email, both project titles/descriptions, their images (`public/` + the `image` field), links and the three Log entries.
+Portfolio facts, navigation, project records, milestones, toolkit entries and contact destinations live in [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
-Open it, change any text/link/number, save — the site updates. You can add or remove projects, milestones, skills and links by copying/deleting entries in the arrays.
+The selected work uses real public project information and repositories. Project visuals in `public/work/` are sourced from those projects' existing assets. An empty URL or email is rendered honestly as unavailable instead of being replaced with a fabricated destination.
 
-This project was built with [Lovable](https://lovable.dev).
+## Structure
 
-**Live app**: https://piyushx17.lovable.app
+The single-page route keeps the portfolio flow:
 
-## Build with Lovable
+1. Navigation
+2. Hero
+3. Moving typography
+4. About
+5. Selected work
+6. Milestones
+7. Toolkit
+8. Contact
+9. Footer
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6a1e60e7-44f1-4078-a029-0f16bc67556c).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Reusable portfolio components live in `src/components/portfolio/`; routing remains in `src/routes/`.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
+npm run typecheck
+npm run lint
+npm run build
 ```
+
+**Live app:** https://piyushx17.lovable.app
+
+This project remains connected to [Lovable](https://lovable.dev/projects/6a1e60e7-44f1-4078-a029-0f16bc67556c).

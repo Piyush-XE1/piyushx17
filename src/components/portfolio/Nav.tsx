@@ -12,25 +12,28 @@ import {
   useMagnetic,
   useMotionTier,
 } from "@/lib/motion";
-
-/* ---------------------------------------------------------------------------
- *  NAV — fixed, minimal, mix-blend-difference so it reads over anything.
- *  Mobile: a full-screen panel with staggered links.
- * -------------------------------------------------------------------------*/
+import { ArrowIcon } from "./ArrowIcon";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const [active, setActive] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const tier = useMotionTier();
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const brandRef = useMagnetic<HTMLAnchorElement>(tier === "full", 8);
+  const brandRef = useMagnetic<HTMLAnchorElement>(tier === "full", 6);
 
   useEffect(() => {
-    const ids = portfolio.nav.map((item) => item.id);
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = portfolio.nav
+      .map((item) => document.getElementById(item.id))
+      .filter((section): section is HTMLElement => Boolean(section));
     if (!sections.length) return;
 
     const observer = new IntersectionObserver(
@@ -39,8 +42,9 @@ export function Nav() {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+      { rootMargin: "-38% 0px -57% 0px", threshold: 0 },
     );
+
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
@@ -51,19 +55,20 @@ export function Nav() {
     lockScroll(true);
     const menu = menuRef.current;
     const links = menu?.querySelectorAll<HTMLElement>("[data-menu-link]");
+    const firstLink = links?.[0];
+    const frame = window.requestAnimationFrame(() => firstLink?.focus());
 
     let tween: gsap.core.Tween | null = null;
     if (links?.length && tier === "full" && !prefersReducedMotion() && bootGsap()) {
       tween = gsap.fromTo(
         links,
-        { yPercent: 110, opacity: 0 },
+        { yPercent: 105, opacity: 0 },
         {
           yPercent: 0,
           opacity: 1,
           duration: DUR.base,
-          stagger: 0.06,
+          stagger: 0.055,
           ease: "px",
-          delay: 0.08,
         },
       );
     }
@@ -72,15 +77,44 @@ export function Nav() {
       if (event.key === "Escape") {
         setOpen(false);
         toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !menu) return;
+
+      const focusable = menu.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const toggle = toggleRef.current;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        toggle?.focus();
+      } else if (event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        toggle?.focus();
+      } else if (!event.shiftKey && document.activeElement === toggle) {
+        event.preventDefault();
+        first.focus();
       }
     };
+
+    const onDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 768px)");
+    desktop.addEventListener("change", onDesktop);
     window.addEventListener("keydown", onKey);
 
     return () => {
+      window.cancelAnimationFrame(frame);
       tween?.kill();
+      gsap.set(links ?? [], { clearProps: "all" });
+      desktop.removeEventListener("change", onDesktop);
       window.removeEventListener("keydown", onKey);
       lockScroll(false);
-      gsap.set(links ?? [], { clearProps: "all" });
     };
   }, [open, tier]);
 
@@ -95,37 +129,31 @@ export function Nav() {
   return (
     <>
       <header
-        className={
-          open
-            ? "fixed inset-x-0 top-0 z-60 bg-ink"
-            : "fixed inset-x-0 top-0 z-60 mix-blend-difference"
-        }
+        className={["site-nav", scrolled ? "is-scrolled" : "", open ? "is-open" : ""].join(" ")}
       >
-        <nav aria-label="Primary" className="frame flex h-14 items-center justify-between md:h-16">
+        <nav aria-label="Primary" className="frame site-nav-inner">
           <a
             ref={brandRef}
             href="#top"
             onClick={(event) => go(event, "top")}
+            className="nav-brand"
             data-cursor="Top"
-            className="meta-12 inline-flex items-center gap-1 font-medium text-paper transition-colors duration-500"
           >
-            <span>{portfolio.identity.monogram}</span>
-            <span className="text-signal">/</span>
+            <span className="nav-brand-mark">{portfolio.identity.monogram}</span>
+            <span className="nav-brand-name">{portfolio.identity.name}</span>
+            <span className="nav-brand-role">/ Developer</span>
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="nav-links">
             {portfolio.nav.map((item, index) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   onClick={(event) => go(event, item.id)}
-                  aria-current={active === item.id ? "true" : undefined}
-                  className={[
-                    "meta-12 relative inline-flex items-baseline gap-2 transition-colors duration-500",
-                    active === item.id ? "text-paper" : "text-muted hover:text-signal",
-                  ].join(" ")}
+                  aria-current={active === item.id ? "location" : undefined}
+                  className="nav-link"
                 >
-                  <span className="text-[9px] opacity-60">{`0${index + 1}`}</span>
+                  <span className="nav-link-index">{String(index + 1).padStart(2, "0")}</span>
                   <span>{item.label}</span>
                 </a>
               </li>
@@ -138,55 +166,47 @@ export function Nav() {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="site-menu"
+            className="nav-toggle"
             data-cursor={open ? "Close" : "Menu"}
-            className="meta-12 text-paper transition-colors duration-500 hover:text-signal md:hidden"
           >
-            {open ? "Close" : "Menu"}
+            <span>{open ? "Close" : "Menu"}</span>
+            <span className="nav-toggle-icon" aria-hidden="true">
+              <i />
+              <i />
+            </span>
           </button>
         </nav>
       </header>
 
-      <div
-        id="site-menu"
-        ref={menuRef}
-        hidden={!open}
-        className="fixed inset-0 z-50 bg-ink md:hidden"
-      >
-        <div className="frame flex h-full flex-col justify-between pt-24 pb-10">
-          <ul className="flex flex-col">
+      <div id="site-menu" ref={menuRef} hidden={!open} className="mobile-menu">
+        <div className="frame mobile-menu-inner">
+          <p className="meta mobile-menu-label">Index / {portfolio.identity.name}</p>
+
+          <ul className="mobile-menu-links">
             {portfolio.nav.map((item, index) => (
-              <li key={item.id} className="mask border-b border-hair">
+              <li key={item.id} className="mask">
                 <a
                   data-menu-link
                   href={`#${item.id}`}
                   onClick={(event) => go(event, item.id)}
-                  className="dsp-2 flex items-baseline gap-4 py-4 text-paper"
+                  className="mobile-menu-link"
                 >
-                  <span className="meta">{`0${index + 1}`}</span>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <span>{item.label}</span>
+                  <ArrowIcon direction="down-right" />
                 </a>
               </li>
             ))}
           </ul>
 
-          <div className="flex flex-col gap-4">
-            <a
-              data-menu-link
-              href={`mailto:${portfolio.contact.email}`}
-              className="meta-12 text-paper underline decoration-hair-strong underline-offset-4"
-            >
-              {portfolio.contact.email}
-            </a>
-            <ul data-menu-link className="flex gap-6">
+          <div className="mobile-menu-footer" data-menu-link tabIndex={-1}>
+            <p>{portfolio.hero.line}</p>
+            <ul>
               {portfolio.contact.links.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="meta-12 text-muted underline decoration-hair-strong underline-offset-4"
-                  >
-                    {link.label}
+                  <a href={link.href} target="_blank" rel="noreferrer noopener">
+                    <span>{link.label}</span>
+                    <ArrowIcon />
                   </a>
                 </li>
               ))}

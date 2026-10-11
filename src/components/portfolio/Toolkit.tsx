@@ -4,39 +4,49 @@ import { portfolio } from "@/data/portfolio";
 import { useReveals } from "@/lib/motion";
 import { SectionHead } from "./SectionHead";
 
-/* ---------------------------------------------------------------------------
- *  TOOLKIT — a typographic table. Hairline rows, no icons, no badges.
- *  Items nudge right and turn accent on hover.
- * -------------------------------------------------------------------------*/
-
 export function Toolkit() {
   const sectionRef = useRef<HTMLElement>(null);
   useReveals(sectionRef);
 
   return (
-    <section id="toolkit" ref={sectionRef} aria-labelledby="toolkit-heading" className="py-rhythm">
+    <section
+      id="toolkit"
+      ref={sectionRef}
+      aria-labelledby="toolkit-heading"
+      className="section-pad toolkit-section"
+    >
       <div className="frame">
         <SectionHead
           label={portfolio.toolkit.label}
           note={portfolio.toolkit.note}
-          className="mb-14 md:mb-20"
+          className="section-head-space"
         />
-        <h2 id="toolkit-heading" className="sr-only">
-          Toolkit
-        </h2>
 
-        <dl className="flex flex-col">
-          {portfolio.toolkit.rows.map((row) => (
-            <div
-              key={row.label}
-              className="grid grid-cols-12 gap-x-gutter gap-y-5 border-t border-hair py-8 first:border-t-0 md:py-10"
-            >
-              <dt className="meta col-span-12 md:col-span-3">{row.label}</dt>
-              <dd className="col-span-12 md:col-span-9">
-                <ul className="flex flex-wrap gap-x-8 gap-y-3 md:gap-x-12">
+        <div className="toolkit-heading-row">
+          <h2 id="toolkit-heading" className="section-title max-w-[10ch]" data-rv="mask">
+            <span className="rv-inner">{portfolio.toolkit.heading}</span>
+          </h2>
+          <p className="toolkit-index-note meta" data-rv="fade">
+            No ratings.
+            <br />
+            No percentages.
+            <br />
+            Just the working set.
+          </p>
+        </div>
+
+        <dl className="toolkit-list" data-rv="stagger">
+          {portfolio.toolkit.rows.map((row, rowIndex) => (
+            <div key={row.label} className="toolkit-row" data-rv-item>
+              <span className="toolkit-row-number" aria-hidden="true">
+                {String(rowIndex + 1).padStart(2, "0")}
+              </span>
+              <dt>{row.label}</dt>
+              <dd>
+                <ul>
                   {row.items.map((item) => (
                     <li key={item}>
-                      <span className="tool-item dsp-tool text-paper">{item}</span>
+                      <span className="tool-item">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -44,8 +54,6 @@ export function Toolkit() {
             </div>
           ))}
         </dl>
-
-        <div className="rule" />
       </div>
     </section>
   );
