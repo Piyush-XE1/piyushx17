@@ -2,80 +2,96 @@ import { useRef } from "react";
 
 import { portfolio } from "@/data/portfolio";
 import { scrollToTop, useMagnetic, useMotionTier, useReveals } from "@/lib/motion";
+import { ArrowIcon } from "./ArrowIcon";
 import { SectionHead } from "./SectionHead";
-
-/* ---------------------------------------------------------------------------
- *  CONTACT — a massive email link. Hovering rolls each letter up into an accent
- *  copy (pure CSS, staggered by index), and the link itself pulls toward the
- *  cursor by up to 12px.
- * -------------------------------------------------------------------------*/
 
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const tier = useMotionTier();
-  const emailRef = useMagnetic<HTMLAnchorElement>(tier === "full", 12);
+  const primaryLinkRef = useMagnetic<HTMLAnchorElement>(tier === "full", 10);
+  const { contact } = portfolio;
+  const primaryLink = contact.links[0];
 
   useReveals(sectionRef);
 
-  const { contact } = portfolio;
-  const characters = contact.email.split("");
-
   return (
-    <section id="contact" ref={sectionRef} aria-labelledby="contact-heading" className="py-rhythm">
-      <div className="frame">
-        <SectionHead label={contact.label} note={contact.note} className="mb-16 md:mb-24" />
-        <h2 id="contact-heading" className="sr-only">
-          Contact
+    <section
+      id="contact"
+      ref={sectionRef}
+      aria-labelledby="contact-heading"
+      className="contact-section"
+    >
+      <div className="frame contact-inner">
+        <SectionHead label={contact.label} note={contact.note} className="section-head-space" />
+
+        <p className="contact-eyebrow" data-rv="fade">
+          <span className="status-dot" aria-hidden="true" />
+          {contact.eyebrow}
+        </p>
+
+        <h2 id="contact-heading" className="contact-title" data-rv="mask">
+          <span className="rv-inner">
+            <span>{contact.headline.lead}</span>
+            <span className="contact-title-serif">{contact.headline.emphasis}</span>
+          </span>
         </h2>
 
-        <p className="meta flex flex-wrap items-baseline gap-x-3">
-          <span>{contact.eyebrow}</span>
-          <span className="text-paper">[REPLACE]</span>
-        </p>
+        <div className="contact-lower">
+          <p className="contact-body" data-rv="fade">
+            {contact.body}
+          </p>
 
-        <a
-          ref={emailRef}
-          href={`mailto:${contact.email}`}
-          data-cursor="Email"
-          aria-label={`Email ${contact.email}`}
-          className="roll-link dsp dsp-email mt-6 inline-flex max-w-full flex-wrap text-paper md:mt-8"
-        >
-          <span aria-hidden="true" className="roll flex-wrap">
-            {characters.map((character, index) => (
-              <span
-                key={`${character}-${index}`}
-                className="roll-char"
-                style={{ "--i": index } as React.CSSProperties}
-              >
-                <span>{character === " " ? "\u00A0" : character}</span>
-                <span>{character === " " ? "\u00A0" : character}</span>
-              </span>
-            ))}
-          </span>
-          <span className="sr-only">{contact.email}</span>
-        </a>
-
-        <p className="body-copy mt-10 max-w-[46ch]">{contact.body}</p>
-
-        <ul className="mt-14 flex flex-wrap gap-x-10 gap-y-4">
-          {contact.links.map((link) => (
-            <li key={link.label}>
+          <div className="contact-actions" data-rv="stagger">
+            {contact.email ? (
               <a
-                href={link.href}
+                href={`mailto:${contact.email}`}
+                className="contact-primary-link"
+                data-cursor="Email"
+                data-rv-item
+              >
+                <span>{contact.email}</span>
+                <ArrowIcon />
+              </a>
+            ) : primaryLink ? (
+              <a
+                ref={primaryLinkRef}
+                href={primaryLink.href}
                 target="_blank"
                 rel="noreferrer noopener"
+                className="contact-primary-link"
                 data-cursor="Open"
-                className="ulink meta-12 text-paper"
+                data-rv-item
               >
-                {link.label}
+                <span>Continue on GitHub</span>
+                <ArrowIcon />
               </a>
-            </li>
-          ))}
-        </ul>
+            ) : null}
 
-        <p className="meta mt-10">
-          Email address is a placeholder — [REPLACE] it in src/data/portfolio.ts
-        </p>
+            {!contact.email ? (
+              <p className="contact-email-note" data-rv-item>
+                <span>Email</span>
+                <span>Not published yet</span>
+              </p>
+            ) : null}
+
+            <ul className="contact-socials" data-rv-item>
+              {contact.links.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="contact-social-link"
+                    data-cursor="Open"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowIcon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -83,25 +99,19 @@ export function Contact() {
 
 export function SiteFooter() {
   const tier = useMotionTier();
-  const topRef = useMagnetic<HTMLButtonElement>(tier === "full", 8);
+  const topRef = useMagnetic<HTMLButtonElement>(tier === "full", 7);
 
   return (
-    <footer className="border-t border-hair">
-      <div className="frame flex flex-col gap-6 py-8 md:flex-row md:items-center md:justify-between">
-        <p className="meta">
+    <footer className="site-footer">
+      <div className="frame site-footer-inner">
+        <p>
           © {new Date().getFullYear()} {portfolio.identity.name}
         </p>
-        <p className="meta">
+        <p>
           {portfolio.contact.footer.note} · {portfolio.contact.footer.stack}
         </p>
-        <button
-          ref={topRef}
-          type="button"
-          onClick={scrollToTop}
-          data-cursor="Top"
-          className="meta-12 self-start text-paper transition-colors duration-500 hover:text-signal md:self-auto"
-        >
-          Back to top ↑
+        <button ref={topRef} type="button" onClick={scrollToTop} data-cursor="Top">
+          Back to top <ArrowIcon direction="up" />
         </button>
       </div>
     </footer>

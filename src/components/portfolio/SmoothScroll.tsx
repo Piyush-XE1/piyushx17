@@ -3,21 +3,21 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 
-import { DUR, bootGsap, prefersReducedMotion, scrollApi } from "@/lib/motion";
+import { DUR, bootGsap, mediaMatches, prefersReducedMotion, scrollApi } from "@/lib/motion";
 
 /**
  * Lenis inertia scroll, driven by GSAP's ticker so smooth scroll, ScrollTrigger
  * and every tween share one clock (no double rAF, no jitter).
  *
- * Reduced motion → no Lenis at all: the document scrolls natively and
- * ScrollTrigger listens to the normal scroll event.
+ * Reduced motion and coarse pointers → no Lenis: the document scrolls natively
+ * and ScrollTrigger listens to the normal scroll event.
  */
 export function SmoothScroll() {
   useEffect(() => {
     // tells the shell's failsafe that the app is alive (keeps reveal states)
     window.__pxMounted = true;
 
-    if (prefersReducedMotion() || !bootGsap()) return;
+    if (prefersReducedMotion() || mediaMatches("(pointer: coarse)") || !bootGsap()) return;
 
     const lenis = new Lenis({
       duration: DUR.slow,

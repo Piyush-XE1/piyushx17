@@ -6,6 +6,8 @@ import { Contact, SiteFooter } from "@/components/portfolio/Contact";
 import { Cursor } from "@/components/portfolio/Cursor";
 import { Hero } from "@/components/portfolio/Hero";
 import { Intro } from "@/components/portfolio/Intro";
+import { Marquee } from "@/components/portfolio/Marquee";
+import { Milestones } from "@/components/portfolio/Milestones";
 import { Nav } from "@/components/portfolio/Nav";
 import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { Toolkit } from "@/components/portfolio/Toolkit";
@@ -46,8 +48,10 @@ function Portfolio() {
 
       <main className="relative">
         <Hero />
-        <Work />
+        <Marquee />
         <About />
+        <Work />
+        <Milestones />
         <Toolkit />
         <Contact />
       </main>

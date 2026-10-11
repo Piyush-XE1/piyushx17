@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import { useMotionTier } from "@/lib/motion";
+import { hasFinePointer, prefersReducedMotion, useMotionTier } from "@/lib/motion";
 
 /* ---------------------------------------------------------------------------
  *  SIGNATURE MOTION — a field of small dots that ripples around the cursor.
@@ -9,7 +9,7 @@ import { useMotionTier } from "@/lib/motion";
  *  grid, displaced by a damped ripple that follows the pointer, drifting on a
  *  slow sinusoid when idle. Colour stays paper at ~10% — the accent only
  *  appears within ~90px of the cursor. DPR capped at 2, paused when offscreen
- *  or on a hidden tab, skipped entirely under prefers-reduced-motion.
+ * or on a hidden tab, and skipped for reduced motion and touch-first devices.
  * -------------------------------------------------------------------------*/
 
 const SPACING = 26; // px between dots (CSS px)
@@ -18,19 +18,19 @@ const INFLUENCE = 160; // cursor influence radius
 const PUSH = 20; // max displacement, px
 const ACCENT_R = 92; // radius where the accent starts mixing in
 
-const INK_DIM = "rgba(236, 232, 223, 0.10)";
-const INK_MID = "rgba(236, 232, 223, 0.19)";
-const INK_HIGH = "rgba(236, 232, 223, 0.34)";
-const SIGNAL_LOW = "rgba(255, 79, 31, 0.34)";
-const SIGNAL_MID = "rgba(255, 79, 31, 0.62)";
-const SIGNAL_HIGH = "rgba(255, 79, 31, 0.95)";
+const INK_DIM = "rgba(23, 23, 23, 0.055)";
+const INK_MID = "rgba(23, 23, 23, 0.11)";
+const INK_HIGH = "rgba(23, 23, 23, 0.2)";
+const SIGNAL_LOW = "rgba(49, 85, 231, 0.25)";
+const SIGNAL_MID = "rgba(49, 85, 231, 0.5)";
+const SIGNAL_HIGH = "rgba(49, 85, 231, 0.82)";
 
 export function DotField({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tier = useMotionTier();
 
   useEffect(() => {
-    if (tier === "reduced") return;
+    if (tier === "reduced" || prefersReducedMotion() || !hasFinePointer()) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
