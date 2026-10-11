@@ -12,6 +12,7 @@ import {
   useMagnetic,
   useMotionTier,
 } from "@/lib/motion";
+import { withAccent } from "@/lib/text";
 import { ArrowIcon } from "./ArrowIcon";
 
 export function Nav() {
@@ -160,6 +161,16 @@ export function Nav() {
             ))}
           </ul>
 
+          <a
+            href="#contact"
+            onClick={(event) => go(event, "contact")}
+            className="nav-contact"
+            data-cursor="Contact"
+          >
+            <span>Let's talk</span>
+            <ArrowIcon />
+          </a>
+
           <button
             ref={toggleRef}
             type="button"
@@ -200,7 +211,7 @@ export function Nav() {
           </ul>
 
           <div className="mobile-menu-footer" data-menu-link tabIndex={-1}>
-            <p>{portfolio.hero.line}</p>
+            <p>{withAccent(portfolio.hero.line)}</p>
             <ul>
               {portfolio.contact.links.map((link) => (
                 <li key={link.label}>

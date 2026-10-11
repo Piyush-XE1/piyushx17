@@ -6,7 +6,7 @@ import { bootGsap, prefersReducedMotion, useReveals } from "@/lib/motion";
 import { withAccent } from "@/lib/text";
 import { SectionHead } from "./SectionHead";
 
-function useWordScrub(paragraphRef: React.RefObject<HTMLParagraphElement | null>) {
+function useWordScrub(paragraphRef: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     const paragraph = paragraphRef.current;
     if (!paragraph || !bootGsap() || prefersReducedMotion()) return;
@@ -58,12 +58,13 @@ function useWords(text: string) {
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
-  const paragraphRef = useRef<HTMLParagraphElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
 
   useReveals(sectionRef);
-  useWordScrub(paragraphRef);
+  useWordScrub(copyRef);
 
-  const words = useWords(portfolio.about.paragraph);
+  const introductionWords = useWords(portfolio.about.paragraphs.introduction);
+  const approachWords = useWords(portfolio.about.paragraphs.approach);
 
   return (
     <section id="about" ref={sectionRef} aria-labelledby="about-heading" className="section-pad">
@@ -88,30 +89,36 @@ export function About() {
               <span className="rv-inner">{withAccent(portfolio.about.heading)}</span>
             </h2>
 
-            <p ref={paragraphRef} className="about-copy">
-              {words.map((word) => (
-                <span
-                  key={word.key}
-                  className={word.emphasis ? "about-word is-emphasis" : "about-word"}
-                >
-                  {word.text}{" "}
-                </span>
-              ))}
-            </p>
+            <div ref={copyRef} className="about-paragraphs">
+              <p className="about-copy">
+                {introductionWords.map((word) => (
+                  <span
+                    key={word.key}
+                    className={word.emphasis ? "about-word is-emphasis" : "about-word"}
+                  >
+                    {word.text}{" "}
+                  </span>
+                ))}
+              </p>
+              <p className="about-copy about-copy-secondary">
+                {approachWords.map((word) => (
+                  <span
+                    key={word.key}
+                    className={word.emphasis ? "about-word is-emphasis" : "about-word"}
+                  >
+                    {word.text}{" "}
+                  </span>
+                ))}
+              </p>
+            </div>
 
             <dl className="about-facts" data-rv="stagger">
-              <div data-rv-item>
-                <dt>Started coding</dt>
-                <dd>2025</dd>
-              </div>
-              <div data-rv-item>
-                <dt>Graduating</dt>
-                <dd>2029</dd>
-              </div>
-              <div data-rv-item>
-                <dt>Working loop</dt>
-                <dd>Prompt · Pair · Review · Ship</dd>
-              </div>
+              {portfolio.about.facts.map((fact) => (
+                <div key={fact.label} data-rv-item>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>

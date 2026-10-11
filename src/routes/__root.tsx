@@ -3,6 +3,7 @@ import { HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import refreshCss from "../styles.refresh.css?url";
 import { portfolio } from "../data/portfolio";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -75,26 +76,30 @@ export const Route = createRootRouteWithContext<object>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: portfolio.identity.name },
-      { name: "theme-color", content: "#F4F0E8" },
+      { name: "theme-color", content: "#F5F2EB" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/ibm-plex-mono-latin-400-normal.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "stylesheet", href: appCss },
-      {
-        rel: "preload",
-        href: "/fonts/space-grotesk-latin-600-normal.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        href: "/fonts/dm-serif-display-latin-400-italic.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
+      { rel: "stylesheet", href: refreshCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
     ],

@@ -1,35 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
 import { portfolio } from "@/data/portfolio";
-import {
-  isCalm,
-  readCalmPreference,
-  scrollToId,
-  scrollToTop,
-  setCalm,
-  useMagnetic,
-  useMotionTier,
-} from "@/lib/motion";
+import { scrollToId, scrollToTop } from "@/lib/motion";
 
 const RAIL_ITEMS = [{ id: "top", label: "Top" }, ...portfolio.nav];
 
-/**
- * Page-level controllers: a reading-progress hairline, a section rail that
- * tracks where you are, and a "calm motion" switch that quiets ambient motion
- * and is remembered between visits.
- */
+/** Reading progress and a quiet section index; page motion runs automatically. */
 export function Controls() {
-  const tier = useMotionTier();
   const progressRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState("top");
-  const [calm, setCalmState] = useState(false);
-  const calmRef = useMagnetic<HTMLButtonElement>(tier === "full", 6);
-
-  // Restore the visitor's choice once, on the client.
-  useEffect(() => {
-    if (readCalmPreference()) setCalm(true);
-    setCalmState(isCalm());
-  }, []);
 
   // Reading progress, written straight to the transform to avoid re-renders.
   useEffect(() => {
@@ -75,12 +54,6 @@ export function Controls() {
     window.history.replaceState(null, "", id === "top" ? "#top" : `#${id}`);
   };
 
-  const toggleCalm = () => {
-    const next = !calm;
-    setCalm(next);
-    setCalmState(next);
-  };
-
   return (
     <>
       <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
@@ -106,19 +79,6 @@ export function Controls() {
           ))}
         </ol>
       </nav>
-
-      <button
-        ref={calmRef}
-        type="button"
-        onClick={toggleCalm}
-        aria-pressed={calm}
-        aria-label="Calm motion"
-        className="calm-toggle"
-        data-cursor={calm ? "Play" : "Still"}
-      >
-        <span className="calm-toggle-dot" aria-hidden="true" />
-        <span>{calm ? "Motion: still" : "Motion: on"}</span>
-      </button>
     </>
   );
 }
