@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content: "A minimal portfolio with professional motion graphics.",
+        content: "Piyush’s personal portfolio — selected projects, a growing toolkit, and a journey from curiosity to working software.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
