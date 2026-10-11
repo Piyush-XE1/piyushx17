@@ -2736,3 +2736,12 @@ body {
 .hero-title-line-serif {
   padding-right: 0.1em;
 }
+
+/* Smaller motion pill on phones so it never crowds the content. */
+@media (max-width: 47.99rem) {
+  .calm-toggle {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    padding: 0.45rem 0.7rem;
+  }
+}
