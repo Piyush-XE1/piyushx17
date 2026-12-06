@@ -84,7 +84,7 @@ h4 {
 .section-head-note,
 .meta {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.73rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.1em;
@@ -132,18 +132,6 @@ h4 {
   line-height: 0.96;
 }
 
-.dsp-2 {
-  font-size: clamp(2rem, 4.5vw, 4rem);
-  line-height: 1;
-}
-
-.dsp-3 {
-  font-size: clamp(1.25rem, 2vw, 1.8rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
-}
-
 .serif,
 .accent {
   font-family: var(--font-serif);
@@ -153,7 +141,7 @@ h4 {
 
 .body-copy {
   color: var(--muted-readable);
-  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  font-size: clamp(1.03rem, 1.2vw, 1.13rem);
   line-height: 1.75;
   letter-spacing: -0.008em;
 }
@@ -167,27 +155,6 @@ h4 {
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-}
-
-.button-primary {
-  min-height: 3.2rem;
-  gap: 1.25rem;
-  padding: 0.8rem 1.1rem 0.8rem 1.25rem;
-  border: 1px solid var(--color-signal);
-  border-radius: 0;
-  background: var(--color-signal);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  box-shadow: none;
-}
-
-.button-primary::before {
-  border-radius: 0;
-  background: var(--color-paper);
 }
 
 .status-dot {
@@ -214,10 +181,6 @@ h4 {
   padding-bottom: 1.75rem;
 }
 
-.hero-dots {
-  opacity: 0.7;
-}
-
 .hero-topline .meta {
   color: var(--muted-readable);
   font-size: 0.64rem;
@@ -225,43 +188,6 @@ h4 {
 
 .hero-topline .text-paper {
   color: var(--color-paper);
-}
-
-.hero-orbit {
-  top: 15%;
-  right: clamp(2rem, 9vw, 9rem);
-  width: clamp(16rem, 32vw, 34rem);
-  border-color: rgb(37 84 215 / 34%);
-  background: none;
-  color: var(--color-signal);
-  opacity: 0.82;
-}
-
-.hero-orbit::before {
-  border-color: rgb(37 84 215 / 21%);
-}
-
-.hero-orbit::after {
-  background: var(--color-signal);
-  box-shadow: 0 0 0 0.35rem rgb(37 84 215 / 12%);
-}
-
-.hero-orbit-code {
-  font-family: var(--font-serif);
-  font-size: clamp(3.4rem, 7vw, 7rem);
-  font-style: italic;
-  letter-spacing: -0.08em;
-}
-
-.hero-orbit-label {
-  border: 1px solid var(--color-hair);
-  border-radius: 0;
-  background: var(--color-ink);
-  color: var(--muted-readable);
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .hero-title {
@@ -288,29 +214,6 @@ h4 {
   margin-top: clamp(0.35rem, 0.75vw, 0.8rem);
 }
 
-.hero-title-line-serif {
-  padding-right: 0.1em;
-  color: var(--color-signal);
-  font-family: var(--font-serif);
-  font-size: clamp(5.2rem, 15vw, 15rem);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.065em;
-  text-transform: none;
-}
-
-.hero-title-aside {
-  margin-bottom: 0.8rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted-readable);
-  font-family: var(--font-mono);
-  font-size: clamp(0.58rem, 0.75vw, 0.7rem);
-  line-height: 1.55;
-  letter-spacing: 0.11em;
-}
-
 .hero-bottom {
   grid-template-columns: minmax(0, 7fr) minmax(18rem, 5fr);
   gap: clamp(2rem, 5vw, 6rem);
@@ -325,10 +228,6 @@ h4 {
   font-weight: 500;
   line-height: 1.42;
   letter-spacing: -0.035em;
-}
-
-.hero-actions {
-  gap: 1.4rem;
 }
 
 .hero-meta {
@@ -353,20 +252,6 @@ h4 {
 
 .hero-meta-row dd {
   color: var(--color-paper);
-}
-
-.hero-scroll {
-  color: var(--muted-readable);
-  font-size: 0.59rem;
-}
-
-.hero-scroll:hover,
-.hero-scroll:focus-visible {
-  color: var(--color-signal);
-}
-
-.hero-scroll-line {
-  background: var(--color-hair-strong);
 }
 
 /* Restrained navigation lets the work and typography lead. */
@@ -584,7 +469,7 @@ h4 {
   margin-bottom: 1.75rem;
   color: var(--muted-readable);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -693,12 +578,6 @@ h4 {
   transform: scale(1.035);
 }
 
-.project-image-placeholder {
-  min-height: 100%;
-  border: 0;
-  background: var(--surface-paper-deep);
-}
-
 .project-media-action {
   padding: 0.75rem 0.9rem;
   border-radius: 0;
@@ -755,7 +634,7 @@ h4 {
   border-top: 1px solid var(--color-hair);
   color: var(--muted-readable);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.69rem;
   letter-spacing: 0.06em;
 }
 
@@ -888,7 +767,7 @@ h4 {
 .journey-number {
   color: var(--muted-readable);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
@@ -905,7 +784,7 @@ h4 {
 .journey-title {
   max-width: 16ch;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.3vw, 2.35rem);
+  font-size: clamp(1.55rem, 2.5vw, 2.55rem);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.05em;
@@ -1010,7 +889,7 @@ h4 {
   margin-bottom: 1.5rem;
   color: rgb(245 242 235 / 66%);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.76rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -1132,7 +1011,7 @@ h4 {
   border: 1px solid var(--color-hair);
   border-radius: 0;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.67rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -1209,11 +1088,6 @@ h4 {
 }
 
 @media (max-width: 56rem) {
-  .hero-orbit {
-    top: 19%;
-    right: -7vw;
-    width: 44vw;
-  }
 
   .hero-bottom {
     grid-template-columns: 1fr;
@@ -1288,13 +1162,6 @@ h4 {
     padding-bottom: 1.25rem;
   }
 
-  .hero-orbit {
-    top: 14%;
-    right: -17vw;
-    width: 66vw;
-    opacity: 0.55;
-  }
-
   .hero-title {
     margin-bottom: 2.25rem;
   }
@@ -1310,10 +1177,6 @@ h4 {
     gap: 0.55rem 0.9rem;
   }
 
-  .hero-title-aside {
-    display: none;
-  }
-
   .hero-intro {
     flex-direction: column;
     gap: 1.25rem;
@@ -1324,19 +1187,9 @@ h4 {
     font-size: 1.12rem;
   }
 
-  .hero-actions {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 1.25rem;
-  }
-
   .hero-meta-row {
     grid-template-columns: minmax(4rem, 0.8fr) minmax(0, 1.5fr);
     font-size: 0.57rem;
-  }
-
-  .hero-scroll {
-    display: none;
   }
 
   .marquee-item {
@@ -1568,16 +1421,6 @@ h4 {
     display: none;
   }
 
-  .hero-actions {
-    gap: 0.9rem;
-  }
-
-  .button-primary {
-    min-height: 2.85rem;
-    padding-inline: 0.85rem;
-    font-size: 0.57rem;
-  }
-
   .section-head-note {
     display: none;
   }
@@ -1624,22 +1467,18 @@ html {
   scroll-padding-top: 5.375rem;
 }
 
-section[id] {
-  scroll-margin-top: 5.375rem;
-}
-
 .frame {
   width: min(100%, 1400px);
   padding-inline: var(--spacing-frame);
 }
 
 .body-copy {
-  max-width: 520px;
+  max-width: 580px;
   color: var(--ink-muted);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.78;
   letter-spacing: 0;
 }
 
@@ -1666,7 +1505,7 @@ section[id] {
 .meta,
 .section-kicker {
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 0.73rem;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0;
@@ -2083,7 +1922,7 @@ section[id] {
   max-width: 49ch;
   color: var(--ink-muted);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.8;
 }
@@ -2348,7 +2187,7 @@ section[id] {
 .project-art-overline,
 .project-art-stage {
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0;
@@ -2497,7 +2336,7 @@ section[id] {
   border-color: var(--paper-line);
   color: var(--ink-muted);
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 0.69rem;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.6;
@@ -2650,7 +2489,7 @@ section[id] {
 
 .contact-body {
   max-width: 48ch;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -3085,7 +2924,7 @@ h4,
 
 .nav-link {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.07em;
 }
@@ -3372,7 +3211,7 @@ h4,
 
 .marquee-item {
   font-family: var(--font-impact);
-  font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
   letter-spacing: 0.045em;
 }
 
@@ -3418,7 +3257,7 @@ h4,
 .section-kicker {
   color: var(--paper-coral);
   font-family: var(--font-impact);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   letter-spacing: 0.11em;
 }
 
@@ -3552,7 +3391,7 @@ h4,
 
 .project-art-title {
   font-family: var(--font-impact);
-  font-size: clamp(2.4rem, 4.25vw, 4.4rem);
+  font-size: clamp(2.6rem, 4.6vw, 4.9rem);
   line-height: 0.78;
   letter-spacing: -0.02em;
   text-shadow: 2px 2px 0 var(--paper-coral);
@@ -3581,7 +3420,7 @@ h4,
   background: var(--paper-acid);
   color: var(--color-paper);
   font-family: var(--font-impact);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   letter-spacing: 0.06em;
   transform: rotate(1.4deg);
 }
@@ -3664,7 +3503,7 @@ h4,
 .project-description {
   max-width: 40ch;
   color: #484640;
-  font-size: 0.96rem;
+  font-size: 1rem;
 }
 
 .project-stack {
@@ -3940,7 +3779,7 @@ h4,
 
   .hero-statement {
     max-width: 22ch;
-    font-size: clamp(1.8rem, 6.6vw, 2.55rem);
+    font-size: clamp(2rem, 6.9vw, 3rem);
   }
 
   .hero-art-square {
@@ -4095,4 +3934,334 @@ h4,
 /* The supplied wordmark is already printed on Wandering Nomads' paper label. */
 .project-art-02 .project-art-title {
   display: none;
+}
+
+/* ============================================================================
+ *  ADDENDUM — Heal Connect artwork, practice profiles and WhatsApp contact
+ *  Purely additive: no existing selector is modified here.
+ * ==========================================================================*/
+
+/* Fifth project card. Mirrors the .project-art-01 treatment (ink field, light
+   type, contained image) so the new project reads as part of the same set. */
+.project-art-05 {
+  background: var(--color-paper) !important;
+  color: var(--surface-paper) !important;
+}
+
+.project-art-05 .project-art-image {
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.project-art-05 .project-art-overline,
+.project-art-05 .project-art-title,
+.project-art-05 .project-art-stage {
+  color: var(--surface-paper);
+}
+
+/* Practice profiles: a quiet inline row of outbound links. */
+.toolkit-practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--paper-line);
+}
+
+.toolkit-practice-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.toolkit-practice ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolkit-practice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--color-paper);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.toolkit-practice a:hover,
+.toolkit-practice a:focus-visible {
+  border-bottom-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.toolkit-practice a:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+/* WhatsApp: sits beside the email link in the contact actions. */
+.contact-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.contact-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-paper);
+  text-decoration: none;
+  border-bottom: 1px solid var(--paper-line-strong);
+  padding-bottom: 0.15rem;
+  transition:
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.contact-whatsapp-link:hover,
+.contact-whatsapp-link:focus-visible {
+  border-bottom-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.contact-whatsapp-link:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-practice a,
+  .contact-whatsapp-link {
+    transition: none;
+  }
+}
+
+/* ============================================================================
+ *  KINETIC TYPE + SIGNATURE MOTION (additive)
+ *  Nothing above this line is modified by this block.
+ * ==========================================================================*/
+
+/* --- Kinetic display headings ------------------------------------------------
+   Each word sits in its own clipping box. The padding gives ascenders and
+   descenders room inside the clip; the equal negative margin cancels it out so
+   the heading's layout box is unchanged from the plain version. */
+.k-title {
+  text-wrap: balance;
+}
+
+.k-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.16em 0.2em;
+  margin-block: -0.16em -0.2em;
+  vertical-align: bottom;
+  will-change: transform;
+}
+
+.k-word-inner {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 0% 100%;
+}
+
+.k-word-emphasis .k-word-inner {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-signal);
+  letter-spacing: -0.02em;
+}
+
+/* No-JS and reduced motion: never leave a word hidden. */
+.js .k-title .k-word-inner {
+  transform: translateY(118%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .k-title .k-word-inner {
+    transform: none !important;
+  }
+}
+
+/* --- Hero name: per-character masks ------------------------------------------ */
+.hero-char {
+  display: inline-block;
+  overflow: hidden;
+  /* room for the tight 0.78 line-height and the negative tracking */
+  padding-block: 0.1em 0.16em;
+  margin-block: -0.1em -0.16em;
+  vertical-align: bottom;
+}
+
+.hero-char-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+.about-dotfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#about .frame {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Hero art: pointer sheen -------------------------------------------------
+   useTilt writes --sheen-x / --sheen-y. Painted only when the pointer is over
+   the card, so the resting state is untouched. */
+.hero-art-square::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    45% 45% at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgb(245 242 235 / 10%),
+    transparent 70%
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.hero-art-square:hover::after,
+.hero-art-square:focus-within::after {
+  opacity: 1;
+}
+
+/* --- Marquee: accent dots between items -------------------------------------- */
+.marquee-glyph {
+  display: inline-block;
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms ease;
+}
+
+.marquee:hover .marquee-glyph {
+  transform: rotate(90deg);
+  color: var(--color-signal);
+}
+
+/* --- Journey markers: heavier ping on the current entry ---------------------- */
+.journey-entry .journey-marker::after {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--paper-coral);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 420ms ease,
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.journey-entry.is-current .journey-marker::after {
+  opacity: 0.55;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-glyph,
+  .journey-entry .journey-marker::after,
+  .hero-art-square::after {
+    transition: none;
+  }
+
+  .marquee:hover .marquee-glyph {
+    transform: none;
+  }
+}
+
+/* Word gap lives outside the clipped .k-word box, so overflow: hidden cannot
+   trim the space between words. */
+.k-word-group {
+  display: inline;
+}
+
+/* FrameUP: dark viewfinder field, so the overlay text stays light. */
+.project-art-06 {
+  background: #16181a !important;
+  color: var(--surface-paper) !important;
+}
+
+.project-art-06 .project-art-image {
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.project-art-06 .project-art-overline,
+.project-art-06 .project-art-title {
+  color: var(--surface-paper);
+}
+
+.project-art-06 .project-art-stage {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--surface-paper);
+}
+
+.project-media-button:hover .project-art-06 .project-art-image,
+.project-media-button:focus-visible .project-art-06 .project-art-image {
+  filter: none;
+  transform: scale(1.025);
+}
+
+/* Skip link: visually hidden until focused, then a solid bar over the nav. */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  padding: 0.85rem 1.4rem;
+  background: var(--color-paper);
+  color: var(--surface-paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transform: translateY(-120%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
 }

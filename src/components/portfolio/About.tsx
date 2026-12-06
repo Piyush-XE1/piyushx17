@@ -3,7 +3,8 @@ import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
 import { bootGsap, prefersReducedMotion, useReveals } from "@/lib/motion";
-import { withAccent } from "@/lib/text";
+import { KineticHeading } from "./KineticHeading";
+import { DotField } from "./DotField";
 import { SectionHead } from "./SectionHead";
 
 function useWordScrub(paragraphRef: React.RefObject<HTMLElement | null>) {
@@ -63,11 +64,14 @@ export function About() {
   useReveals(sectionRef);
   useWordScrub(copyRef);
 
-  const introductionWords = useWords(portfolio.about.paragraphs.introduction);
-  const approachWords = useWords(portfolio.about.paragraphs.approach);
+  const { intro, work, aim } = portfolio.about.paragraphs;
+  const introWords = useWords(intro);
+  const workWords = useWords(work);
+  const aimWords = useWords(aim);
 
   return (
     <section id="about" ref={sectionRef} aria-labelledby="about-heading" className="section-pad">
+      <DotField className="about-dotfield" />
       <div className="frame">
         <SectionHead
           label={portfolio.about.label}
@@ -85,28 +89,43 @@ export function About() {
             <p className="section-kicker" data-rv="fade">
               A little context
             </p>
-            <h2 id="about-heading" className="section-title about-heading" data-rv="mask">
-              <span className="rv-inner">{withAccent(portfolio.about.heading)}</span>
-            </h2>
+            <KineticHeading
+              id="about-heading"
+              text={portfolio.about.heading}
+              className="section-title about-heading"
+            />
 
             <div ref={copyRef} className="about-paragraphs">
               <p className="about-copy">
-                {introductionWords.map((word) => (
+                {introWords.map((word, index) => (
                   <span
                     key={word.key}
                     className={word.emphasis ? "about-word is-emphasis" : "about-word"}
                   >
-                    {word.text}{" "}
+                    {word.text}
+                    {index < introWords.length - 1 ? " " : ""}
                   </span>
                 ))}
               </p>
               <p className="about-copy about-copy-secondary">
-                {approachWords.map((word) => (
+                {workWords.map((word, index) => (
                   <span
                     key={word.key}
                     className={word.emphasis ? "about-word is-emphasis" : "about-word"}
                   >
-                    {word.text}{" "}
+                    {word.text}
+                    {index < workWords.length - 1 ? " " : ""}
+                  </span>
+                ))}
+              </p>
+              <p className="about-copy about-copy-secondary">
+                {aimWords.map((word, index) => (
+                  <span
+                    key={word.key}
+                    className={word.emphasis ? "about-word is-emphasis" : "about-word"}
+                  >
+                    {word.text}
+                    {index < aimWords.length - 1 ? " " : ""}
                   </span>
                 ))}
               </p>

@@ -14,12 +14,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * ==========================================================================*/
 
 export const EASE_NAME = "px";
-/** The same curve as the CSS token --ease-px. */
-export const EASE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** CustomEase takes control points, not a cubic-bezier() string. */
 const EASE_POINTS = "0.22, 1, 0.36, 1";
 export const DUR = { fast: 0.6, base: 0.8, slow: 1.1 } as const;
-export const MAGNET_PULL = 12;
+const MAGNET_PULL = 12;
 
 declare global {
   interface Window {
@@ -255,25 +253,12 @@ export function markIntroPlayed() {
   }
 }
 
-type Listener = () => void;
-const listeners = new Set<Listener>();
 let finished = false;
-
-export function onIntroDone(callback: Listener): () => void {
-  if (finished) {
-    callback();
-    return () => {};
-  }
-  listeners.add(callback);
-  return () => listeners.delete(callback);
-}
 
 export function finishIntro() {
   if (finished) return;
   finished = true;
   markIntroPlayed();
-  listeners.forEach((listener) => listener());
-  listeners.clear();
 }
 
 export function introIsDone(): boolean {
@@ -300,7 +285,9 @@ export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   if (scrollApi.lenis) {
-    scrollApi.lenis.scrollTo(el, { duration: DUR.slow, offset: -72 });
+    // The masthead is position: static — it scrolls away — so sections must
+    // land flush at the viewport top. There is no fixed header to clear.
+    scrollApi.lenis.scrollTo(el, { duration: DUR.slow, offset: 0 });
     return;
   }
   el.scrollIntoView({
