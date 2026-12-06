@@ -7,6 +7,17 @@ import { ArrowIcon } from "./ArrowIcon";
 import { KineticHeading } from "./KineticHeading";
 import { SectionHead } from "./SectionHead";
 
+/**
+ * Splits a concatenated product name at its camelCase seam, so long single-word
+ * titles break where a reader expects — "CampusConnect" becomes "Campus" +
+ * "Connect" — instead of anywhere the line box happens to run out of room,
+ * which is what produced "CAMPUSCONN / ECT".
+ */
+function titleWithBreakPoints(title: string) {
+  const parts = title.split(/(?=[A-Z])/).filter(Boolean);
+  return parts.length > 1 ? parts : [title];
+}
+
 function ProjectFrame({
   project,
   index,
@@ -17,6 +28,7 @@ function ProjectFrame({
   eager?: boolean;
 }) {
   const artworkMark = project.art === "02" ? "✳" : "";
+  const titleParts = titleWithBreakPoints(project.title);
 
   return (
     <span
@@ -38,7 +50,14 @@ function ProjectFrame({
           {index} / {project.year}
         </span>
         {artworkMark ? <span className="project-art-mark">{artworkMark}</span> : null}
-        <span className="project-art-title">{project.title}</span>
+        <span className="project-art-title">
+          {titleParts.map((part, partIndex) => (
+            <span key={`${part}-${partIndex}`}>
+              {part}
+              {partIndex < titleParts.length - 1 ? <wbr /> : null}
+            </span>
+          ))}
+        </span>
         {project.stage ? <span className="project-art-stage">{project.stage}</span> : null}
       </span>
     </span>

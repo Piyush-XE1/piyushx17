@@ -41,7 +41,12 @@ export function Hero() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const lines = section.querySelectorAll<HTMLElement>("[data-hero-line] .rv-inner");
+    // The per-character masks do the hiding for the name, so the row animates
+    // directly. It is excluded here or the row would be translated twice: once
+    // by this tween and again by the character timeline below.
+    const lines = section.querySelectorAll<HTMLElement>(
+      "[data-hero-line]:not(.hero-title-row) .rv-inner",
+    );
     const extras = section.querySelectorAll<HTMLElement>("[data-hero-fade]:not(.hero-art)");
     const artwork = artworkRef.current;
 
