@@ -27,7 +27,8 @@ function NotFoundComponent() {
       <p className="meta">Error 404</p>
       <h1 className="dsp dsp-1 mt-6">This page isn't here.</h1>
       <p className="body-copy mt-6 max-w-[42ch]">
-        The link is broken or the page moved. Everything else is one click away.
+        Either the link is wrong or I moved something and broke it. Everything else is one click
+        back.
       </p>
       <Link to="/" className="ulink meta-12 mt-10 self-start text-paper">
         Back to the homepage
@@ -48,8 +49,8 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
       <p className="meta">Error</p>
       <h1 className="dsp dsp-1 mt-6">Something broke.</h1>
       <p className="body-copy mt-6 max-w-[42ch]">
-        Reload to try again — if it keeps happening, the page is genuinely broken and I'd like to
-        know.
+        Try reloading. If it keeps happening the page really is broken, and I would want to hear
+        about it.
       </p>
       <div className="mt-10 flex flex-wrap items-center gap-8">
         <button
@@ -77,8 +78,6 @@ export const Route = createRootRouteWithContext<object>()({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: portfolio.identity.name },
       { name: "theme-color", content: "#F5F2EB" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -119,6 +118,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         {children}
         <Scripts />
       </body>

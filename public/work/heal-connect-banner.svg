@@ -1,0 +1,136 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1600 1000"
+  width="1600"
+  height="1000"
+  role="img"
+  aria-labelledby="title desc"
+>
+  <title id="title">Heal Connect banner</title>
+  <desc id="desc">
+    A pair of offset rounded squares that suggest a donor-to-recipient connection, joined by a
+    dotted line and a crimson droplet, on a deep graphite field.
+  </desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#f5f2eb" stroke-opacity=".05" />
+    </pattern>
+    <linearGradient id="drop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f05236" />
+      <stop offset="1" stop-color="#b32d18" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#1d1f21" />
+  <rect width="1600" height="1000" fill="url(#grid)" />
+
+  <!-- registration corners -->
+  <path
+    d="M48 112h48M112 48v48M1552 112h-48M1488 48v48M48 888h48M112 952v-48M1552 888h-48M1488 952v-48"
+    fill="none"
+    stroke="#f5f2eb"
+    stroke-opacity=".32"
+    stroke-width="2"
+  />
+
+  <!-- life grid -->
+  <rect
+    x="140"
+    y="150"
+    width="1320"
+    height="700"
+    fill="none"
+    stroke="#f5f2eb"
+    stroke-opacity=".16"
+    stroke-width="2"
+  />
+
+  <!-- donor node -->
+  <rect
+    x="292"
+    y="330"
+    width="300"
+    height="300"
+    rx="34"
+    fill="none"
+    stroke="#d8ff43"
+    stroke-opacity=".55"
+    stroke-width="3"
+  />
+  <circle cx="442" cy="480" r="70" fill="none" stroke="#d8ff43" stroke-opacity=".3" stroke-width="3" />
+
+  <!-- recipient node -->
+  <rect
+    x="1008"
+    y="370"
+    width="300"
+    height="300"
+    rx="34"
+    fill="none"
+    stroke="#f5f2eb"
+    stroke-opacity=".42"
+    stroke-width="3"
+  />
+
+  <!-- connection corridor -->
+  <path
+    d="M592 480H780"
+    fill="none"
+    stroke="#f05236"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-dasharray="22 22"
+  />
+  <path
+    d="M820 480H1008"
+    fill="none"
+    stroke="#f05236"
+    stroke-width="4"
+    stroke-linecap="round"
+    stroke-dasharray="22 22"
+  />
+
+  <!-- droplet -->
+  <path
+    d="M800 396c34 44 58 76 58 114a58 58 0 0 1-116 0c0-38 24-70 58-114z"
+    fill="url(#drop)"
+  />
+  <path
+    d="M786 520a26 26 0 0 0 26 26"
+    fill="none"
+    stroke="#f5f2eb"
+    stroke-opacity=".5"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+  <!-- live ticks -->
+  <g fill="#f5f2eb" opacity=".55">
+    <circle cx="442" cy="480" r="7" />
+    <circle cx="1158" cy="520" r="7" />
+    <circle cx="800" cy="480" r="7" />
+  </g>
+
+  <g
+    font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif"
+    font-size="26"
+    letter-spacing="7"
+    fill="#f5f2eb"
+    fill-opacity=".62"
+  >
+    <text x="292" y="292">DONOR</text>
+    <text x="1008" y="332">RECIPIENT</text>
+  </g>
+
+  <text
+    x="140"
+    y="884"
+    font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif"
+    font-size="34"
+    letter-spacing="9"
+    fill="#d8ff43"
+    fill-opacity=".8"
+  >
+    GIVE · RECEIVE · STAY PRIVATE
+  </text>
+</svg>

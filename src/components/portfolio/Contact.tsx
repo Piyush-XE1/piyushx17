@@ -42,30 +42,46 @@ export function Contact() {
           </p>
 
           <div className="contact-actions" data-rv="stagger">
-            {contact.email ? (
-              <a
-                href={`mailto:${contact.email}`}
-                className="contact-primary-link is-email"
-                data-cursor="Email"
-                data-rv-item
-              >
-                <span>{contact.email}</span>
-                <ArrowIcon />
-              </a>
-            ) : primaryLink ? (
-              <a
-                ref={primaryLinkRef}
-                href={primaryLink.href}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="contact-primary-link"
-                data-cursor="Open"
-                data-rv-item
-              >
-                <span>Continue on GitHub</span>
-                <ArrowIcon />
-              </a>
-            ) : null}
+            <div className="contact-actions-row">
+              {contact.email ? (
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="contact-primary-link is-email"
+                  data-cursor="Email"
+                  data-rv-item
+                >
+                  <span>{contact.email}</span>
+                  <ArrowIcon />
+                </a>
+              ) : primaryLink ? (
+                <a
+                  ref={primaryLinkRef}
+                  href={primaryLink.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="contact-primary-link"
+                  data-cursor="Open"
+                  data-rv-item
+                >
+                  <span>Continue on GitHub</span>
+                  <ArrowIcon />
+                </a>
+              ) : null}
+
+              {contact.whatsapp ? (
+                <a
+                  href={contact.whatsapp}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="contact-whatsapp-link"
+                  data-cursor="Chat"
+                  data-rv-item
+                >
+                  WhatsApp
+                  <span className="tabular-nums">{contact.phone}</span>
+                </a>
+              ) : null}
+            </div>
 
             {!contact.email ? (
               <p className="contact-email-note" data-rv-item>

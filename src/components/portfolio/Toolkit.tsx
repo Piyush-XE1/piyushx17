@@ -2,7 +2,8 @@ import { useRef } from "react";
 
 import { portfolio } from "@/data/portfolio";
 import { useReveals } from "@/lib/motion";
-import { withAccent } from "@/lib/text";
+import { ArrowIcon } from "./ArrowIcon";
+import { KineticHeading } from "./KineticHeading";
 import { SectionHead } from "./SectionHead";
 
 export function Toolkit() {
@@ -24,15 +25,17 @@ export function Toolkit() {
         />
 
         <div className="toolkit-heading-row">
-          <h2 id="toolkit-heading" className="section-title max-w-[10ch]" data-rv="mask">
-            <span className="rv-inner">{withAccent(portfolio.toolkit.heading)}</span>
-          </h2>
+          <KineticHeading
+            id="toolkit-heading"
+            text={portfolio.toolkit.heading}
+            className="section-title max-w-[10ch]"
+          />
           <p className="toolkit-index-note meta" data-rv="fade">
-            No ratings.
+            No ratings,
             <br />
-            No percentages.
+            no percentages.
             <br />
-            Just the working set.
+            Just what I open.
           </p>
         </div>
 
@@ -55,6 +58,20 @@ export function Toolkit() {
             </div>
           ))}
         </dl>
+
+        <div className="toolkit-practice" data-rv="fade">
+          <p className="toolkit-practice-label">Practice profiles</p>
+          <ul>
+            {portfolio.toolkit.practice.map((profile) => (
+              <li key={profile.label}>
+                <a href={profile.href} target="_blank" rel="noreferrer noopener">
+                  {profile.label}
+                  <ArrowIcon />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
