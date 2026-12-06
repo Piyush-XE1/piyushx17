@@ -7,12 +7,20 @@ import { ArrowIcon } from "./ArrowIcon";
 import { withAccent } from "@/lib/text";
 import { SectionHead } from "./SectionHead";
 
-function ProjectFrame({ project, eager = false }: { project: Project; eager?: boolean }) {
-  const artworkMark = project.index === "02" ? "✳" : "";
+function ProjectFrame({
+  project,
+  index,
+  eager = false,
+}: {
+  project: Project;
+  index: string;
+  eager?: boolean;
+}) {
+  const artworkMark = project.art === "02" ? "✳" : "";
 
   return (
     <span
-      className={`project-image project-art project-art-${project.index}`}
+      className={`project-image project-art project-art-${project.art}`}
       role="img"
       aria-label={`${project.title} editorial artwork${project.imageAlt ? ` featuring ${project.imageAlt}` : ""}`}
     >
@@ -27,7 +35,7 @@ function ProjectFrame({ project, eager = false }: { project: Project; eager?: bo
       ) : null}
       <span className="project-art-content" aria-hidden="true">
         <span className="project-art-overline">
-          {project.index} / {project.year}
+          {index} / {project.year}
         </span>
         {artworkMark ? <span className="project-art-mark">{artworkMark}</span> : null}
         <span className="project-art-title">{project.title}</span>
@@ -38,7 +46,15 @@ function ProjectFrame({ project, eager = false }: { project: Project; eager?: bo
 }
 
 /** Flat typographic artwork remains keyboard-accessible and opens project details. */
-function ProjectMediaButton({ project, onOpen }: { project: Project; onOpen: () => void }) {
+function ProjectMediaButton({
+  project,
+  index,
+  onOpen,
+}: {
+  project: Project;
+  index: string;
+  onOpen: () => void;
+}) {
   return (
     <button
       type="button"
@@ -48,7 +64,7 @@ function ProjectMediaButton({ project, onOpen }: { project: Project; onOpen: () 
       className="project-media-button"
       data-cursor="View"
     >
-      <ProjectFrame project={project} />
+      <ProjectFrame project={project} index={index} />
       <span className="project-media-action" aria-hidden="true">
         View case <ArrowIcon />
       </span>
@@ -71,7 +87,15 @@ function ExternalLink({ href, children }: { href: string; children: React.ReactN
   );
 }
 
-function ProjectDetail({ project, onClose }: { project: Project; onClose: () => void }) {
+function ProjectDetail({
+  project,
+  index,
+  onClose,
+}: {
+  project: Project;
+  index: string;
+  onClose: () => void;
+}) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -133,7 +157,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
       <div ref={panelRef} className="project-dialog-panel">
         <div className="project-dialog-bar">
           <p className="meta text-paper">
-            Project {project.index} / {String(portfolio.work.projects.length).padStart(2, "0")}
+            Project {index} / {String(portfolio.work.projects.length).padStart(2, "0")}
           </p>
           <button
             ref={closeRef}
@@ -148,7 +172,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
 
         <div className="project-dialog-grid">
           <div className="project-dialog-visual">
-            <ProjectFrame project={project} eager />
+            <ProjectFrame project={project} index={index} eager />
           </div>
 
           <div className="project-dialog-copy">
@@ -191,7 +215,7 @@ function ProjectDetail({ project, onClose }: { project: Project; onClose: () => 
 
 export function Work() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [openProject, setOpenProject] = useState<Project | null>(null);
+  const [openProject, setOpenProject] = useState<{ project: Project; index: string } | null>(null);
 
   useReveals(sectionRef);
 
@@ -219,74 +243,85 @@ export function Work() {
         </div>
 
         <div className="project-list">
-          {portfolio.work.projects.map((project, index) => (
-            <article
-              key={project.index}
-              className={index % 2 ? "project-case is-reversed" : "project-case"}
-            >
-              <div className="project-media" data-rv="image">
-                <ProjectMediaButton project={project} onOpen={() => setOpenProject(project)} />
-              </div>
-
-              <div className="project-copy" data-rv="stagger">
-                <div className="project-meta" data-rv-item>
-                  <span>{project.index}</span>
-                  <span>{project.year}</span>
+          {portfolio.work.projects.map((project, position) => {
+            const index = String(position + 1).padStart(2, "0");
+            return (
+              <article
+                key={project.art}
+                className={position % 2 ? "project-case is-reversed" : "project-case"}
+              >
+                <div className="project-media" data-rv="image">
+                  <ProjectMediaButton
+                    project={project}
+                    index={index}
+                    onOpen={() => setOpenProject({ project, index })}
+                  />
                 </div>
 
-                {project.stage ? (
-                  <p className="project-stage" data-rv-item>
-                    {project.stage}
+                <div className="project-copy" data-rv="stagger">
+                  <div className="project-meta" data-rv-item>
+                    <span>{index}</span>
+                    <span>{project.year}</span>
+                  </div>
+
+                  {project.stage ? (
+                    <p className="project-stage" data-rv-item>
+                      {project.stage}
+                    </p>
+                  ) : null}
+
+                  <h3 className="project-title" data-rv-item>
+                    {project.title}
+                  </h3>
+                  <p className="body-copy project-description" data-rv-item>
+                    {project.description}
                   </p>
-                ) : null}
 
-                <h3 className="project-title" data-rv-item>
-                  {project.title}
-                </h3>
-                <p className="body-copy project-description" data-rv-item>
-                  {project.description}
-                </p>
-
-                <ul
-                  className="project-stack"
-                  aria-label={`${project.title} technology stack`}
-                  data-rv-item
-                >
-                  {project.stack.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-
-                <div className="project-links" data-rv-item>
-                  {project.link ? (
-                    <ExternalLink href={project.link}>Live project</ExternalLink>
-                  ) : (
-                    <span className="project-unavailable">Live link not available</span>
-                  )}
-                  {project.repository ? (
-                    <ExternalLink href={project.repository}>GitHub repository</ExternalLink>
-                  ) : (
-                    <span className="project-unavailable">Repository not available</span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setOpenProject(project)}
-                    aria-haspopup="dialog"
-                    className="arrow-link project-link project-detail-trigger"
-                    data-cursor="View"
+                  <ul
+                    className="project-stack"
+                    aria-label={`${project.title} technology stack`}
+                    data-rv-item
                   >
-                    <span>Project details</span>
-                    <ArrowIcon />
-                  </button>
+                    {project.stack.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+
+                  <div className="project-links" data-rv-item>
+                    {project.link ? (
+                      <ExternalLink href={project.link}>Live project</ExternalLink>
+                    ) : (
+                      <span className="project-unavailable">Live link not available</span>
+                    )}
+                    {project.repository ? (
+                      <ExternalLink href={project.repository}>GitHub repository</ExternalLink>
+                    ) : (
+                      <span className="project-unavailable">Repository not available</span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setOpenProject({ project, index })}
+                      aria-haspopup="dialog"
+                      className="arrow-link project-link project-detail-trigger"
+                      data-cursor="View"
+                    >
+                      <span>Project details</span>
+                      <ArrowIcon />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
 
       {openProject ? (
-        <ProjectDetail project={openProject} onClose={() => setOpenProject(null)} />
+        <ProjectDetail
+          project={openProject.project}
+          index={openProject.index}
+          onClose={() => setOpenProject(null)}
+        />
       ) : null}
     </section>
   );

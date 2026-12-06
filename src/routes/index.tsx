@@ -14,10 +14,14 @@ import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { Toolkit } from "@/components/portfolio/Toolkit";
 import { Work } from "@/components/portfolio/Work";
 
+const SITE_URL = "https://piyushx17.vercel.app";
+
+const shareTitle = `${portfolio.identity.name} — ${portfolio.identity.role}`;
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${portfolio.identity.name} — ${portfolio.identity.role}` },
+      { title: shareTitle },
       {
         name: "description",
         content:
@@ -34,7 +38,23 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: shareTitle },
+      {
+        property: "og:description",
+        content:
+          "Computer Science Engineering student turning ideas into digital products through building, experimentation, and AI-assisted development.",
+      },
+      { property: "og:url", content: SITE_URL },
+      { property: "og:site_name", content: portfolio.identity.name },
+      { property: "og:image", content: `${SITE_URL}/og.jpg` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: shareTitle },
+      { name: "twitter:title", content: shareTitle },
+      { name: "twitter:image", content: `${SITE_URL}/og.jpg` },
+      { name: "twitter:image:alt", content: shareTitle },
     ],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: Portfolio,
 });
