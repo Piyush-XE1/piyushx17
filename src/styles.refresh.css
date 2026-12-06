@@ -4096,3 +4096,123 @@ h4,
 .project-art-02 .project-art-title {
   display: none;
 }
+
+/* ============================================================================
+ *  ADDENDUM — Heal Connect artwork, practice profiles and WhatsApp contact
+ *  Purely additive: no existing selector is modified here.
+ * ==========================================================================*/
+
+/* Fifth project card. Mirrors the .project-art-01 treatment (ink field, light
+   type, contained image) so the new project reads as part of the same set. */
+.project-art-05 {
+  background: var(--color-paper) !important;
+  color: var(--surface-paper) !important;
+}
+
+.project-art-05 .project-art-image {
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.project-art-05 .project-art-overline,
+.project-art-05 .project-art-title,
+.project-art-05 .project-art-stage {
+  color: var(--surface-paper);
+}
+
+/* Practice profiles: a quiet inline row of outbound links. */
+.toolkit-practice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--paper-line);
+}
+
+.toolkit-practice-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.toolkit-practice ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toolkit-practice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--color-paper);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.toolkit-practice a:hover,
+.toolkit-practice a:focus-visible {
+  border-bottom-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.toolkit-practice a:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+/* WhatsApp: sits beside the email link in the contact actions. */
+.contact-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.contact-whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-paper);
+  text-decoration: none;
+  border-bottom: 1px solid var(--paper-line-strong);
+  padding-bottom: 0.15rem;
+  transition:
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.contact-whatsapp-link:hover,
+.contact-whatsapp-link:focus-visible {
+  border-bottom-color: var(--color-signal);
+  color: var(--color-signal);
+}
+
+.contact-whatsapp-link:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-practice a,
+  .contact-whatsapp-link {
+    transition: none;
+  }
+}

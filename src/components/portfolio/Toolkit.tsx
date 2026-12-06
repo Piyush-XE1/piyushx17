@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { portfolio } from "@/data/portfolio";
 import { useReveals } from "@/lib/motion";
 import { withAccent } from "@/lib/text";
+import { ArrowIcon } from "./ArrowIcon";
 import { SectionHead } from "./SectionHead";
 
 export function Toolkit() {
@@ -55,6 +56,20 @@ export function Toolkit() {
             </div>
           ))}
         </dl>
+
+        <div className="toolkit-practice" data-rv="fade">
+          <p className="toolkit-practice-label">Practice profiles</p>
+          <ul>
+            {portfolio.toolkit.practice.map((profile) => (
+              <li key={profile.label}>
+                <a href={profile.href} target="_blank" rel="noreferrer noopener">
+                  {profile.label}
+                  <ArrowIcon />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
