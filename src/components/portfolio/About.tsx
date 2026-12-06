@@ -64,8 +64,10 @@ export function About() {
   useReveals(sectionRef);
   useWordScrub(copyRef);
 
-  const introductionWords = useWords(portfolio.about.paragraphs.introduction);
-  const approachWords = useWords(portfolio.about.paragraphs.approach);
+  const { intro, work, aim } = portfolio.about.paragraphs;
+  const introWords = useWords(intro);
+  const workWords = useWords(work);
+  const aimWords = useWords(aim);
 
   return (
     <section id="about" ref={sectionRef} aria-labelledby="about-heading" className="section-pad">
@@ -95,22 +97,35 @@ export function About() {
 
             <div ref={copyRef} className="about-paragraphs">
               <p className="about-copy">
-                {introductionWords.map((word) => (
+                {introWords.map((word, index) => (
                   <span
                     key={word.key}
                     className={word.emphasis ? "about-word is-emphasis" : "about-word"}
                   >
-                    {word.text}{" "}
+                    {word.text}
+                    {index < introWords.length - 1 ? " " : ""}
                   </span>
                 ))}
               </p>
               <p className="about-copy about-copy-secondary">
-                {approachWords.map((word) => (
+                {workWords.map((word, index) => (
                   <span
                     key={word.key}
                     className={word.emphasis ? "about-word is-emphasis" : "about-word"}
                   >
-                    {word.text}{" "}
+                    {word.text}
+                    {index < workWords.length - 1 ? " " : ""}
+                  </span>
+                ))}
+              </p>
+              <p className="about-copy about-copy-secondary">
+                {aimWords.map((word, index) => (
+                  <span
+                    key={word.key}
+                    className={word.emphasis ? "about-word is-emphasis" : "about-word"}
+                  >
+                    {word.text}
+                    {index < aimWords.length - 1 ? " " : ""}
                   </span>
                 ))}
               </p>

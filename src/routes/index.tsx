@@ -16,7 +16,7 @@ import { Work } from "@/components/portfolio/Work";
 
 const SITE_URL = "https://piyushx17.vercel.app";
 
-const shareTitle = `${portfolio.identity.name} — ${portfolio.identity.role}`;
+const shareTitle = `${portfolio.identity.name} · ${portfolio.identity.role}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of Piyush Yadav, a Computer Science Engineering student at AKGEC building web projects through experimentation and AI-assisted development.",
+          "Piyush Yadav is a first-year Computer Science student at AKGEC in Ghaziabad. He builds web products end to end, and six of them are on this page.",
       },
       {
         property: "og:title",
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Computer Science Engineering student turning ideas into digital products through building, experimentation, and AI-assisted development.",
+          "First-year CSE student at AKGEC, Ghaziabad. Six projects built end to end, from a blood donation platform to a Himalayan travel site.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Computer Science Engineering student turning ideas into digital products through building, experimentation, and AI-assisted development.",
+          "First-year CSE student at AKGEC, Ghaziabad. Six projects built end to end, from a blood donation platform to a Himalayan travel site.",
       },
       { property: "og:url", content: SITE_URL },
       { property: "og:site_name", content: portfolio.identity.name },

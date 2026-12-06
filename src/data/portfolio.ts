@@ -32,6 +32,16 @@ export type Project = {
   imageAlt: string;
 };
 
+/** The three paragraphs of the About section, each with its own job. */
+export type AboutCopy = {
+  /** Short hero bio. Never derived from the About paragraphs. */
+  intro: string;
+  /** What he actually builds, in plain terms. */
+  work: string;
+  /** What he is aiming at, and what he is like to work with. */
+  aim: string;
+};
+
 export type LogEntry = {
   year: string;
   title: string;
@@ -64,7 +74,8 @@ export const portfolio = {
 
   hero: {
     eyebrow: "Computer Science student · Coding since 2022, building products since 2025",
-    line: "I turn ideas into digital products and *learn by building*, experimenting, and iterating.",
+    line: "I build small products end to end, and I *put them online* instead of letting them sit in a folder.",
+    bio: "I'm a first-year CSE student at AKGEC, mostly self-taught. I got into this because writing a program that does something felt like a small magic trick. Still does.",
     meta: [
       { label: "Course", value: "B.Tech CSE '30" },
       { label: "Status", value: "Open to internships & collaborations" },
@@ -73,10 +84,10 @@ export const portfolio = {
 
   marquee: [
     "SOFTWARE DEVELOPER IN PROGRESS",
-    "AI-ASSISTED DEVELOPMENT",
-    "BUILDING REAL PRODUCTS",
+    "SELF-TAUGHT SINCE CLASS 9",
+    "SHIPS MORE THAN HE STARTS",
     "BTECH CSE '30",
-    "ALWAYS EXPERIMENTING",
+    "LEARNS IN PUBLIC",
     "IDEAS INTO SOFTWARE",
   ],
 
@@ -85,10 +96,10 @@ export const portfolio = {
     note: "The person behind the screen",
     heading: "Learning *through* the work.",
     paragraphs: {
-      introduction:
-        "I'm Piyush Yadav, a Computer Science Engineering student at AKGEC. I learn by shipping — most of what I know came from picking a real problem, building the whole thing end to end, and *living with the consequences* of my own architecture decisions.",
-      approach:
-        "My recent work is full-stack: authenticated React interfaces on TanStack Start, Postgres schemas with *row-level security*, server-side sessions, request validation and role-based access control. On Heal Connect that meant a compatibility-ranked matching engine, private drafts, a moderator queue and a *56-check backend test suite*. I also build design-led marketing sites, because presentation is part of the product. My focus areas are *software engineering and AI/ML*.",
+      intro:
+        "Most of what I know came from building things badly first and then fixing them. I don't have a list of certificates. I have six projects, *a few of which people actually use.*",
+      work: "I work mostly in React and TypeScript, and I've been getting more comfortable on the server side: databases, logins, permissions, and tests that tell me when I've broken something. Heal Connect is where most of that happened. The hard part was never the interface. It was making sure a home address *could not leak.*",
+      aim: "I'm still early. My plan for the next two years is to keep shipping, get properly good at data structures, and find an internship where I can learn from people who have been *doing this longer than I have.*",
     },
     facts: [
       {
@@ -108,33 +119,33 @@ export const portfolio = {
       entries: [
         {
           year: "2021",
-          title: "Wrote the first program",
+          title: "Wrote my first program",
           detail:
-            '"Hello, world" in Java, the summer before class 9. It was fascinating enough to keep pulling at — though with no PC and no guidance, there was only so far it could go.',
+            "A hello-world in Java, the summer before class 9. I had no computer and nobody to ask, so I read what I could on a phone and copied code until I understood it. That was the whole start.",
         },
         {
           year: "2023",
-          title: "Went exploring after the boards",
+          title: "Started actually learning",
           detail:
-            "Class 10 behind me, I started working through Python, C++ and shell scripting on my own — the first real look at what was out there beyond a single language.",
+            "After the class 10 boards I worked through Python and C++ on my own. Shell scripting I tried and quietly gave up on. First time I understood that code could be written in more than one way to do the same thing.",
         },
         {
           year: "2024",
-          title: "First project, first algorithms",
+          title: "Built something I could show",
           detail:
-            "Built a classic Snake game in Python and began learning data structures and algorithms. Practised on a phone rather than a computer, which taught persistence more than it taught syntax.",
+            "Made a Snake game in Python. Started looking at data structures around the same time and bounced off them. I was practising on a phone, which is not a good way to learn either of those.",
         },
         {
           year: "2025",
-          title: "A deliberate pause",
+          title: "Stopped for a year",
           detail:
-            "Set coding aside almost entirely to prepare for JEE through a drop year — one clear goal, and everything else on hold.",
+            "I took a drop year for JEE and put the keyboard away. That was the deal I made with myself: one goal, nothing else. I do not regret it, but I did lose a lot of ground.",
         },
         {
           year: "2026",
-          title: "Back to building, properly",
+          title: "Picked it back up",
           detail:
-            "Started B.Tech in Computer Science at AKGEC in August and picked the thread back up in July with AI-assisted product work — Heal Connect, SkillSync OS and The Wandering Nomads, shipped and iterated.",
+            "Started CSE at AKGEC in August. Before that, in July, I began building again with AI tools doing a lot of the heavy lifting. Six projects later, this is the first year I have felt like I am getting somewhere.",
         },
       ] satisfies LogEntry[],
     },
@@ -145,7 +156,7 @@ export const portfolio = {
     note: "Live projects, experiments and prototypes",
     heading: "Ideas into *software.*",
     intro:
-      "A collection of web projects and product experiments—from learning tools and travel experiences to openly labelled prototypes.",
+      "Six things I've built. Two are used by people who aren't me. The other four taught me something and are labelled as what they are.",
     projects: [
       {
         art: "02",
@@ -153,7 +164,7 @@ export const portfolio = {
         year: "2026",
         stage: "Live website",
         description:
-          "A small-group Himalayan travel brand with a live custom domain: destination and trip pages, a filterable departures board, and a WhatsApp enquiry flow that turns browsing into a booking conversation.",
+          "A travel site for a small-group Himalayan tour operator. Trip pages, a departures board you can filter by price and place, and a WhatsApp link on every page, because that is how this company actually takes bookings. It runs on its own domain.",
         stack: ["Web Development", "Frontend", "UI/UX", "Custom Domain", "Travel"],
         link: "https://thewanderingnomads.in/",
         repository: "",
@@ -167,7 +178,7 @@ export const portfolio = {
         year: "2026",
         stage: "Live project",
         description:
-          "A personal growth and learning platform designed to organize learning roadmaps, projects, habits, and planning in one place.",
+          "A planning app I built because I kept losing track of what I was supposed to be learning. Roadmaps, side projects and habits in one screen, so a plan stops being a note buried in my phone.",
         stack: ["React", "AI-Assisted Development", "Productivity", "EdTech"],
         link: "https://skillsyncos.lovable.app/",
         repository: "https://github.com/Piyush-XE1/skillsync-os",
@@ -180,7 +191,7 @@ export const portfolio = {
         year: "2026",
         stage: "Prototype",
         description:
-          "A two-sided marketplace for booking photographers, filmmakers and reel creators across India. Customers filter by occasion, city, date, duration and budget; creators list packages, availability and portfolio work. Matches are ranked by reviews, response time and repeat bookings rather than by who pays more, and payment is held on the platform until a quotation is approved.",
+          "A marketplace for hiring photographers and reel makers. You pick the occasion, city, date and budget and get people who fit. Creators list their packages and availability. Payment sits with the platform until you approve the quote, which is the part of these marketplaces that usually goes wrong.",
         stack: ["React", "TypeScript", "Two-Sided Marketplace", "Search & Filtering", "UI/UX"],
         link: "https://frameup-sv.lovable.app/",
         repository: "",
@@ -194,7 +205,7 @@ export const portfolio = {
         year: "2026",
         stage: "Prototype · working title",
         description:
-          "A platform concept for discovering events, competitions, hackathons, and other opportunities hosted by colleges beyond your own campus.",
+          "A rough idea I sketched out and haven't built properly yet. Students usually only hear about the fests and hackathons happening inside their own college. This would collect what other campuses are running.",
         stack: ["Web Development", "Campus Community", "Event Discovery", "EdTech"],
         link: "https://campusconnectx.lovable.app/",
         repository: "",
@@ -208,7 +219,7 @@ export const portfolio = {
         year: "2026",
         stage: "Prototype",
         description:
-          "A communication-focused project exploring ways to help users develop their speaking and communication skills.",
+          "An experiment in practising speaking. I wanted to know whether a page could get someone to actually rehearse out loud rather than just read advice about it. Still the least finished thing here.",
         stack: ["Web Development", "Communication", "UI/UX"],
         link: "https://orator-x.lovable.app/",
         repository: "",
@@ -222,14 +233,14 @@ export const portfolio = {
         year: "2026",
         stage: "Prototype",
         description:
-          "A privacy-first platform for coordinating blood and platelet donation in India. Donors keep a private profile and see requests ranked by blood-group compatibility, distance and urgency; recipients raise structured requests without publishing an address, phone number or medical document; moderators work from a protected dashboard. No eligibility decision is automated — that stays with clinicians and licensed blood banks.",
+          "A platform for matching blood and platelet donors with people who need them. Donors keep a private profile and see nearby requests ranked by blood group, distance and urgency. Requesters never publish an address, a phone number or a medical document, because those belong in a hospital, not on a website. The software never decides who can donate. That stays with clinicians and licensed blood banks.",
         stack: [
           "TanStack Start",
           "React",
           "TypeScript",
           "Supabase Postgres",
           "Row-Level Security",
-          "Google OAuth",
+          "Email & Google Auth",
           "Zod",
           "Vitest",
           "PWA",
@@ -245,7 +256,7 @@ export const portfolio = {
 
   toolkit: {
     label: "04 / Toolkit",
-    note: "What I actually use",
+    note: "What I actually open",
     heading: "Tools I *reach for.*",
     rows: [
       {
@@ -292,7 +303,7 @@ export const portfolio = {
     email: "ydv.piyush.16@gmail.com",
     phone: "+91 75710 01911",
     whatsapp: "https://wa.me/917571001911",
-    body: "I'm open to internships and collaborations. If you're building something thoughtful—or want to talk software, AI/ML, or an idea—I'd love to connect.",
+    body: "I'm looking for an internship, or honestly just a conversation with someone who builds things. If you have a problem that a keen first-year could help with, or you want to talk about something you're making, my inbox is open. I answer everything.",
     links: [
       { label: "LinkedIn", href: "https://linkedin.com/in/piyushx17" },
       { label: "GitHub", href: "https://github.com/Piyush-XE1" },
