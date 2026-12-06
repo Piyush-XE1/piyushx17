@@ -162,6 +162,61 @@ export const portfolio = {
           "The Wandering Nomads black hiking wordmark on a white paper label over a Himalayan trek photograph",
       },
       {
+        art: "01",
+        title: "SkillSync OS",
+        year: "2026",
+        stage: "Live project",
+        description:
+          "A personal growth and learning platform designed to organize learning roadmaps, projects, habits, and planning in one place.",
+        stack: ["React", "AI-Assisted Development", "Productivity", "EdTech"],
+        link: "https://skillsyncos.lovable.app/",
+        repository: "https://github.com/Piyush-XE1/skillsync-os",
+        image: "/work/skillsync-os-logo.png",
+        imageAlt: "SkillSync OS S-shaped product logo fitted to a dark banner",
+      },
+      {
+        art: "06",
+        title: "FrameUP",
+        year: "2026",
+        stage: "Prototype",
+        description:
+          "A two-sided marketplace for booking photographers, filmmakers and reel creators across India. Customers filter by occasion, city, date, duration and budget; creators list packages, availability and portfolio work. Matches are ranked by reviews, response time and repeat bookings rather than by who pays more, and payment is held on the platform until a quotation is approved.",
+        stack: ["React", "TypeScript", "Two-Sided Marketplace", "Search & Filtering", "UI/UX"],
+        link: "https://frameup-sv.lovable.app/",
+        repository: "",
+        image: "/work/frameup-banner.svg",
+        imageAlt:
+          "A camera viewfinder with corner brackets, a coral aperture and a lime focus box over a graphite grid",
+      },
+      {
+        art: "04",
+        title: "CampusConnect",
+        year: "2026",
+        stage: "Prototype · working title",
+        description:
+          "A platform concept for discovering events, competitions, hackathons, and other opportunities hosted by colleges beyond your own campus.",
+        stack: ["Web Development", "Campus Community", "Event Discovery", "EdTech"],
+        link: "https://campusconnectx.lovable.app/",
+        repository: "",
+        image: "/work/campusconnect-banner.svg",
+        imageAlt:
+          "A dark gray square radar screen with white concentric curved scanner lines for CampusConnect",
+      },
+      {
+        art: "03",
+        title: "Orator",
+        year: "2026",
+        stage: "Prototype",
+        description:
+          "A communication-focused project exploring ways to help users develop their speaking and communication skills.",
+        stack: ["Web Development", "Communication", "UI/UX"],
+        link: "https://orator-x.lovable.app/",
+        repository: "",
+        image: "/work/orator-banner.svg",
+        imageAlt:
+          "A glowing amber orb with orange and cyan crescent waves, echoing the Orator logo",
+      },
+      {
         art: "05",
         title: "Heal Connect",
         year: "2026",
@@ -184,47 +239,6 @@ export const portfolio = {
         image: "/work/heal-connect-banner.svg",
         imageAlt:
           "Two offset rounded squares labelled donor and recipient, joined by a crimson droplet on a dotted line over a graphite grid",
-      },
-      {
-        art: "01",
-        title: "SkillSync OS",
-        year: "2026",
-        stage: "Live project",
-        description:
-          "A personal growth and learning platform designed to organize learning roadmaps, projects, habits, and planning in one place.",
-        stack: ["React", "AI-Assisted Development", "Productivity", "EdTech"],
-        link: "https://skillsyncos.lovable.app/",
-        repository: "https://github.com/Piyush-XE1/skillsync-os",
-        image: "/work/skillsync-os-logo.png",
-        imageAlt: "SkillSync OS S-shaped product logo fitted to a dark banner",
-      },
-      {
-        art: "03",
-        title: "Orator",
-        year: "2026",
-        stage: "Prototype",
-        description:
-          "A communication-focused project exploring ways to help users develop their speaking and communication skills.",
-        stack: ["Web Development", "Communication", "UI/UX"],
-        link: "https://orator-x.lovable.app/",
-        repository: "",
-        image: "/work/orator-banner.svg",
-        imageAlt:
-          "A glowing amber orb with orange and cyan crescent waves, echoing the Orator logo",
-      },
-      {
-        art: "04",
-        title: "CampusConnect",
-        year: "2026",
-        stage: "Prototype · working title",
-        description:
-          "A platform concept for discovering events, competitions, hackathons, and other opportunities hosted by colleges beyond your own campus.",
-        stack: ["Web Development", "Campus Community", "Event Discovery", "EdTech"],
-        link: "https://campusconnectx.lovable.app/",
-        repository: "",
-        image: "/work/campusconnect-banner.svg",
-        imageAlt:
-          "A dark gray square radar screen with white concentric curved scanner lines for CampusConnect",
       },
     ] satisfies Project[],
   },
