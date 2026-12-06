@@ -409,6 +409,15 @@ html.lenis body {
   letter-spacing: -0.08em;
 }
 
+/* Each letter is its own mask for the reveal. At this leading the ink runs past
+   the line box in every direction — the compressed face sets caps 0.71em above
+   the baseline and the descender reaches 0.2em below it — so the mask is given
+   that room and the negative margin hands it back to the flex layout. */
+.intro-wordmark .mask {
+  padding: 0.1em 0.16em 0.26em 0.1em;
+  margin: -0.1em -0.16em -0.26em -0.1em;
+}
+
 .intro-rule {
   width: 100%;
   height: 1px;
@@ -613,6 +622,12 @@ html.lenis body {
 
 .mobile-menu-links li {
   border-bottom: 1px solid var(--color-hair);
+  /* Each link is wrapped in a .mask (overflow: hidden) for the reveal, and the
+     display face descends 0.2em below the baseline. Give the mask that room;
+     the negative margin hands it straight back so the rows stay flush. */
+  overflow: hidden;
+  padding-block: 0.04em 0.24em;
+  margin-block: -0.04em -0.24em;
 }
 
 .mobile-menu-link {
@@ -1667,7 +1682,10 @@ html.lenis body {
 
 .js [data-rv="mask"] .rv-inner,
 .js [data-rv="mask-child"] .rv-inner,
-.js [data-hero-line] .rv-inner,
+/* Not the hero name rows: their letters are masked individually, so the row
+   itself must never be translated or hidden — doing both would move it twice
+   and could strand it off-screen if the timeline never ran. */
+.js [data-hero-line]:not(.hero-title-row) .rv-inner,
 .js [data-intro-letter] .rv-inner {
   transform: translateY(115%);
 }
@@ -2135,7 +2153,7 @@ html.lenis body {
 
   .js [data-rv="mask"] .rv-inner,
   .js [data-rv="mask-child"] .rv-inner,
-  .js [data-hero-line] .rv-inner,
+  .js [data-hero-line]:not(.hero-title-row) .rv-inner,
   .js [data-intro-letter] .rv-inner,
   .js [data-rv="rule"],
   .js [data-rv="image"],

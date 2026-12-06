@@ -2215,7 +2215,12 @@ html {
 .project-art-title {
   position: relative;
   z-index: 2;
-  max-width: 11ch;
+  /* The artwork is a fixed-aspect box that clips, so this line must break rather
+     than run past it. A `ch` cap alone cannot do that for a name with no spaces
+     in it — "CampusConnect" is a single 13-character word — so the box is capped
+     by width as well and allowed to break mid-word. */
+  max-width: min(11ch, 100%);
+  overflow-wrap: anywhere;
   margin-top: auto;
   font-family: var(--font-serif);
   font-size: clamp(2.1rem, 3.15vw, 3.35rem);
@@ -2843,6 +2848,19 @@ html {
     position: relative;
     top: auto;
   }
+
+  /* The "View case" badge is pinned to the card's bottom-right corner and sits
+     above the title, so on a narrow card it used to cover the tail of the name
+     — "FRAMEUP" lost its last letters behind it. The title keeps a clear lane
+     for the badge instead, so the two can never overlap. */
+  .project-art-01 .project-art-title,
+  .project-art-02 .project-art-title,
+  .project-art-03 .project-art-title,
+  .project-art-04 .project-art-title,
+  .project-art-05 .project-art-title,
+  .project-art-06 .project-art-title {
+    padding-right: 8.5rem;
+  }
 }
 
 .hero-work-link {
@@ -2990,9 +3008,16 @@ h4,
   text-transform: uppercase;
 }
 
+/* The row no longer clips. Every letter already sits in its own .hero-char mask,
+   which is what hides the glyphs during the intro, so nothing needs to be
+   clipped at row level — and at line-height 0.72–0.76 a row-height clip is
+   smaller than the ink, which was shearing the tops of the caps and the bottom
+   of the last descender. Leaving it visible costs nothing and removes the whole
+   class of error. */
 .hero-title-mask {
   width: fit-content;
   max-width: 100%;
+  overflow: visible;
   padding: 0.12em 0.09em 0.2em;
   margin: -0.12em -0.09em -0.2em;
 }
@@ -4072,8 +4097,12 @@ h4,
 .k-word {
   display: inline-block;
   overflow: hidden;
-  padding-block: 0.16em 0.2em;
-  margin-block: -0.16em -0.2em;
+  /* The emphasis words are italic serif, whose descender (0.216em) and
+     underscore-bearing caps sit well outside a 0.9 line box — and whose ink
+     overhangs the advance width on both sides. Same pad/negative-margin trick
+     as .hero-char so the clip contains the glyph but the layout does not move. */
+  padding: 0.2em 0.16em 0.28em 0.1em;
+  margin: -0.2em -0.16em -0.28em -0.1em;
   vertical-align: bottom;
   will-change: transform;
 }
@@ -4102,13 +4131,26 @@ h4,
   }
 }
 
-/* --- Hero name: per-character masks ------------------------------------------ */
+/* --- Hero name: per-character masks ------------------------------------------
+   Every mask on this page clips, so each one has to contain the whole glyph it
+   holds. Two things escape a naive box here, and both are measured, not guessed:
+
+   Vertical — "Yadav" is set in italic Instrument Serif at line-height 0.76, and
+   the tight leading pushes the ink past the line box: the italic descender
+   reaches 0.216em below the baseline and the flat caps sit ~0.74em above it.
+   Padding is sized to that ink, not to the em box.
+
+   Horizontal — the italic face overhangs its own advance width. 'Y' ends at
+   1.257em of a 1.0em advance and 'V' at 1.266em, while 'D' starts 0.072em
+   left of its origin. Because characters are separate inline-blocks, that
+   overhang was sheared off by the mask's left and right edges — which is what
+   sliced the Y, the D and the V. Padding + matching negative margin puts the
+   clip edge outside the ink without moving the layout. */
 .hero-char {
   display: inline-block;
   overflow: hidden;
-  /* room for the tight 0.78 line-height and the negative tracking */
-  padding-block: 0.1em 0.16em;
-  margin-block: -0.1em -0.16em;
+  padding: 0.3em 0.26em 0.34em 0.1em;
+  margin: -0.3em -0.26em -0.34em -0.1em;
   vertical-align: bottom;
 }
 
