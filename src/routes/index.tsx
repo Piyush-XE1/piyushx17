@@ -69,7 +69,7 @@ function Portfolio() {
       <Nav />
       <Controls />
 
-      <main className="relative">
+      <main id="main" className="relative">
         <Hero />
         <Marquee />
         <About />
