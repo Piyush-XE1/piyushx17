@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { portfolio } from "@/data/portfolio";
 import { bootGsap, prefersReducedMotion, useReveals } from "@/lib/motion";
-import { withAccent } from "@/lib/text";
+import { KineticHeading } from "./KineticHeading";
 import { SectionHead } from "./SectionHead";
 
 export function Milestones() {
@@ -58,9 +58,11 @@ export function Milestones() {
         <div className="journey-layout">
           <div className="journey-intro">
             <p className="section-kicker">Developer journey</p>
-            <h2 id="journey-heading" className="section-title max-w-[10ch]" data-rv="mask">
-              <span className="rv-inner">{withAccent(log.title)}</span>
-            </h2>
+            <KineticHeading
+              id="journey-heading"
+              text={log.title}
+              className="section-title max-w-[10ch]"
+            />
           </div>
 
           <ol ref={listRef} className="journey-list" data-rv="stagger">

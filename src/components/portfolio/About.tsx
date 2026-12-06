@@ -3,7 +3,8 @@ import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
 import { bootGsap, prefersReducedMotion, useReveals } from "@/lib/motion";
-import { withAccent } from "@/lib/text";
+import { KineticHeading } from "./KineticHeading";
+import { DotField } from "./DotField";
 import { SectionHead } from "./SectionHead";
 
 function useWordScrub(paragraphRef: React.RefObject<HTMLElement | null>) {
@@ -68,6 +69,7 @@ export function About() {
 
   return (
     <section id="about" ref={sectionRef} aria-labelledby="about-heading" className="section-pad">
+      <DotField className="about-dotfield" />
       <div className="frame">
         <SectionHead
           label={portfolio.about.label}
@@ -85,9 +87,11 @@ export function About() {
             <p className="section-kicker" data-rv="fade">
               A little context
             </p>
-            <h2 id="about-heading" className="section-title about-heading" data-rv="mask">
-              <span className="rv-inner">{withAccent(portfolio.about.heading)}</span>
-            </h2>
+            <KineticHeading
+              id="about-heading"
+              text={portfolio.about.heading}
+              className="section-title about-heading"
+            />
 
             <div ref={copyRef} className="about-paragraphs">
               <p className="about-copy">

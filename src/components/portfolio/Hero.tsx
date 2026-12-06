@@ -3,7 +3,7 @@ import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
 import { withAccent } from "@/lib/text";
-import { bootGsap, prefersReducedMotion, scrollToId, useMotionTier } from "@/lib/motion";
+import { bootGsap, prefersReducedMotion, scrollToId, useMotionTier, useTilt } from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
 
 function LiveClock() {
@@ -29,6 +29,7 @@ export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const artworkRef = useRef<HTMLDivElement>(null);
   const tier = useMotionTier();
+  const tiltRef = useTilt<HTMLDivElement>(tier === "full", 5);
   const bioSnippet = portfolio.about.paragraphs.introduction.split(" I explore")[0];
   const outboundLinks = [
     ...(portfolio.contact.email
@@ -46,19 +47,27 @@ export function Hero() {
     const artwork = artworkRef.current;
 
     if (tier === "reduced" || prefersReducedMotion() || !bootGsap()) {
-      gsap.set([...lines, ...extras, artwork], {
+      gsap.set([...lines, ...extras, artwork, ...section.querySelectorAll(".hero-char-inner")], {
         clearProps: "all",
         opacity: 1,
         y: 0,
         yPercent: 0,
+        rotate: 0,
       });
       return;
     }
 
     const ctx = gsap.context(() => {
+      const chars = section.querySelectorAll<HTMLElement>(".hero-char-inner");
       const intro = gsap.timeline({ defaults: { ease: "px" }, delay: 0.08 });
       intro
         .fromTo(lines, { yPercent: 112, y: 0 }, { yPercent: 0, y: 0, duration: 1.05, stagger: 0.1 })
+        .fromTo(
+          chars,
+          { yPercent: 106, rotate: 6, opacity: 0 },
+          { yPercent: 0, rotate: 0, opacity: 1, duration: 0.9, stagger: 0.022 },
+          0.06,
+        )
         .fromTo(
           extras,
           { y: 16, opacity: 0 },
@@ -101,12 +110,20 @@ export function Hero() {
         <h1 id="hero-title" className="hero-title" aria-label={portfolio.identity.name}>
           <span className="mask hero-title-mask hero-title-row hero-title-row-first" data-hero-line>
             <span className="rv-inner hero-title-line hero-title-line-first">
-              {portfolio.identity.firstName}
+              {portfolio.identity.firstName.split("").map((letter, index) => (
+                <span key={`${letter}-${index}`} className="hero-char">
+                  <span className="hero-char-inner">{letter}</span>
+                </span>
+              ))}
             </span>
           </span>
           <span className="mask hero-title-mask hero-title-row hero-title-row-last" data-hero-line>
             <span className="rv-inner hero-title-line hero-title-line-last">
-              {portfolio.identity.lastName}
+              {portfolio.identity.lastName.split("").map((letter, index) => (
+                <span key={`${letter}-${index}`} className="hero-char">
+                  <span className="hero-char-inner">{letter}</span>
+                </span>
+              ))}
               <span className="hero-period" aria-hidden="true">
                 .
               </span>
@@ -139,7 +156,14 @@ export function Hero() {
           </div>
 
           <figure className="hero-art">
-            <div ref={artworkRef} className="hero-art-square" aria-hidden="true">
+            <div
+              ref={(node) => {
+                artworkRef.current = node;
+                tiltRef.current = node;
+              }}
+              className="hero-art-square"
+              aria-hidden="true"
+            >
               <span className="hero-art-issue">Portfolio / 2026</span>
               <span className="hero-art-monogram">{portfolio.identity.monogram}</span>
               <span className="hero-art-star">✳</span>

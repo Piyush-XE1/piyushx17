@@ -2,8 +2,8 @@ import { useRef } from "react";
 
 import { portfolio } from "@/data/portfolio";
 import { useReveals } from "@/lib/motion";
-import { withAccent } from "@/lib/text";
 import { ArrowIcon } from "./ArrowIcon";
+import { KineticHeading } from "./KineticHeading";
 import { SectionHead } from "./SectionHead";
 
 export function Toolkit() {
@@ -25,9 +25,11 @@ export function Toolkit() {
         />
 
         <div className="toolkit-heading-row">
-          <h2 id="toolkit-heading" className="section-title max-w-[10ch]" data-rv="mask">
-            <span className="rv-inner">{withAccent(portfolio.toolkit.heading)}</span>
-          </h2>
+          <KineticHeading
+            id="toolkit-heading"
+            text={portfolio.toolkit.heading}
+            className="section-title max-w-[10ch]"
+          />
           <p className="toolkit-index-note meta" data-rv="fade">
             No ratings.
             <br />

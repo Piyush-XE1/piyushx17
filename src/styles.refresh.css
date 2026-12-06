@@ -84,7 +84,7 @@ h4 {
 .section-head-note,
 .meta {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.73rem;
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0.1em;
@@ -153,7 +153,7 @@ h4 {
 
 .body-copy {
   color: var(--muted-readable);
-  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  font-size: clamp(1.03rem, 1.2vw, 1.13rem);
   line-height: 1.75;
   letter-spacing: -0.008em;
 }
@@ -584,7 +584,7 @@ h4 {
   margin-bottom: 1.75rem;
   color: var(--muted-readable);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -755,7 +755,7 @@ h4 {
   border-top: 1px solid var(--color-hair);
   color: var(--muted-readable);
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.69rem;
   letter-spacing: 0.06em;
 }
 
@@ -888,7 +888,7 @@ h4 {
 .journey-number {
   color: var(--muted-readable);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
@@ -905,7 +905,7 @@ h4 {
 .journey-title {
   max-width: 16ch;
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.3vw, 2.35rem);
+  font-size: clamp(1.55rem, 2.5vw, 2.55rem);
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.05em;
@@ -1010,7 +1010,7 @@ h4 {
   margin-bottom: 1.5rem;
   color: rgb(245 242 235 / 66%);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.76rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
 }
@@ -1132,7 +1132,7 @@ h4 {
   border: 1px solid var(--color-hair);
   border-radius: 0;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.67rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -1634,12 +1634,12 @@ section[id] {
 }
 
 .body-copy {
-  max-width: 520px;
+  max-width: 580px;
   color: var(--ink-muted);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 1.8;
+  line-height: 1.78;
   letter-spacing: 0;
 }
 
@@ -1666,7 +1666,7 @@ section[id] {
 .meta,
 .section-kicker {
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 0.73rem;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0;
@@ -2083,7 +2083,7 @@ section[id] {
   max-width: 49ch;
   color: var(--ink-muted);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 400;
   line-height: 1.8;
 }
@@ -2348,7 +2348,7 @@ section[id] {
 .project-art-overline,
 .project-art-stage {
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 400;
   line-height: 1.6;
   letter-spacing: 0;
@@ -2497,7 +2497,7 @@ section[id] {
   border-color: var(--paper-line);
   color: var(--ink-muted);
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: 0.69rem;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1.6;
@@ -2650,7 +2650,7 @@ section[id] {
 
 .contact-body {
   max-width: 48ch;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -3085,7 +3085,7 @@ h4,
 
 .nav-link {
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.07em;
 }
@@ -3372,7 +3372,7 @@ h4,
 
 .marquee-item {
   font-family: var(--font-impact);
-  font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
   letter-spacing: 0.045em;
 }
 
@@ -3418,7 +3418,7 @@ h4,
 .section-kicker {
   color: var(--paper-coral);
   font-family: var(--font-impact);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   letter-spacing: 0.11em;
 }
 
@@ -3552,7 +3552,7 @@ h4,
 
 .project-art-title {
   font-family: var(--font-impact);
-  font-size: clamp(2.4rem, 4.25vw, 4.4rem);
+  font-size: clamp(2.6rem, 4.6vw, 4.9rem);
   line-height: 0.78;
   letter-spacing: -0.02em;
   text-shadow: 2px 2px 0 var(--paper-coral);
@@ -3581,7 +3581,7 @@ h4,
   background: var(--paper-acid);
   color: var(--color-paper);
   font-family: var(--font-impact);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   letter-spacing: 0.06em;
   transform: rotate(1.4deg);
 }
@@ -3664,7 +3664,7 @@ h4,
 .project-description {
   max-width: 40ch;
   color: #484640;
-  font-size: 0.96rem;
+  font-size: 1rem;
 }
 
 .project-stack {
@@ -3940,7 +3940,7 @@ h4,
 
   .hero-statement {
     max-width: 22ch;
-    font-size: clamp(1.8rem, 6.6vw, 2.55rem);
+    font-size: clamp(2rem, 6.9vw, 3rem);
   }
 
   .hero-art-square {
@@ -4215,4 +4215,158 @@ h4,
   .contact-whatsapp-link {
     transition: none;
   }
+}
+
+/* ============================================================================
+ *  KINETIC TYPE + SIGNATURE MOTION (additive)
+ *  Nothing above this line is modified by this block.
+ * ==========================================================================*/
+
+/* --- Kinetic display headings ------------------------------------------------
+   Each word sits in its own clipping box. The padding gives ascenders and
+   descenders room inside the clip; the equal negative margin cancels it out so
+   the heading's layout box is unchanged from the plain version. */
+.k-title {
+  text-wrap: balance;
+}
+
+.k-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.16em 0.2em;
+  margin-block: -0.16em -0.2em;
+  vertical-align: bottom;
+  will-change: transform;
+}
+
+.k-word-inner {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 0% 100%;
+}
+
+.k-word-emphasis .k-word-inner {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-signal);
+  letter-spacing: -0.02em;
+}
+
+/* No-JS and reduced motion: never leave a word hidden. */
+.js .k-title .k-word-inner {
+  transform: translateY(118%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .k-title .k-word-inner {
+    transform: none !important;
+  }
+}
+
+/* --- Hero name: per-character masks ------------------------------------------ */
+.hero-char {
+  display: inline-block;
+  overflow: hidden;
+  /* room for the tight 0.78 line-height and the negative tracking */
+  padding-block: 0.1em 0.16em;
+  margin-block: -0.1em -0.16em;
+  vertical-align: bottom;
+}
+
+.hero-char-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* --- About: signature pointer-reactive dot field ----------------------------- */
+.about-section-surface {
+  position: relative;
+}
+
+.about-dotfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#about .frame {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Hero art: pointer sheen -------------------------------------------------
+   useTilt writes --sheen-x / --sheen-y. Painted only when the pointer is over
+   the card, so the resting state is untouched. */
+.hero-art-square::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    45% 45% at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgb(245 242 235 / 10%),
+    transparent 70%
+  );
+  content: "";
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.hero-art-square:hover::after,
+.hero-art-square:focus-within::after {
+  opacity: 1;
+}
+
+/* --- Marquee: accent dots between items -------------------------------------- */
+.marquee-glyph {
+  display: inline-block;
+  transition:
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms ease;
+}
+
+.marquee:hover .marquee-glyph {
+  transform: rotate(90deg);
+  color: var(--color-signal);
+}
+
+/* --- Journey markers: heavier ping on the current entry ---------------------- */
+.journey-entry .journey-marker::after {
+  position: absolute;
+  inset: -6px;
+  border: 1px solid var(--paper-coral);
+  border-radius: 50%;
+  content: "";
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 420ms ease,
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.journey-entry.is-current .journey-marker::after {
+  opacity: 0.55;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-glyph,
+  .journey-entry .journey-marker::after,
+  .hero-art-square::after {
+    transition: none;
+  }
+
+  .marquee:hover .marquee-glyph {
+    transform: none;
+  }
+}
+
+/* Word gap lives outside the clipped .k-word box, so overflow: hidden cannot
+   trim the space between words. */
+.k-word-group {
+  display: inline;
 }
