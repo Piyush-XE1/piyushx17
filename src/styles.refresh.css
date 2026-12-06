@@ -4370,3 +4370,34 @@ h4,
 .k-word-group {
   display: inline;
 }
+
+/* FrameUP: dark viewfinder field, so the overlay text stays light. */
+.project-art-06 {
+  background: #16181a !important;
+  color: var(--surface-paper) !important;
+}
+
+.project-art-06 .project-art-image {
+  object-fit: cover;
+  object-position: center;
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.project-art-06 .project-art-overline,
+.project-art-06 .project-art-title {
+  color: var(--surface-paper);
+}
+
+.project-art-06 .project-art-stage {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--surface-paper);
+}
+
+.project-media-button:hover .project-art-06 .project-art-image,
+.project-media-button:focus-visible .project-art-06 .project-art-image {
+  filter: none;
+  transform: scale(1.025);
+}
