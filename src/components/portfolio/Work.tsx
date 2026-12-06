@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { portfolio, type Project } from "@/data/portfolio";
 import { DUR, bootGsap, lockScroll, prefersReducedMotion, useReveals } from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
-import { withAccent } from "@/lib/text";
+import { KineticHeading } from "./KineticHeading";
 import { SectionHead } from "./SectionHead";
 
 function ProjectFrame({
@@ -234,9 +234,11 @@ export function Work() {
         />
 
         <div className="work-heading-row">
-          <h2 id="work-heading" className="section-title max-w-[11ch]" data-rv="mask">
-            <span className="rv-inner">{withAccent(portfolio.work.heading)}</span>
-          </h2>
+          <KineticHeading
+            id="work-heading"
+            text={portfolio.work.heading}
+            className="section-title max-w-[11ch]"
+          />
           <p className="work-heading-note body-copy" data-rv="fade">
             {portfolio.work.intro}
           </p>
