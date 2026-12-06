@@ -31,11 +31,11 @@ export function Toolkit() {
             className="section-title max-w-[10ch]"
           />
           <p className="toolkit-index-note meta" data-rv="fade">
-            No ratings.
+            No ratings,
             <br />
-            No percentages.
+            no percentages.
             <br />
-            Just the working set.
+            Just what I open.
           </p>
         </div>
 

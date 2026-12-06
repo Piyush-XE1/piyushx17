@@ -30,7 +30,6 @@ export function Hero() {
   const artworkRef = useRef<HTMLDivElement>(null);
   const tier = useMotionTier();
   const tiltRef = useTilt<HTMLDivElement>(tier === "full", 5);
-  const bioSnippet = portfolio.about.paragraphs.introduction.split(" I explore")[0];
   const outboundLinks = [
     ...(portfolio.contact.email
       ? [{ label: "Email", href: `mailto:${portfolio.contact.email}` }]
@@ -180,7 +179,7 @@ export function Hero() {
         <div className="hero-bottom" data-hero-fade>
           <div className="hero-bottom-cell hero-bio">
             <p className="meta hero-cell-label">Profile / 01</p>
-            <p className="hero-bio-copy">{withAccent(bioSnippet)}</p>
+            <p className="hero-bio-copy">{withAccent(portfolio.hero.bio)}</p>
           </div>
 
           <div className="hero-bottom-cell hero-details">
