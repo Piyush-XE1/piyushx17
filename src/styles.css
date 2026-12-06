@@ -84,10 +84,6 @@
     position: relative;
   }
 
-  section[id] {
-    scroll-margin-top: 4.75rem;
-  }
-
   h1,
   h2,
   h3,
@@ -247,18 +243,6 @@ html.lenis body {
   line-height: 0.92;
 }
 
-.dsp-2 {
-  font-size: clamp(2rem, 4.5vw, 4rem);
-  line-height: 0.98;
-}
-
-.dsp-3 {
-  font-size: clamp(1.25rem, 2vw, 1.8rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
-}
-
 .serif {
   font-family: var(--font-serif);
   font-style: italic;
@@ -350,50 +334,6 @@ html.lenis body {
   color: var(--color-signal);
 }
 
-.button-primary {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: inline-flex;
-  min-height: 3.25rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.85rem 1rem 0.85rem 1.2rem;
-  background: var(--color-signal);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition:
-    color var(--dur) var(--ease-px),
-    transform var(--dur-fast) var(--ease-px);
-}
-
-/* A paper-coloured wipe rises behind the label on hover. */
-.button-primary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-paper);
-  transform: translateY(101%);
-  transition: transform var(--dur) var(--ease-px);
-}
-
-.button-primary:hover,
-.button-primary:focus-visible {
-  color: var(--color-ink);
-  transform: translateY(-2px);
-}
-
-.button-primary:hover::before,
-.button-primary:focus-visible::before {
-  transform: translateY(0);
-}
-
 .button-primary .arrow {
   transition: transform var(--dur-fast) var(--ease-px);
 }
@@ -401,10 +341,6 @@ html.lenis body {
 .button-primary:hover .arrow,
 .button-primary:focus-visible .arrow {
   transform: translate(0.22rem, -0.22rem);
-}
-
-.button-primary:active {
-  transform: translateY(1px) scale(0.985);
 }
 
 .status-dot {
@@ -747,68 +683,6 @@ html.lenis body {
   border-bottom: 1px solid var(--color-hair);
 }
 
-.hero-dots {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.8;
-  pointer-events: none;
-}
-
-.hero-orbit {
-  position: absolute;
-  top: 16%;
-  right: clamp(1rem, 5vw, 6rem);
-  z-index: 0;
-  display: grid;
-  width: clamp(16rem, 32vw, 35rem);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid rgb(37 84 215 / 42%);
-  border-radius: 50%;
-  color: var(--color-signal);
-  will-change: transform;
-}
-
-.hero-orbit::before,
-.hero-orbit::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-}
-
-.hero-orbit::before {
-  inset: 13%;
-  border: 1px dashed rgb(37 84 215 / 28%);
-}
-
-.hero-orbit::after {
-  top: -0.35rem;
-  left: 50%;
-  width: 0.7rem;
-  height: 0.7rem;
-  background: var(--color-signal);
-  box-shadow: 0 0 0 0.35rem rgb(37 84 215 / 12%);
-}
-
-.hero-orbit-code {
-  font-family: var(--font-serif);
-  font-size: clamp(3rem, 7vw, 7rem);
-  font-style: italic;
-}
-
-.hero-orbit-label {
-  position: absolute;
-  right: -1.3rem;
-  bottom: 19%;
-  padding: 0.42rem 0.65rem;
-  background: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-}
-
 .hero-inner {
   position: relative;
   z-index: 1;
@@ -859,28 +733,6 @@ html.lenis body {
   margin-top: clamp(0.55rem, 1vw, 1rem);
 }
 
-.hero-title-line-serif {
-  color: var(--color-signal);
-  font-family: var(--font-serif);
-  font-size: clamp(5.3rem, 16.2vw, 16rem);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.055em;
-  text-transform: none;
-}
-
-.hero-title-aside {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 0.7rem;
-  color: var(--muted-readable);
-  font-family: var(--font-mono);
-  font-size: clamp(0.58rem, 0.75vw, 0.72rem);
-  line-height: 1.55;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .hero-bottom {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(18rem, 5fr);
@@ -902,13 +754,6 @@ html.lenis body {
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.04em;
-}
-
-.hero-actions {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 1.5rem;
 }
 
 .hero-meta {
@@ -937,41 +782,6 @@ html.lenis body {
   align-items: center;
   gap: 0.55rem;
   color: var(--color-paper);
-}
-
-.hero-scroll {
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  gap: 0.9rem;
-  margin-top: 1.1rem;
-  color: var(--muted-readable);
-  font-family: var(--font-mono);
-  font-size: 0.59rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: color var(--dur-fast) var(--ease-px);
-}
-
-.hero-scroll:hover,
-.hero-scroll:focus-visible {
-  color: var(--color-signal);
-}
-
-.hero-scroll-line {
-  position: relative;
-  width: 3.5rem;
-  height: 1px;
-  overflow: hidden;
-  background: var(--color-hair-strong);
-}
-
-.hero-scroll-line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: currentColor;
-  animation: scroll-cue 2.2s var(--ease-px) infinite;
 }
 
 @keyframes scroll-cue {
@@ -1234,13 +1044,6 @@ html.lenis body {
   transition:
     transform 1s var(--ease-px),
     filter var(--dur) var(--ease-px);
-}
-
-.project-image-placeholder {
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--color-hair);
-  background: var(--color-paper-secondary);
 }
 
 .project-media-action {
@@ -1927,12 +1730,6 @@ html.lenis body {
     display: none;
   }
 
-  .hero-orbit {
-    top: 20%;
-    right: -8vw;
-    width: 45vw;
-  }
-
   .hero-bottom {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -2037,17 +1834,6 @@ html.lenis body {
     padding-bottom: 1.25rem;
   }
 
-  .hero-orbit {
-    top: 14%;
-    right: -18vw;
-    width: 68vw;
-    opacity: 0.75;
-  }
-
-  .hero-orbit-label {
-    display: none;
-  }
-
   .hero-title {
     margin-bottom: 2.4rem;
   }
@@ -2055,14 +1841,6 @@ html.lenis body {
   .hero-title-line {
     font-size: clamp(4.5rem, 22vw, 7rem);
     line-height: 0.75;
-  }
-
-  .hero-title-line-serif {
-    font-size: clamp(4.8rem, 24vw, 7.5rem);
-  }
-
-  .hero-title-aside {
-    display: none;
   }
 
   .hero-bottom {
@@ -2080,17 +1858,8 @@ html.lenis body {
     font-size: 1.15rem;
   }
 
-  .hero-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
   .hero-meta-row {
     padding-block: 0.4rem;
-  }
-
-  .hero-scroll {
-    display: none;
   }
 
   .marquee-item {
@@ -2311,15 +2080,6 @@ html.lenis body {
 
   .hero-topline .hero-folio {
     display: none;
-  }
-
-  .hero-actions {
-    gap: 1rem;
-  }
-
-  .button-primary {
-    min-height: 3rem;
-    padding-inline: 0.9rem;
   }
 
   .hero-meta-row {
@@ -2615,9 +2375,4 @@ body {
   .button-primary .arrow {
     transition: none !important;
   }
-}
-
-/* Keep the italic overhang of the serif surname inside its mask. */
-.hero-title-line-serif {
-  padding-right: 0.1em;
 }

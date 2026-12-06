@@ -77,8 +77,6 @@ export const Route = createRootRouteWithContext<object>()({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: portfolio.identity.name },
       { name: "theme-color", content: "#F5F2EB" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -119,6 +117,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         {children}
         <Scripts />
       </body>
