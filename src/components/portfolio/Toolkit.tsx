@@ -1,77 +1,49 @@
-import { useRef } from "react";
-
 import { portfolio } from "@/data/portfolio";
-import { useReveals } from "@/lib/motion";
-import { ArrowIcon } from "./ArrowIcon";
-import { KineticHeading } from "./KineticHeading";
-import { SectionHead } from "./SectionHead";
+import { HandTag, StampHeading } from "./Riso";
 
+/**
+ * Each row is set as one line of variable-width type. Hovering a word swells it
+ * to the font's widest, heaviest cut while its neighbours squeeze to make room,
+ * like setting a line of wood type by hand. Pure CSS: font-variation-settings
+ * animates, so no script runs here at all.
+ */
 export function Toolkit() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useReveals(sectionRef);
+  const { toolkit } = portfolio;
 
   return (
-    <section
-      id="toolkit"
-      ref={sectionRef}
-      aria-labelledby="toolkit-heading"
-      className="section-pad toolkit-section"
-    >
-      <div className="frame">
-        <SectionHead
-          label={portfolio.toolkit.label}
-          note={portfolio.toolkit.note}
-          className="section-head-space"
-        />
+    <section id="toolkit" aria-labelledby="toolkit-heading" className="toolkit">
+      <div className="wrap">
+        <HandTag>{toolkit.note}</HandTag>
+        <StampHeading id="toolkit-heading" text={toolkit.heading} className="section-title" />
 
-        <div className="toolkit-heading-row">
-          <KineticHeading
-            id="toolkit-heading"
-            text={portfolio.toolkit.heading}
-            className="section-title max-w-[10ch]"
-          />
-          <p className="toolkit-index-note meta" data-rv="fade">
-            No ratings,
-            <br />
-            no percentages.
-            <br />
-            Just what I open.
-          </p>
-        </div>
-
-        <dl className="toolkit-list" data-rv="stagger">
-          {portfolio.toolkit.rows.map((row, rowIndex) => (
-            <div key={row.label} className="toolkit-row" data-rv-item>
-              <span className="toolkit-row-number" aria-hidden="true">
-                {String(rowIndex + 1).padStart(2, "0")}
-              </span>
-              <dt>{row.label}</dt>
-              <dd>
-                <ul>
-                  {row.items.map((item) => (
-                    <li key={item}>
-                      <span className="tool-item">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+        <div className="tk-rows">
+          {toolkit.rows.map((row, rowIndex) => (
+            <div key={row.label} className="tk-row" data-reveal>
+              <h3 className="tk-label">{row.label}</h3>
+              <ul className="tk-words">
+                {row.items.map((item, index) => (
+                  <li
+                    key={item}
+                    className={`tk-word tone-${(index + rowIndex) % 3}`}
+                    style={{ "--i": index } as React.CSSProperties}
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
-
-        <div className="toolkit-practice" data-rv="fade">
-          <p className="toolkit-practice-label">Practice profiles</p>
-          <ul>
-            {portfolio.toolkit.practice.map((profile) => (
-              <li key={profile.label}>
-                <a href={profile.href} target="_blank" rel="noreferrer noopener">
-                  {profile.label}
-                  <ArrowIcon />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
+
+        <ul className="tk-practice" data-reveal>
+          {toolkit.practice.map((profile) => (
+            <li key={profile.label}>
+              <a href={profile.href} target="_blank" rel="noreferrer noopener" className="squiggle">
+                {profile.label} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

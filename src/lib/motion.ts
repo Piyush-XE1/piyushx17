@@ -92,96 +92,32 @@ export function useFinePointer(): boolean {
 
 /* ============================================================================
  *  REVEALS
- *  Declarative: tag an element, get the behaviour.
- *    data-rv="mask"  → children animate up from behind a clipping mask
- *    data-rv="fade"  → opacity only (never a fade-up; masks carry the text)
- *    data-rv="rule"  → hairline draws itself left to right
- *  ScrollTrigger "once" so nothing replays and nothing fights the user.
+ *  Tag an element with data-reveal and it gets .is-in the first time it comes
+ *  into view; the stylesheet owns what that looks like. Hidden states only
+ *  apply under html.js, so nothing is ever trapped invisible without JS.
  * ==========================================================================*/
 
-export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true) {
+export function useRevealObserver() {
   useEffect(() => {
-    const root = scope.current;
-    if (!root || !enabled) return;
-    if (!bootGsap() || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      root.querySelectorAll<HTMLElement>('[data-rv="mask"]').forEach((el) => {
-        const inner = el.querySelectorAll<HTMLElement>(".rv-inner");
-        if (!inner.length) return;
-        gsap.fromTo(
-          inner,
-          { yPercent: 115, y: 0 },
-          {
-            yPercent: 0,
-            y: 0,
-            duration: DUR.slow,
-            stagger: 0.07,
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          },
-        );
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="fade"]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: DUR.base,
-            delay: Number(el.dataset.rvDelay ?? 0),
-            scrollTrigger: { trigger: el, start: "top 94%", once: true },
-          },
-        );
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="stagger"]').forEach((group) => {
-        const items = group.querySelectorAll<HTMLElement>("[data-rv-item]");
-        if (!items.length) return;
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: DUR.base,
-            stagger: 0.08,
-            scrollTrigger: { trigger: group, start: "top 90%", once: true },
-          },
-        );
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="image"]').forEach((frame) => {
-        const image = frame.querySelector<HTMLElement>(".project-image");
-        const timeline = gsap.timeline({
-          scrollTrigger: { trigger: frame, start: "top 90%", once: true },
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!targets.length) return;
+    if (typeof IntersectionObserver === "undefined" || prefersReducedMotion()) {
+      targets.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
         });
-        timeline.fromTo(
-          frame,
-          { clipPath: "inset(0 0 100% 0)" },
-          { clipPath: "inset(0 0 0% 0)", duration: DUR.slow },
-        );
-        if (image) {
-          timeline.fromTo(image, { scale: 1.06 }, { scale: 1, duration: DUR.slow }, 0);
-        }
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="rule"]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: DUR.slow,
-            scrollTrigger: { trigger: el, start: "top 97%", once: true },
-          },
-        );
-      });
-    }, root);
-
-    return () => ctx.revert();
-  }, [scope, enabled]);
+      },
+      { rootMargin: "0px 0px -12% 0px", threshold: 0 },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 }
 
 /* ============================================================================
@@ -230,42 +166,6 @@ export function useMagnetic<T extends HTMLElement>(
 }
 
 /* ============================================================================
- *  INTRO HANDSHAKE
- *  The intro overlay tells the hero when to start. Also carries the
- *  "plays once per session" flag.
- * ==========================================================================*/
-
-const SESSION_KEY = "px:intro-played";
-
-export function introHasPlayed(): boolean {
-  try {
-    return window.sessionStorage.getItem(SESSION_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-export function markIntroPlayed() {
-  try {
-    window.sessionStorage.setItem(SESSION_KEY, "1");
-  } catch {
-    /* private mode — the intro simply replays next load */
-  }
-}
-
-let finished = false;
-
-export function finishIntro() {
-  if (finished) return;
-  finished = true;
-  markIntroPlayed();
-}
-
-export function introIsDone(): boolean {
-  return finished;
-}
-
-/* ============================================================================
  *  SCROLL API — Lenis is created once, sections talk to it through this.
  * ==========================================================================*/
 
@@ -285,9 +185,7 @@ export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
   if (scrollApi.lenis) {
-    // The masthead is position: static — it scrolls away — so sections must
-    // land flush at the viewport top. There is no fixed header to clear.
-    scrollApi.lenis.scrollTo(el, { duration: DUR.slow, offset: 0 });
+    scrollApi.lenis.scrollTo(el, { duration: DUR.slow * 1.4, offset: 0 });
     return;
   }
   el.scrollIntoView({

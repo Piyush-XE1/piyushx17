@@ -2,77 +2,62 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
-import {
-  DUR,
-  bootGsap,
-  lockScroll,
-  prefersReducedMotion,
-  scrollToId,
-  scrollToTop,
-  useMagnetic,
-  useMotionTier,
-} from "@/lib/motion";
-import { withAccent } from "@/lib/text";
-import { ArrowIcon } from "./ArrowIcon";
+import { bootGsap, lockScroll, prefersReducedMotion, scrollToId, scrollToTop } from "@/lib/motion";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const tier = useMotionTier();
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const brandRef = useMagnetic<HTMLAnchorElement>(tier === "full", 6);
 
+  // Tucks away while reading down, comes back the moment you scroll up.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) < 6) return;
+      setHidden(y > last && y > 240);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    // The hero (#top) is watched too, so scrolling back up past About clears the
-    // highlight instead of leaving the last section marked as current.
+    // The hero (#top) is watched too, so the highlight clears back at the top.
     const sections = ["top", ...portfolio.nav.map((item) => item.id)]
       .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => Boolean(section));
     if (!sections.length) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      { rootMargin: "-38% 0px -57% 0px", threshold: 0 },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
     );
-
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     if (!open) return;
-
     lockScroll(true);
     const menu = menuRef.current;
     const links = menu?.querySelectorAll<HTMLElement>("[data-menu-link]");
-    const firstLink = links?.[0];
-    const frame = window.requestAnimationFrame(() => firstLink?.focus());
+    const frame = window.requestAnimationFrame(() => links?.[0]?.focus());
 
     let tween: gsap.core.Tween | null = null;
-    if (links?.length && tier === "full" && !prefersReducedMotion() && bootGsap()) {
+    if (links?.length && !prefersReducedMotion() && bootGsap()) {
       tween = gsap.fromTo(
         links,
-        { yPercent: 105, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: DUR.base,
-          stagger: 0.055,
-          ease: "px",
-        },
+        { yPercent: 120, rotate: 6, "--w": 40 },
+        { yPercent: 0, rotate: 0, "--w": 100, duration: 0.7, stagger: 0.06, ease: "px" },
       );
     }
 
@@ -83,31 +68,22 @@ export function Nav() {
         return;
       }
       if (event.key !== "Tab" || !menu) return;
-
-      const focusable = menu.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
-      if (!focusable.length) return;
+      const focusable = Array.from(menu.querySelectorAll<HTMLElement>("a[href]"));
+      const toggle = toggleRef.current;
+      if (toggle) focusable.unshift(toggle);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      const toggle = toggleRef.current;
       if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        toggle?.focus();
-      } else if (event.shiftKey && document.activeElement === toggle) {
         event.preventDefault();
         last.focus();
       } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        toggle?.focus();
-      } else if (!event.shiftKey && document.activeElement === toggle) {
         event.preventDefault();
         first.focus();
       }
     };
 
-    const onDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) setOpen(false);
-    };
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 60rem)");
+    const onDesktop = (event: MediaQueryListEvent) => event.matches && setOpen(false);
     desktop.addEventListener("change", onDesktop);
     window.addEventListener("keydown", onKey);
 
@@ -119,36 +95,36 @@ export function Nav() {
       window.removeEventListener("keydown", onKey);
       lockScroll(false);
     };
-  }, [open, tier]);
+  }, [open]);
 
   const go = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
     setOpen(false);
     if (id === "top") scrollToTop();
     else scrollToId(id);
-    window.history.replaceState(null, "", id === "top" ? "#top" : `#${id}`);
+    window.history.replaceState(null, "", `#${id}`);
   };
 
   return (
     <>
       <header
-        className={["site-nav", scrolled ? "is-scrolled" : "", open ? "is-open" : ""].join(" ")}
+        className={[
+          "nav",
+          hidden && !open ? "is-hidden" : "",
+          scrolled ? "is-scrolled" : "",
+          open ? "is-open" : "",
+        ].join(" ")}
       >
-        <nav aria-label="Primary" className="frame site-nav-inner">
-          <a
-            ref={brandRef}
-            href="#top"
-            onClick={(event) => go(event, "top")}
-            className="nav-brand"
-            data-cursor="Top"
-          >
-            <span className="nav-brand-mark">{portfolio.identity.monogram}</span>
-            <span className="nav-brand-name">{portfolio.identity.name}</span>
-            <span className="nav-brand-role">/ Developer</span>
+        <nav aria-label="Primary" className="wrap nav-inner">
+          <a href="#top" onClick={(event) => go(event, "top")} className="nav-mark">
+            <span className="nav-mark-stamp" aria-hidden="true">
+              {portfolio.identity.monogram}
+            </span>
+            <span className="nav-mark-name">{portfolio.identity.name}</span>
           </a>
 
           <ul className="nav-links">
-            {portfolio.nav.map((item, index) => (
+            {portfolio.nav.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
@@ -156,21 +132,14 @@ export function Nav() {
                   aria-current={active === item.id ? "location" : undefined}
                   className="nav-link"
                 >
-                  <span className="nav-link-index">{String(index + 1).padStart(2, "0")}</span>
-                  <span>{item.label}</span>
+                  {item.label}
                 </a>
               </li>
             ))}
           </ul>
 
-          <a
-            href="#contact"
-            onClick={(event) => go(event, "contact")}
-            className="nav-contact"
-            data-cursor="Contact"
-          >
-            <span>Let's talk</span>
-            <ArrowIcon />
+          <a href="#contact" onClick={(event) => go(event, "contact")} className="nav-cta">
+            Let's talk
           </a>
 
           <button
@@ -180,7 +149,6 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="site-menu"
             className="nav-toggle"
-            data-cursor={open ? "Close" : "Menu"}
           >
             <span>{open ? "Close" : "Menu"}</span>
             <span className="nav-toggle-icon" aria-hidden="true">
@@ -191,40 +159,31 @@ export function Nav() {
         </nav>
       </header>
 
-      <div id="site-menu" ref={menuRef} hidden={!open} className="mobile-menu">
-        <div className="frame mobile-menu-inner">
-          <p className="meta mobile-menu-label">Index / {portfolio.identity.name}</p>
-
-          <ul className="mobile-menu-links">
-            {portfolio.nav.map((item, index) => (
-              <li key={item.id} className="mask">
+      <div id="site-menu" ref={menuRef} hidden={!open} className="menu">
+        <div className="wrap menu-inner">
+          <ul className="menu-links">
+            {portfolio.nav.map((item) => (
+              <li key={item.id}>
                 <a
                   data-menu-link
                   href={`#${item.id}`}
                   onClick={(event) => go(event, item.id)}
-                  className="mobile-menu-link"
+                  className="menu-link"
                 >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{item.label}</span>
-                  <ArrowIcon direction="down-right" />
+                  {item.label}
                 </a>
               </li>
             ))}
           </ul>
-
-          <div className="mobile-menu-footer" data-menu-link tabIndex={-1}>
-            <p>{withAccent(portfolio.hero.line)}</p>
-            <ul>
-              {portfolio.contact.links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noreferrer noopener">
-                    <span>{link.label}</span>
-                    <ArrowIcon />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="menu-socials">
+            {portfolio.contact.links.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noreferrer noopener">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </>

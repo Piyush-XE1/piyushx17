@@ -2,18 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
-import {
-  bootGsap,
-  prefersReducedMotion,
-  scrollToTop,
-  useMagnetic,
-  useMotionTier,
-  useReveals,
-} from "@/lib/motion";
-import { ArrowIcon } from "./ArrowIcon";
-import { SectionHead } from "./SectionHead";
+import { usePointerStretch } from "@/lib/kinetic";
+import { bootGsap, prefersReducedMotion, scrollToTop, useMotionTier } from "@/lib/motion";
+import { HandTag, Letters } from "./Riso";
 
-const SCRAP_COLOURS = ["#d8ff43", "#f05236", "#2554d7", "#f5f2eb"];
+const SCRAP_COLOURS = ["#ff48b0", "#0078bf", "#1d1b19", "#f2ede1"];
 
 /** A handful of paper scraps thrown up from a point, then dropped. */
 function paperBurst(origin: HTMLElement | null) {
@@ -73,7 +66,6 @@ function CopyEmailButton({ email }: { email: string }) {
         type="button"
         onClick={copy}
         className={copied ? "copy-email is-copied" : "copy-email"}
-        data-cursor="Copy"
       >
         <span>{copied ? "Copied" : "Copy email"}</span>
         <span className="copy-stamp" aria-hidden="true">
@@ -88,108 +80,78 @@ function CopyEmailButton({ email }: { email: string }) {
 }
 
 export function Contact() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const tier = useMotionTier();
-  const primaryLinkRef = useMagnetic<HTMLAnchorElement>(tier === "full", 10);
   const { contact } = portfolio;
-  const primaryLink = contact.links[0];
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const tier = useMotionTier();
 
-  useReveals(sectionRef);
+  usePointerStretch(titleRef, { base: 100, amp: 90, weight: 800, weightAmp: 100, radius: 0.28 });
+
+  useEffect(() => {
+    const title = titleRef.current;
+    if (!title || tier === "reduced" || prefersReducedMotion() || !bootGsap()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        title.querySelectorAll(".kl"),
+        { yPercent: 90, opacity: 0, "--w": 30 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          "--w": 100,
+          duration: 0.9,
+          stagger: 0.035,
+          ease: "px",
+          scrollTrigger: { trigger: title, start: "top 80%", once: true },
+        },
+      );
+    }, title);
+    return () => ctx.revert();
+  }, [tier]);
 
   return (
-    <section
-      id="contact"
-      ref={sectionRef}
-      aria-labelledby="contact-heading"
-      className="contact-section"
-    >
-      <div className="frame contact-inner">
-        <SectionHead label={contact.label} note={contact.note} className="section-head-space" />
+    <section id="contact" aria-labelledby="contact-heading" className="contact">
+      <div className="wrap">
+        <HandTag>{contact.note}</HandTag>
 
-        <p className="contact-eyebrow" data-rv="fade">
-          <span className="status-dot" aria-hidden="true" />
-          {contact.eyebrow}
-        </p>
-
-        <h2 id="contact-heading" className="contact-title" data-rv="mask">
-          <span className="rv-inner">
-            <span>{contact.headline.lead}</span>{" "}
-            <span className="contact-title-serif">{contact.headline.emphasis}</span>
+        <h2 id="contact-heading" ref={titleRef} className="contact-title">
+          <span className="sr-only">
+            {contact.headline.lead} {contact.headline.emphasis}
+          </span>
+          <span className="contact-line">
+            <Letters text={contact.headline.lead} />
+          </span>
+          <span className="contact-line contact-line-em">
+            <Letters text={contact.headline.emphasis} />
           </span>
         </h2>
 
-        <div className="contact-lower">
-          <p className="contact-body" data-rv="fade">
+        <div className="contact-grid">
+          <p className="contact-body" data-reveal>
             {contact.body}
           </p>
 
-          <div className="contact-actions" data-rv="stagger">
-            <div className="contact-actions-row">
-              {contact.email ? (
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="contact-primary-link is-email"
-                  data-cursor="Email"
-                  data-rv-item
-                >
-                  <span>{contact.email}</span>
-                  <ArrowIcon />
-                </a>
-              ) : null}
-
-              {contact.email ? (
-                <span data-rv-item>
-                  <CopyEmailButton email={contact.email} />
-                </span>
-              ) : primaryLink ? (
-                <a
-                  ref={primaryLinkRef}
-                  href={primaryLink.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="contact-primary-link"
-                  data-cursor="Open"
-                  data-rv-item
-                >
-                  <span>Continue on GitHub</span>
-                  <ArrowIcon />
-                </a>
-              ) : null}
-
+          <div className="contact-actions" data-reveal>
+            <a href={`mailto:${contact.email}`} className="contact-email">
+              {contact.email}
+            </a>
+            <div className="contact-row">
+              <CopyEmailButton email={contact.email} />
               {contact.whatsapp ? (
                 <a
                   href={contact.whatsapp}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="contact-whatsapp-link"
-                  data-cursor="Chat"
-                  data-rv-item
+                  className="contact-whatsapp squiggle"
                 >
-                  WhatsApp
-                  <span className="tabular-nums">{contact.phone}</span>
+                  WhatsApp <span className="tabular-nums">{contact.phone}</span>
                 </a>
               ) : null}
             </div>
-
-            {!contact.email ? (
-              <p className="contact-email-note" data-rv-item>
-                <span>Email</span>
-                <span>Not published yet</span>
-              </p>
-            ) : null}
-
-            <ul className="contact-socials" data-rv-item>
+            <ul className="contact-socials">
               {contact.links.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="contact-social-link"
-                    data-cursor="Open"
-                  >
-                    <span>{link.label}</span>
-                    <ArrowIcon />
+                  <a href={link.href} target="_blank" rel="noreferrer noopener" className="social">
+                    {link.label}
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </li>
               ))}
@@ -202,22 +164,22 @@ export function Contact() {
 }
 
 export function SiteFooter() {
-  const tier = useMotionTier();
-  const topRef = useMagnetic<HTMLButtonElement>(tier === "full", 7);
-
   return (
-    <footer className="site-footer">
-      <div className="frame site-footer-inner">
+    <footer className="footer">
+      <div className="wrap footer-inner">
         <p>
           © {new Date().getFullYear()} {portfolio.identity.name}
         </p>
         <p>
           {portfolio.contact.footer.note} · {portfolio.contact.footer.stack}
         </p>
-        <button ref={topRef} type="button" onClick={scrollToTop} data-cursor="Top">
-          Back to top <ArrowIcon direction="up" />
+        <button type="button" onClick={scrollToTop} className="footer-top">
+          Back to top <span aria-hidden="true">↑</span>
         </button>
       </div>
+      <p className="footer-name" aria-hidden="true">
+        {portfolio.identity.firstName}
+      </p>
     </footer>
   );
 }

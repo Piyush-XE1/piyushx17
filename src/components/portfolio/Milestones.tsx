@@ -1,85 +1,103 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { portfolio } from "@/data/portfolio";
-import { bootGsap, prefersReducedMotion, useReveals } from "@/lib/motion";
-import { KineticHeading } from "./KineticHeading";
-import { SectionHead } from "./SectionHead";
+import { bootGsap, prefersReducedMotion, useMotionTier } from "@/lib/motion";
+import { HandTag, StampHeading } from "./Riso";
+
+const DIGITS = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+/** Four rolling digit wheels, like a mechanical date stamp. */
+function Odometer({ value }: { value: string }) {
+  return (
+    <span className="odo" aria-hidden="true">
+      {Array.from(value).map((digit, index) => (
+        <span key={index} className="odo-wheel">
+          <span className="odo-strip" style={{ "--d": Number(digit) } as React.CSSProperties}>
+            {DIGITS.map((d) => (
+              <span key={d} className="odo-digit">
+                {d}
+              </span>
+            ))}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export function Milestones() {
-  const sectionRef = useRef<HTMLElement>(null);
   const { log } = portfolio.about;
-
   const listRef = useRef<HTMLOListElement>(null);
+  const [active, setActive] = useState(0);
+  const tier = useMotionTier();
 
-  useReveals(sectionRef);
-
-  // The timeline line draws itself with the scroll, and the entry nearest the
-  // reading line is marked as current.
+  // Whichever entry crosses the middle of the screen sets the stamp's date.
   useEffect(() => {
-    const list = listRef.current;
-    if (!list || !bootGsap() || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        list,
-        { "--draw": 0 },
-        {
-          "--draw": 1,
-          ease: "none",
-          scrollTrigger: { trigger: list, start: "top 72%", end: "bottom 62%", scrub: 0.6 },
-        },
-      );
-
-      list.querySelectorAll<HTMLElement>(".journey-entry").forEach((entry) => {
-        ScrollTrigger.create({
-          trigger: entry,
-          start: "top 58%",
-          end: "bottom 42%",
-          toggleClass: { targets: entry, className: "is-current" },
+    const items = listRef.current?.querySelectorAll<HTMLElement>("[data-entry]");
+    if (!items?.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.entry));
         });
-      });
-    }, list);
-
-    return () => ctx.revert();
+      },
+      { rootMargin: "-48% 0px -48% 0px", threshold: 0 },
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
   }, []);
 
-  return (
-    <section
-      id="journey"
-      ref={sectionRef}
-      aria-labelledby="journey-heading"
-      className="section-pad journey-section"
-    >
-      <div className="frame">
-        <SectionHead label={log.label} note={log.note} className="section-head-space" />
+  // The thread down the side draws itself as you read.
+  useEffect(() => {
+    const list = listRef.current?.parentElement;
+    if (!list || tier === "reduced" || prefersReducedMotion() || !bootGsap()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".journey-thread-fill",
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: { trigger: list, start: "top 60%", end: "bottom 60%", scrub: 0.3 },
+        },
+      );
+    }, list);
+    return () => ctx.revert();
+  }, [tier]);
 
-        <div className="journey-layout">
-          <div className="journey-intro">
-            <p className="section-kicker">Developer journey</p>
-            <KineticHeading
-              id="journey-heading"
-              text={log.title}
-              className="section-title max-w-[10ch]"
-            />
+  return (
+    <section id="journey" aria-labelledby="journey-heading" className="journey">
+      <div className="wrap">
+        <HandTag className="on-dark">{log.note}</HandTag>
+        <StampHeading id="journey-heading" text={log.title} className="section-title" />
+
+        <div className="journey-grid">
+          <div className="journey-stamp">
+            <Odometer value={log.entries[active]?.year ?? log.entries[0].year} />
+            <p className="journey-stamp-title" aria-hidden="true">
+              {log.entries[active]?.title}
+            </p>
           </div>
 
-          <ol ref={listRef} className="journey-list" data-rv="stagger">
-            {log.entries.map((entry, index) => (
-              <li key={`${entry.year}-${entry.title}`} className="journey-entry" data-rv-item>
-                <span className="journey-marker" aria-hidden="true" />
-                <div className="journey-entry-meta">
-                  <span className="journey-number">{String(index + 1).padStart(2, "0")}</span>
-                  <time className="journey-year">{entry.year}</time>
-                </div>
-                <div>
+          <div className="journey-track">
+            <span className="journey-thread" aria-hidden="true">
+              <span className="journey-thread-fill" />
+            </span>
+            <ol ref={listRef} className="journey-list">
+              {log.entries.map((entry, index) => (
+                <li
+                  key={entry.year}
+                  data-entry={index}
+                  className={index === active ? "journey-entry is-active" : "journey-entry"}
+                >
+                  <p className="journey-year">{entry.year}</p>
                   <h3 className="journey-title">{entry.title}</h3>
-                  <p className="body-copy mt-3 max-w-[46ch]">{entry.detail}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+                  <p className="journey-detail">{entry.detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

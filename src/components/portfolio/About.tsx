@@ -2,42 +2,11 @@ import { useEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
-import { bootGsap, prefersReducedMotion, useReveals } from "@/lib/motion";
-import { KineticHeading } from "./KineticHeading";
-import { DotField } from "./DotField";
-import { SectionHead } from "./SectionHead";
+import { bootGsap, prefersReducedMotion, useMotionTier, useTilt } from "@/lib/motion";
+import { withAccent } from "@/lib/text";
+import { HandTag, StampHeading } from "./Riso";
 
-function useWordScrub(paragraphRef: React.RefObject<HTMLElement | null>) {
-  useEffect(() => {
-    const paragraph = paragraphRef.current;
-    if (!paragraph || !bootGsap() || prefersReducedMotion()) return;
-
-    const words = paragraph.querySelectorAll<HTMLElement>(".about-word");
-    if (!words.length) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        words,
-        { opacity: 0.72 },
-        {
-          opacity: 1,
-          ease: "none",
-          stagger: 0.18,
-          scrollTrigger: {
-            trigger: paragraph,
-            start: "top 82%",
-            end: "bottom 62%",
-            scrub: 0.35,
-          },
-        },
-      );
-    }, paragraph);
-
-    return () => ctx.revert();
-  }, [paragraphRef]);
-}
-
-/** Text between asterisks becomes a highlighted editorial phrase. */
+/** Split copy into words, keeping *asterisk* phrases flagged as highlights. */
 function useWords(text: string) {
   return useMemo(
     () =>
@@ -45,101 +14,99 @@ function useWords(text: string) {
         .split(/(\*[^*]+\*)/g)
         .filter(Boolean)
         .flatMap((segment, segmentIndex) => {
-          const emphasis = segment.startsWith("*") && segment.endsWith("*");
-          const clean = emphasis ? segment.slice(1, -1) : segment;
-          return clean.split(" ").map((word, wordIndex) => ({
-            key: `${segmentIndex}-${wordIndex}-${word}`,
-            text: word,
-            emphasis,
-          }));
+          const marked = segment.startsWith("*") && segment.endsWith("*");
+          const clean = marked ? segment.slice(1, -1) : segment;
+          return clean
+            .split(" ")
+            .filter(Boolean)
+            .map((word, wordIndex) => ({
+              key: `${segmentIndex}-${wordIndex}`,
+              text: word,
+              marked,
+            }));
         }),
     [text],
   );
 }
 
 export function About() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const copyRef = useRef<HTMLDivElement>(null);
+  const { about } = portfolio;
+  const ledeRef = useRef<HTMLParagraphElement>(null);
+  const tier = useMotionTier();
+  const cardRef = useTilt<HTMLElement>(tier === "full", 6);
+  const words = useWords(about.paragraphs.intro);
 
-  useReveals(sectionRef);
-  useWordScrub(copyRef);
-
-  const { intro, work, aim } = portfolio.about.paragraphs;
-  const introWords = useWords(intro);
-  const workWords = useWords(work);
-  const aimWords = useWords(aim);
+  // The lede inks itself in, word by word, as it scrolls through the page.
+  useEffect(() => {
+    const lede = ledeRef.current;
+    if (!lede || tier === "reduced" || prefersReducedMotion() || !bootGsap()) return;
+    const spans = lede.querySelectorAll<HTMLElement>(".lw");
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        spans,
+        { opacity: 0.12 },
+        {
+          opacity: 1,
+          ease: "none",
+          stagger: 0.1,
+          scrollTrigger: { trigger: lede, start: "top 80%", end: "bottom 45%", scrub: 0.4 },
+        },
+      );
+      lede.querySelectorAll<HTMLElement>(".lw.is-marked").forEach((word) => {
+        gsap.fromTo(
+          word,
+          { "--mark": 0 },
+          {
+            "--mark": 1,
+            ease: "none",
+            scrollTrigger: { trigger: word, start: "top 72%", end: "top 52%", scrub: 0.3 },
+          },
+        );
+      });
+    }, lede);
+    return () => ctx.revert();
+  }, [tier]);
 
   return (
-    <section id="about" ref={sectionRef} aria-labelledby="about-heading" className="section-pad">
-      <DotField className="about-dotfield" />
-      <div className="frame">
-        <SectionHead
-          label={portfolio.about.label}
-          note={portfolio.about.note}
-          className="section-head-space"
-        />
+    <section id="about" aria-labelledby="about-heading" className="about">
+      <div className="wrap">
+        <HandTag>{about.note}</HandTag>
+        <StampHeading id="about-heading" text={about.heading} className="section-title" />
 
-        <div className="about-layout">
-          <aside className="about-aside" aria-hidden="true" data-rv="fade">
-            <span className="about-index">01</span>
-            <span className="about-axis">Curiosity / craft / code</span>
-          </aside>
+        <p ref={ledeRef} className="about-lede">
+          {words.map((word) => (
+            <span key={word.key} className={word.marked ? "lw is-marked" : "lw"}>
+              {word.text}{" "}
+            </span>
+          ))}
+        </p>
 
-          <div className="about-content">
-            <p className="section-kicker" data-rv="fade">
-              A little context
+        <div className="about-grid">
+          <div className="about-cols">
+            <p data-reveal className="about-copy">
+              {withAccent(about.paragraphs.work)}
             </p>
-            <KineticHeading
-              id="about-heading"
-              text={portfolio.about.heading}
-              className="section-title about-heading"
-            />
+            <p data-reveal className="about-copy">
+              {withAccent(about.paragraphs.aim)}
+            </p>
+          </div>
 
-            <div ref={copyRef} className="about-paragraphs">
-              <p className="about-copy">
-                {introWords.map((word, index) => (
-                  <span
-                    key={word.key}
-                    className={word.emphasis ? "about-word is-emphasis" : "about-word"}
-                  >
-                    {word.text}
-                    {index < introWords.length - 1 ? " " : ""}
-                  </span>
-                ))}
-              </p>
-              <p className="about-copy about-copy-secondary">
-                {workWords.map((word, index) => (
-                  <span
-                    key={word.key}
-                    className={word.emphasis ? "about-word is-emphasis" : "about-word"}
-                  >
-                    {word.text}
-                    {index < workWords.length - 1 ? " " : ""}
-                  </span>
-                ))}
-              </p>
-              <p className="about-copy about-copy-secondary">
-                {aimWords.map((word, index) => (
-                  <span
-                    key={word.key}
-                    className={word.emphasis ? "about-word is-emphasis" : "about-word"}
-                  >
-                    {word.text}
-                    {index < aimWords.length - 1 ? " " : ""}
-                  </span>
-                ))}
-              </p>
-            </div>
-
-            <dl className="about-facts" data-rv="stagger">
-              {portfolio.about.facts.map((fact) => (
-                <div key={fact.label} data-rv-item>
+          <figure ref={cardRef} className="index-card" data-reveal>
+            <figcaption className="index-card-head">
+              <span>{portfolio.identity.name}</span>
+              <span className="index-card-stamp" aria-hidden="true">
+                {portfolio.identity.monogram}
+              </span>
+            </figcaption>
+            <dl className="index-card-rows">
+              {about.facts.map((fact) => (
+                <div key={fact.label} className="index-card-row">
                   <dt>{fact.label}</dt>
                   <dd>{fact.value}</dd>
                 </div>
               ))}
             </dl>
-          </div>
+          </figure>
         </div>
       </div>
     </section>

@@ -3,20 +3,17 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { portfolio } from "@/data/portfolio";
-import { bootGsap, hasFinePointer, prefersReducedMotion } from "@/lib/motion";
+import { bootGsap, prefersReducedMotion } from "@/lib/motion";
 
-function MarqueeSet({ hidden = false }: { hidden?: boolean }) {
+function Run({ items }: { items: readonly string[] }) {
   return (
-    <div className="marquee-set" aria-hidden={hidden || undefined}>
-      {portfolio.marquee.map((item, index) => (
-        <span
-          key={`${item}-${index}`}
-          className={index % 2 ? "marquee-item is-outline" : "marquee-item"}
-        >
-          <span className="marquee-glyph" aria-hidden="true">
-            ✦
-          </span>
+    <div className="ribbon-run">
+      {items.map((item, index) => (
+        <span key={`${item}-${index}`} className="ribbon-item">
           {item}
+          <svg className="ribbon-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z" />
+          </svg>
         </span>
       ))}
     </div>
@@ -24,70 +21,76 @@ function MarqueeSet({ hidden = false }: { hidden?: boolean }) {
 }
 
 /**
- * A duplicated track keeps the loop seamless. With JS it is driven by GSAP so
- * scrolling speeds it up and it eases back to rest. Without JS, CSS owns the
- * loop; operating-system reduced-motion preferences leave the track still.
+ * Two printed ribbons crossing the page, one pink and one blue, multiplied so
+ * the overlap goes violet. They run in opposite directions; scroll speed
+ * throws them forward and scroll direction flips them, then they ease back.
  */
 export function Marquee() {
-  const trackRef = useRef<HTMLDivElement>(null);
+  const pinkRef = useRef<HTMLDivElement>(null);
+  const blueRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track || !bootGsap() || prefersReducedMotion()) return;
+    const pink = pinkRef.current;
+    const blue = blueRef.current;
+    if (!pink || !blue || !bootGsap() || prefersReducedMotion()) return;
 
-    const loop = gsap.to(track, {
-      xPercent: -50,
-      duration: 34,
-      ease: "none",
-      repeat: -1,
-    });
+    const a = gsap.fromTo(
+      pink,
+      { xPercent: 0 },
+      { xPercent: -50, duration: 38, ease: "none", repeat: -1 },
+    );
+    const b = gsap.fromTo(
+      blue,
+      { xPercent: -50 },
+      { xPercent: 0, duration: 46, ease: "none", repeat: -1 },
+    );
 
-    // Scroll velocity nudges the timeScale up; it decays back to 1 smoothly.
-    let velocity = 0;
+    let direction = 1;
+    let boost = 0;
     const trigger = ScrollTrigger.create({
       start: 0,
       end: "max",
       onUpdate: (self) => {
-        velocity = self.getVelocity();
+        direction = self.direction;
+        boost = Math.min(Math.abs(self.getVelocity()) / 260, 7);
       },
     });
 
-    let pausedByHover = false;
     let speed = 1;
     const tick = () => {
-      const target = pausedByHover ? 0 : 1 + Math.min(Math.abs(velocity) / 1400, 5);
-      speed += (target - speed) * 0.08;
-      velocity *= 0.92;
-      loop.timeScale(speed);
+      speed += (direction * (1 + boost) - speed) * 0.08;
+      boost *= 0.93;
+      a.timeScale(speed);
+      b.timeScale(speed);
     };
     gsap.ticker.add(tick);
 
-    const onEnter = () => {
-      if (hasFinePointer()) pausedByHover = true;
-    };
-    const onLeave = () => {
-      pausedByHover = false;
-    };
-    const host = track.parentElement;
-    host?.addEventListener("pointerenter", onEnter);
-    host?.addEventListener("pointerleave", onLeave);
-
     return () => {
       gsap.ticker.remove(tick);
-      host?.removeEventListener("pointerenter", onEnter);
-      host?.removeEventListener("pointerleave", onLeave);
       trigger.kill();
-      loop.kill();
-      gsap.set(track, { clearProps: "transform" });
+      a.kill();
+      b.kill();
+      gsap.set([pink, blue], { clearProps: "transform" });
     };
   }, []);
 
+  const items = portfolio.marquee;
+  const reversed = [...items].reverse();
+
   return (
-    <section className="marquee" aria-label="Portfolio themes">
-      <p className="sr-only">{portfolio.marquee.join(", ")}</p>
-      <div ref={trackRef} className="marquee-track" aria-hidden="true">
-        <MarqueeSet hidden />
-        <MarqueeSet hidden />
+    <section className="ribbons" aria-label="Portfolio themes">
+      <p className="sr-only">{items.join(", ")}</p>
+      <div className="ribbon ribbon-pink" aria-hidden="true">
+        <div ref={pinkRef} className="ribbon-track">
+          <Run items={items} />
+          <Run items={items} />
+        </div>
+      </div>
+      <div className="ribbon ribbon-blue" aria-hidden="true">
+        <div ref={blueRef} className="ribbon-track">
+          <Run items={reversed} />
+          <Run items={reversed} />
+        </div>
       </div>
     </section>
   );

@@ -4,10 +4,7 @@ import { useEffect } from "react";
 import { portfolio } from "@/data/portfolio";
 import { About } from "@/components/portfolio/About";
 import { Contact, SiteFooter } from "@/components/portfolio/Contact";
-import { Controls } from "@/components/portfolio/Controls";
-import { Cursor } from "@/components/portfolio/Cursor";
 import { Hero } from "@/components/portfolio/Hero";
-import { Intro } from "@/components/portfolio/Intro";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { Milestones } from "@/components/portfolio/Milestones";
 import { Nav } from "@/components/portfolio/Nav";
@@ -15,6 +12,7 @@ import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { Toolkit } from "@/components/portfolio/Toolkit";
 import { Work } from "@/components/portfolio/Work";
 import { sayHello } from "@/lib/hello";
+import { useRevealObserver } from "@/lib/motion";
 
 const SITE_URL = "https://piyushx17.vercel.app";
 
@@ -74,17 +72,15 @@ export const Route = createFileRoute("/")({
 
 function Portfolio() {
   useEffect(() => sayHello(), []);
+  useRevealObserver();
 
   return (
     <>
       <SmoothScroll />
-      <Cursor />
-      <Intro />
       <div className="grain" aria-hidden="true" />
       <Nav />
-      <Controls />
 
-      <main id="main" className="relative">
+      <main id="main">
         <Hero />
         <Marquee />
         <About />

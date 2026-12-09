@@ -3,7 +3,6 @@ import { HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import refreshCss from "../styles.refresh.css?url";
 import { portfolio } from "../data/portfolio";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -23,14 +22,14 @@ setTimeout(function(){if(!window.__pxMounted)d.classList.remove('js');},2500);
 
 function NotFoundComponent() {
   return (
-    <div className="frame flex min-h-svh flex-col justify-center py-24">
-      <p className="meta">Error 404</p>
-      <h1 className="dsp dsp-1 mt-6">This page isn't here.</h1>
-      <p className="body-copy mt-6 max-w-[42ch]">
+    <div className="wrap status-page">
+      <p className="hand-tag">Error 404</p>
+      <h1 className="status-title">This page isn't here.</h1>
+      <p className="status-copy">
         Either the link is wrong or I moved something and broke it. Everything else is one click
         back.
       </p>
-      <Link to="/" className="ulink meta-12 mt-10 self-start text-paper">
+      <Link to="/" className="squiggle status-link">
         Back to the homepage
       </Link>
     </div>
@@ -45,25 +44,25 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   }, [error]);
 
   return (
-    <div className="frame flex min-h-svh flex-col justify-center py-24">
-      <p className="meta">Error</p>
-      <h1 className="dsp dsp-1 mt-6">Something broke.</h1>
-      <p className="body-copy mt-6 max-w-[42ch]">
+    <div className="wrap status-page">
+      <p className="hand-tag">Error</p>
+      <h1 className="status-title">Something broke.</h1>
+      <p className="status-copy">
         Try reloading. If it keeps happening the page really is broken, and I would want to hear
         about it.
       </p>
-      <div className="mt-10 flex flex-wrap items-center gap-8">
+      <div className="status-actions">
         <button
           type="button"
           onClick={() => {
             router.invalidate();
             reset();
           }}
-          className="ulink meta-12 text-paper"
+          className="squiggle status-link"
         >
           Reload
         </button>
-        <a href="/" className="ulink meta-12 text-muted">
+        <a href="/" className="squiggle status-link">
           Go home
         </a>
       </div>
@@ -77,7 +76,7 @@ export const Route = createRootRouteWithContext<object>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: portfolio.identity.name },
-      { name: "theme-color", content: "#F5F2EB" },
+      { name: "theme-color", content: "#F2EDE1" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -88,17 +87,9 @@ export const Route = createRootRouteWithContext<object>()({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
-      },
-      {
-        rel: "preload",
-        href: "/fonts/ibm-plex-mono-latin-400-normal.woff2",
-        as: "font",
-        type: "font/woff2",
-        crossOrigin: "anonymous",
+        href: "https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Caveat:wght@500;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
-      { rel: "stylesheet", href: refreshCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },
     ],

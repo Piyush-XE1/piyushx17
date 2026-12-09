@@ -53,7 +53,7 @@ export type Sticker = {
   text: string;
   /** Paper colour, mapped to a class in styles.refresh.css. */
   tone: "acid" | "coral" | "signal" | "ink" | "paper";
-  /** Starting spot: left as a % of the hero frame, top in rem. */
+  /** Starting spot, as percentages of the space beside the hero statement. */
   left: number;
   top: number;
   /** Resting rotation, in degrees. */
@@ -90,10 +90,10 @@ export const portfolio = {
     line: "I build small products end to end, and I *put them online* instead of letting them sit in a folder.",
     bio: "I'm a first-year CSE student at AKGEC, mostly self-taught. I got into this because writing a program that does something felt like a small magic trick. Still does.",
     stickers: [
-      { text: "Ships > starts", tone: "acid", left: 55, top: 11.5, rotate: -7 },
-      { text: "Hello ✳", tone: "signal", left: 71, top: 9, rotate: 9, round: true },
-      { text: "Learns in public", tone: "ink", left: 64, top: 19, rotate: 4 },
-      { text: "Made in Gorakhpur", tone: "paper", left: 79, top: 17, rotate: -5 },
+      { text: "Ships > starts", tone: "acid", left: 50, top: 8, rotate: -7 },
+      { text: "Hello ✳", tone: "coral", left: 66, top: 22, rotate: 9, round: true },
+      { text: "Learns in public", tone: "ink", left: 49, top: 58, rotate: 4 },
+      { text: "Made in Gorakhpur", tone: "paper", left: 74, top: 72, rotate: -5 },
     ] satisfies Sticker[],
     meta: [
       { label: "Course", value: "B.Tech CSE '30" },

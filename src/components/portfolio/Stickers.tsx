@@ -48,7 +48,8 @@ export function HeroStickers() {
       const onDown = (event: PointerEvent) => {
         if (event.button !== 0) return;
         event.preventDefault();
-        const bounds = layer.getBoundingClientRect();
+        // free to roam the whole hero, not just the strip they start in
+        const bounds = (layer.closest("section") ?? layer).getBoundingClientRect();
         const box = sticker.getBoundingClientRect();
         drag = {
           id: event.pointerId,
@@ -118,12 +119,11 @@ export function HeroStickers() {
         <span
           key={sticker.text}
           data-sticker
-          data-cursor="Drag"
           className={`sticker sticker-${sticker.tone}${sticker.round ? " is-round" : ""}`}
           style={
             {
               left: `${sticker.left}%`,
-              top: `${sticker.top}rem`,
+              top: `${sticker.top}%`,
               "--r": `${sticker.rotate}deg`,
             } as React.CSSProperties
           }
