@@ -132,7 +132,7 @@ export function HeroStickers() {
         </span>
       ))}
       <span className={moved ? "sticker-hint is-gone" : "sticker-hint"}>
-        psst, these peel off. drag them around ↗
+        psst, these peel off ↗
       </span>
     </div>
   );

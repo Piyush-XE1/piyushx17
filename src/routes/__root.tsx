@@ -23,13 +23,12 @@ setTimeout(function(){if(!window.__pxMounted)d.classList.remove('js');},2500);
 function NotFoundComponent() {
   return (
     <div className="wrap status-page">
-      <p className="hand-tag">Error 404</p>
+      <p className="note">error 404</p>
       <h1 className="status-title">This page isn't here.</h1>
       <p className="status-copy">
-        Either the link is wrong or I moved something and broke it. Everything else is one click
-        back.
+        Wrong link, or I moved something. Everything else is one click back.
       </p>
-      <Link to="/" className="squiggle status-link">
+      <Link to="/" className="pen-link status-link">
         Back to the homepage
       </Link>
     </div>
@@ -45,11 +44,10 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 
   return (
     <div className="wrap status-page">
-      <p className="hand-tag">Error</p>
+      <p className="note">error</p>
       <h1 className="status-title">Something broke.</h1>
       <p className="status-copy">
-        Try reloading. If it keeps happening the page really is broken, and I would want to hear
-        about it.
+        Try reloading. If it keeps happening, I'd like to hear about it.
       </p>
       <div className="status-actions">
         <button
@@ -58,11 +56,11 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
             router.invalidate();
             reset();
           }}
-          className="squiggle status-link"
+          className="pen-link status-link"
         >
           Reload
         </button>
-        <a href="/" className="squiggle status-link">
+        <a href="/" className="pen-link status-link">
           Go home
         </a>
       </div>
@@ -76,7 +74,7 @@ export const Route = createRootRouteWithContext<object>()({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: portfolio.identity.name },
-      { name: "theme-color", content: "#F2EDE1" },
+      { name: "theme-color", content: "#F6F2E9" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -87,7 +85,7 @@ export const Route = createRootRouteWithContext<object>()({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Caveat:wght@500;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500..700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },

@@ -1,36 +1,39 @@
 # Piyush Yadav — Portfolio
 
-A risograph-printed zine for a developer portfolio. Warm paper, two fluorescent spot inks that
-overprint into violet, a yellow highlighter, pencilled margin notes, and display type that stretches
-and squeezes under your cursor. Built with TanStack Start, React 19, GSAP ScrollTrigger and Lenis.
+A student's notebook for a developer portfolio. Off-white paper, black ink for print, a blue
+ballpoint for everything written by hand, and one marigold highlighter. Built with TanStack Start
+and React 19, with no animation library: every movement is CSS.
 
 ## Design system
 
-- **Inks:** paper `#f2ede1`, riso pink `#ff48b0`, riso aqua `#5ec8e5` (pink over aqua multiplies
-  into the violet of every headline), riso blue `#0078bf`, yellow `#ffe800`, black `#1d1b19`.
-- **Type:** Anybody (variable width 50–150 and weight 100–900) for display, Bricolage Grotesque for
-  reading, Caveat for handwritten notes.
-- **Two-plate text:** `<Riso>` and `<Letters>` print text in pink and lay a second aqua plate over
-  it with CSS (`::after` from `data-ink`), so the words exist once in the DOM.
+- **Colours:** paper `#f6f2e9`, ink `#16171a`, ballpoint blue `#2340d8`, marigold `#ffb81c`.
+  Dark sections are the same ink, flipped. Nothing else.
+- **Type:** Bricolage Grotesque for print, Caveat for the pen.
+- **Hand-made bits:** doodles (`<Doodle>`) are SVG strokes with `pathLength="1"`, so one
+  dash-offset transition draws any of them. `*asterisks*` in the copy become a highlighter stroke
+  (`.hl`) or a handwritten word (`.pen`).
 
 ## Motion
 
-| Piece | Behaviour |
-| --- | --- |
-| Ink drift (`SmoothScroll`) | Scroll speed sets `--mis`, the offset between the two ink plates: fast scrolling misregisters the whole page, rest snaps it back |
-| Hero name | Letters print in squeezed and out of register, breathe toward the cursor (`usePointerStretch`), and pull apart as you scroll away |
-| `StampHeading` | Section titles land word by word like a rubber stamp |
-| Ribbons | Two crossing ink bands; scroll speed throws them, scroll direction flips them |
-| About | The lede inks itself in as it scrolls; highlighted phrases get a marker sweep |
-| Work | A pinned, sideways run of posters on wide screens; stacked on phones |
-| Journey | A sticky date stamp whose digit wheels roll to each entry's year |
-| Toolkit | Hovered words swell to the widest, heaviest cut while their row squeezes (pure CSS) |
-| Contact | Letters breathe toward the cursor; "Copy email" answers with a stamp and paper scraps |
-| Stickers | Draggable paper stickers on the hero (wide screens with a mouse) |
+Only `transform` (`translate` / `rotate` / `scale`) and `opacity` animate, so the compositor runs
+it off the main thread and it stays smooth on mid-range phones. No blend modes, filters, backdrop
+blur, smooth-scroll library or scroll-linked script. Scrolling is native.
 
-Reduced motion turns all of it off: no smooth scroll, no drift, everything in its final state.
-Hidden starting states only apply under `html.js`, so nothing is trapped invisible without
-JavaScript.
+| Piece    | Behaviour                                                                                                                                                       |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero     | The name rises out of a mask, "hi, I'm" is written in with an arrow, the highlighter sweeps, the sticky note drops. CSS keyframes, so it plays from first paint |
+| Reveals  | `useRevealObserver` adds `.is-in` to `[data-reveal]` once; the stylesheet decides what that looks like                                                          |
+| Headings | Printed words fade up, then the handwritten word is written in                                                                                                  |
+| Ribbon   | One ink band on a CSS loop, paused while off screen                                                                                                             |
+| Work     | Taped polaroids that settle into place; straighten and lift on hover                                                                                            |
+| Journey  | A ruled notebook page, written line by line; the latest year gets circled                                                                                       |
+| Toolkit  | Paper tags tossed onto the page, straightening under the cursor                                                                                                 |
+| Contact  | A postcard; "Copy email" answers with a rubber stamp and paper scraps                                                                                           |
+| Footer   | The signature writes itself                                                                                                                                     |
+| Stickers | Draggable stickers beside the name (wide screens with a mouse)                                                                                                  |
+
+Reduced motion turns all of it off. Hidden starting states only apply under `html.js`, so nothing is
+trapped invisible without JavaScript.
 
 ## Content
 
@@ -44,7 +47,7 @@ The single-page route keeps the portfolio flow:
 
 1. Navigation
 2. Hero
-3. Ribbons
+3. Ribbon
 4. About
 5. Selected work
 6. Journey

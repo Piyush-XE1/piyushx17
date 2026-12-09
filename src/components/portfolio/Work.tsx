@@ -1,68 +1,66 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-
 import { portfolio, type Project } from "@/data/portfolio";
-import { bootGsap, prefersReducedMotion, useMotionTier, useTilt } from "@/lib/motion";
-import { HandTag, Riso, StampHeading } from "./Riso";
+import { Doodle, Note, Title } from "./Ink";
 
-const TONES = ["pink", "blue", "yellow"] as const;
+/** Resting tilt of each print, in degrees: scattered, never in a grid. */
+const TILTS = [-2.2, 1.6, 1.1, -1.4, -0.8, 2];
+/** How many stack items fit on the print before it becomes "+n". */
+const STACK_SHOWN = 3;
 
-function OutLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer noopener" className="poster-link">
-      {children}
-      <span aria-hidden="true"> ↗</span>
-    </a>
-  );
-}
-
-function Poster({ project, index }: { project: Project; index: number }) {
-  const tier = useMotionTier();
-  const artRef = useTilt<HTMLDivElement>(tier === "full", 5);
-  const tone = TONES[index % TONES.length];
-  const number = String(index + 1).padStart(2, "0");
+function Polaroid({ project, index }: { project: Project; index: number }) {
+  const live = project.stage?.toLowerCase().startsWith("live");
+  const extra = project.stack.length - STACK_SHOWN;
 
   return (
-    <article className={`poster tone-${tone}`} aria-labelledby={`poster-${index}`}>
-      <div ref={artRef} className="poster-art">
-        {project.image ? (
-          <span className="poster-print">
-            <img
-              src={project.image}
-              alt={project.imageAlt}
-              loading={index < 2 ? "eager" : "lazy"}
-              decoding="async"
-              className="poster-img"
-            />
-          </span>
+    <article
+      className="polaroid"
+      data-reveal
+      aria-labelledby={`project-${index}`}
+      style={{ "--r": `${TILTS[index % TILTS.length]}deg` } as React.CSSProperties}
+    >
+      <span className="tape" aria-hidden="true" />
+      <div className="polaroid-photo">
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          width={1200}
+          height={750}
+          loading={index < 2 ? "eager" : "lazy"}
+          decoding="async"
+        />
+        {project.stage ? (
+          <span className={live ? "stamp is-live" : "stamp"}>{project.stage}</span>
         ) : null}
-        <span className="poster-num" aria-hidden="true">
-          {number}
-        </span>
-        {project.stage ? <span className="poster-stage">{project.stage}</span> : null}
       </div>
 
-      <div className="poster-body">
-        <p className="poster-year">{project.year}</p>
-        <h3 id={`poster-${index}`} className="poster-title">
-          <Riso text={project.title} />
+      <div className="polaroid-caption">
+        <h3 id={`project-${index}`} className="polaroid-title">
+          {project.title}
+          <span className="polaroid-year">'{project.year.slice(-2)}</span>
         </h3>
-        <p className="poster-desc">{project.description}</p>
-        <p className="poster-stack">
+        <p className="polaroid-desc">{project.description}</p>
+        <p className="polaroid-stack">
           <span className="sr-only">Built with: </span>
-          {project.stack.join(" / ")}
+          {project.stack.slice(0, STACK_SHOWN).join(" · ")}
+          {extra > 0 ? (
+            <span title={project.stack.slice(STACK_SHOWN).join(", ")}> · +{extra}</span>
+          ) : null}
         </p>
-        <div className="poster-links">
+        <div className="polaroid-links">
           {project.link ? (
-            <OutLink href={project.link}>Visit the live site</OutLink>
-          ) : (
-            <span className="poster-na">No live link yet</span>
-          )}
+            <a href={project.link} target="_blank" rel="noreferrer noopener" className="pen-link">
+              visit<span className="sr-only"> {project.title}</span> ↗
+            </a>
+          ) : null}
           {project.repository ? (
-            <OutLink href={project.repository}>Read the code</OutLink>
-          ) : (
-            <span className="poster-na">Code not public</span>
-          )}
+            <a
+              href={project.repository}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="pen-link"
+            >
+              code<span className="sr-only"> for {project.title}</span> ↗
+            </a>
+          ) : null}
         </div>
       </div>
     </article>
@@ -71,79 +69,20 @@ function Poster({ project, index }: { project: Project; index: number }) {
 
 export function Work() {
   const { work } = portfolio;
-  const pinRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const tier = useMotionTier();
-
-  // Wide screens: the posters run sideways while the page scrolls down, and
-  // lean with the speed of the scroll. Narrow screens just stack them.
-  useEffect(() => {
-    const pin = pinRef.current;
-    const track = trackRef.current;
-    if (!pin || !track || tier === "reduced" || prefersReducedMotion() || !bootGsap()) return;
-
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 64rem)", () => {
-      const distance = () => track.scrollWidth - window.innerWidth;
-      const lean = gsap.quickTo(track, "skewX", { duration: 0.5, ease: "power3.out" });
-
-      gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: pin,
-          start: "top top",
-          end: () => `+=${distance()}`,
-          pin: true,
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => lean(Math.max(-5, Math.min(5, self.getVelocity() / -500))),
-          onScrubComplete: () => lean(0),
-        },
-      });
-
-      const bar = pin.querySelector<HTMLElement>(".work-progress-fill");
-      if (bar) {
-        gsap.fromTo(
-          bar,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: pin,
-              start: "top top",
-              end: () => `+=${distance()}`,
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
-      }
-      return () => gsap.set(track, { clearProps: "transform" });
-    });
-
-    return () => mm.revert();
-  }, [tier]);
 
   return (
-    <section id="work" aria-labelledby="work-heading" className="work">
-      <div className="wrap work-head">
-        <HandTag>{work.note}</HandTag>
-        <StampHeading id="work-heading" text={work.heading} className="section-title" />
-        <p className="work-intro" data-reveal>
+    <section id="work" aria-labelledby="work-heading" className="section work">
+      <div className="wrap">
+        <Note>
           {work.intro}
-        </p>
-      </div>
+          <Doodle kind="arrow" className="note-arrow" />
+        </Note>
+        <Title id="work-heading" text={work.heading} />
 
-      <div ref={pinRef} className="work-pin">
-        <div ref={trackRef} className="work-track">
+        <div className="board">
           {work.projects.map((project, index) => (
-            <Poster key={project.title} project={project} index={index} />
+            <Polaroid key={project.title} project={project} index={index} />
           ))}
-        </div>
-        <div className="work-progress" aria-hidden="true">
-          <span className="work-progress-fill" />
         </div>
       </div>
     </section>

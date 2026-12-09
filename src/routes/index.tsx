@@ -8,7 +8,6 @@ import { Hero } from "@/components/portfolio/Hero";
 import { Marquee } from "@/components/portfolio/Marquee";
 import { Milestones } from "@/components/portfolio/Milestones";
 import { Nav } from "@/components/portfolio/Nav";
-import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { Toolkit } from "@/components/portfolio/Toolkit";
 import { Work } from "@/components/portfolio/Work";
 import { sayHello } from "@/lib/hello";
@@ -76,8 +75,6 @@ function Portfolio() {
 
   return (
     <>
-      <SmoothScroll />
-      <div className="grain" aria-hidden="true" />
       <Nav />
 
       <main id="main">

@@ -12,11 +12,11 @@ export function sayHello() {
 
   console.log(
     "%c ✳ hey, you opened the console. ",
-    "background:#d8ff43;color:#1d1f21;font:600 14px/2 monospace;padding:2px 6px;border:1px solid #1d1f21",
+    "background:#ffb81c;color:#16171a;font:600 14px/2 monospace;padding:2px 6px;border:1px solid #16171a",
   );
   console.log(
     `%cYou're clearly the curious type, which is exactly who ${identity.firstName} wants to talk to.\n` +
       `Code: ${github}\nSay hi: ${contact.email}`,
-    "font:13px/1.6 monospace;color:#2554d7",
+    "font:13px/1.6 monospace;color:#2340d8",
   );
 }

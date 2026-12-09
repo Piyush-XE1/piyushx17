@@ -1,40 +1,56 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
-import { usePointerStretch } from "@/lib/kinetic";
-import { bootGsap, prefersReducedMotion, scrollToTop, useMotionTier } from "@/lib/motion";
-import { HandTag, Letters } from "./Riso";
+import { prefersReducedMotion, scrollToTop } from "@/lib/motion";
 
-const SCRAP_COLOURS = ["#ff48b0", "#0078bf", "#1d1b19", "#f2ede1"];
+const SCRAP_COLOURS = ["#2340d8", "#ffb81c", "#16171a", "#f6f2e9"];
+const random = (min: number, max: number) => min + Math.random() * (max - min);
 
-/** A handful of paper scraps thrown up from a point, then dropped. */
+/**
+ * A handful of paper scraps thrown up from a point, then dropped. Uses the
+ * Web Animations API on transform and opacity only, so it never janks.
+ */
 function paperBurst(origin: HTMLElement | null) {
-  if (!origin || prefersReducedMotion() || !bootGsap()) return;
+  if (!origin || prefersReducedMotion() || typeof origin.animate !== "function") return;
   const rect = origin.getBoundingClientRect();
   const x = rect.left + rect.width / 2;
   const y = rect.top + rect.height / 2;
 
-  for (let index = 0; index < 22; index++) {
+  for (let index = 0; index < 18; index++) {
     const scrap = document.createElement("span");
     scrap.className = "paper-scrap";
     scrap.style.left = `${x}px`;
     scrap.style.top = `${y}px`;
-    scrap.style.width = `${gsap.utils.random(6, 14)}px`;
-    scrap.style.height = `${gsap.utils.random(4, 9)}px`;
+    scrap.style.width = `${random(6, 13)}px`;
+    scrap.style.height = `${random(4, 8)}px`;
     scrap.style.background = SCRAP_COLOURS[index % SCRAP_COLOURS.length];
     document.body.appendChild(scrap);
 
     // thrown upward in a fan, then gravity takes over
-    const angle = gsap.utils.random(-Math.PI * 0.92, -Math.PI * 0.08);
-    const speed = gsap.utils.random(90, 230);
-    gsap
-      .timeline({ onComplete: () => scrap.remove() })
-      .to(scrap, { x: Math.cos(angle) * speed, duration: 1.15, ease: "power2.out" }, 0)
-      .to(scrap, { y: Math.sin(angle) * speed, duration: 0.42, ease: "power2.out" }, 0)
-      .to(scrap, { y: `+=${gsap.utils.random(160, 280)}`, duration: 0.8, ease: "power2.in" }, 0.42)
-      .to(scrap, { rotation: gsap.utils.random(-540, 540), duration: 1.2, ease: "none" }, 0)
-      .to(scrap, { opacity: 0, duration: 0.3 }, 0.92);
+    const angle = random(-Math.PI * 0.9, -Math.PI * 0.1);
+    const speed = random(80, 200);
+    const dx = Math.cos(angle) * speed;
+    const peak = Math.sin(angle) * speed;
+    const spin = random(-480, 480);
+    scrap
+      .animate(
+        [
+          { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+          {
+            transform: `translate(${dx * 0.6}px, ${peak}px) rotate(${spin * 0.4}deg)`,
+            opacity: 1,
+            easing: "cubic-bezier(0.5, 0, 0.9, 0.6)",
+            offset: 0.35,
+          },
+          {
+            transform: `translate(${dx}px, ${peak + random(140, 240)}px) rotate(${spin}deg)`,
+            opacity: 0,
+          },
+        ],
+        { duration: 1100, easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
+      )
+      .finished.then(() => scrap.remove())
+      .catch(() => scrap.remove());
   }
 }
 
@@ -80,106 +96,101 @@ function CopyEmailButton({ email }: { email: string }) {
 }
 
 export function Contact() {
-  const { contact } = portfolio;
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const tier = useMotionTier();
-
-  usePointerStretch(titleRef, { base: 100, amp: 90, weight: 800, weightAmp: 100, radius: 0.28 });
-
-  useEffect(() => {
-    const title = titleRef.current;
-    if (!title || tier === "reduced" || prefersReducedMotion() || !bootGsap()) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        title.querySelectorAll(".kl"),
-        { yPercent: 90, opacity: 0, "--w": 30 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          "--w": 100,
-          duration: 0.9,
-          stagger: 0.035,
-          ease: "px",
-          scrollTrigger: { trigger: title, start: "top 80%", once: true },
-        },
-      );
-    }, title);
-    return () => ctx.revert();
-  }, [tier]);
+  const { contact, identity, about } = portfolio;
+  const hometown = about.facts.find((fact) => fact.label === "Hometown")?.value ?? "India";
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="contact">
+    <section id="contact" aria-labelledby="contact-heading" className="section contact">
       <div className="wrap">
-        <HandTag>{contact.note}</HandTag>
-
-        <h2 id="contact-heading" ref={titleRef} className="contact-title">
-          <span className="sr-only">
-            {contact.headline.lead} {contact.headline.emphasis}
-          </span>
-          <span className="contact-line">
-            <Letters text={contact.headline.lead} />
-          </span>
-          <span className="contact-line contact-line-em">
-            <Letters text={contact.headline.emphasis} />
-          </span>
+        <h2 id="contact-heading" className="title contact-title" data-reveal>
+          {contact.headline.lead} <em className="pen">{contact.headline.emphasis}</em>
         </h2>
 
-        <div className="contact-grid">
-          <p className="contact-body" data-reveal>
-            {contact.body}
-          </p>
+        <div className="postcard" data-reveal>
+          <div className="postcard-message">
+            <p className="postcard-text">{contact.body}</p>
+            <p className="postcard-sign">— {identity.firstName}</p>
+          </div>
 
-          <div className="contact-actions" data-reveal>
-            <a href={`mailto:${contact.email}`} className="contact-email">
+          <div className="postcard-address">
+            <span className="postage" aria-hidden="true">
+              <span>{identity.monogram}</span>
+            </span>
+            <span className="postmark" aria-hidden="true">
+              {hometown}
+            </span>
+
+            <p className="postcard-to">to: you</p>
+            <a href={`mailto:${contact.email}`} className="postcard-email">
               {contact.email}
             </a>
-            <div className="contact-row">
+            <div className="postcard-actions">
               <CopyEmailButton email={contact.email} />
               {contact.whatsapp ? (
                 <a
                   href={contact.whatsapp}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="contact-whatsapp squiggle"
+                  className="pen-link"
                 >
-                  WhatsApp <span className="tabular-nums">{contact.phone}</span>
+                  WhatsApp ↗
                 </a>
               ) : null}
             </div>
-            <ul className="contact-socials">
-              {contact.links.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} target="_blank" rel="noreferrer noopener" className="social">
-                    {link.label}
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
+
+        <ul className="socials" data-reveal>
+          {contact.links.map((link) => (
+            <li key={link.label}>
+              <a href={link.href} target="_blank" rel="noreferrer noopener" className="pen-link">
+                {link.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
 export function SiteFooter() {
+  const { identity, contact } = portfolio;
   return (
     <footer className="footer">
-      <div className="wrap footer-inner">
-        <p>
-          © {new Date().getFullYear()} {portfolio.identity.name}
-        </p>
-        <p>
-          {portfolio.contact.footer.note} · {portfolio.contact.footer.stack}
-        </p>
-        <button type="button" onClick={scrollToTop} className="footer-top">
-          Back to top <span aria-hidden="true">↑</span>
-        </button>
+      <div className="wrap">
+        {/* The viewBox is fitted around the word, and textLength pins its width to
+            the font's natural width, so it shows in full even in a fallback font. */}
+        <svg
+          className="signature"
+          viewBox="140 10 720 350"
+          role="img"
+          aria-label={`Signed, ${identity.firstName}`}
+          data-reveal
+        >
+          <text
+            x="500"
+            y="250"
+            textAnchor="middle"
+            textLength="660"
+            lengthAdjust="spacingAndGlyphs"
+          >
+            {identity.firstName}
+          </text>
+        </svg>
+
+        <div className="footer-row">
+          <p>
+            © {new Date().getFullYear()} {identity.name}
+          </p>
+          <p>
+            {contact.footer.note} · {contact.footer.stack}
+          </p>
+          <button type="button" onClick={scrollToTop} className="pen-link footer-top">
+            back to top ↑
+          </button>
+        </div>
       </div>
-      <p className="footer-name" aria-hidden="true">
-        {portfolio.identity.firstName}
-      </p>
     </footer>
   );
 }

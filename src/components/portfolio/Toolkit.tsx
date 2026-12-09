@@ -1,31 +1,40 @@
 import { portfolio } from "@/data/portfolio";
-import { HandTag, StampHeading } from "./Riso";
+import { Doodle, Note, Title } from "./Ink";
+
+/** Tilts for the paper tags, cycled so no two neighbours lean the same way. */
+const TILTS = [-3, 2, -1, 3, -2, 1, -2.5];
 
 /**
- * Each row is set as one line of variable-width type. Hovering a word swells it
- * to the font's widest, heaviest cut while its neighbours squeeze to make room,
- * like setting a line of wood type by hand. Pure CSS: font-variation-settings
- * animates, so no script runs here at all.
+ * Each tool is a little paper tag. They're tossed onto the page when the row
+ * scrolls in and straighten up under the cursor.
  */
 export function Toolkit() {
   const { toolkit } = portfolio;
 
   return (
-    <section id="toolkit" aria-labelledby="toolkit-heading" className="toolkit">
+    <section id="toolkit" aria-labelledby="toolkit-heading" className="section toolkit">
       <div className="wrap">
-        <HandTag>{toolkit.note}</HandTag>
-        <StampHeading id="toolkit-heading" text={toolkit.heading} className="section-title" />
+        <Note>
+          {toolkit.note}
+          <Doodle kind="arrow" className="note-arrow" />
+        </Note>
+        <Title id="toolkit-heading" text={toolkit.heading} />
 
-        <div className="tk-rows">
+        <div className="shelf">
           {toolkit.rows.map((row, rowIndex) => (
-            <div key={row.label} className="tk-row" data-reveal>
-              <h3 className="tk-label">{row.label}</h3>
-              <ul className="tk-words">
+            <div key={row.label} className="shelf-row" data-reveal>
+              <h3 className="shelf-label">{row.label}</h3>
+              <ul className="tags">
                 {row.items.map((item, index) => (
                   <li
                     key={item}
-                    className={`tk-word tone-${(index + rowIndex) % 3}`}
-                    style={{ "--i": index } as React.CSSProperties}
+                    className={(index + rowIndex) % 4 === 0 ? "tag is-marked" : "tag"}
+                    style={
+                      {
+                        "--i": index,
+                        "--r": `${TILTS[(index + rowIndex * 2) % TILTS.length]}deg`,
+                      } as React.CSSProperties
+                    }
                   >
                     {item}
                   </li>
@@ -35,15 +44,20 @@ export function Toolkit() {
           ))}
         </div>
 
-        <ul className="tk-practice" data-reveal>
+        <p className="practice" data-reveal>
+          <span className="practice-label">where I practise</span>
           {toolkit.practice.map((profile) => (
-            <li key={profile.label}>
-              <a href={profile.href} target="_blank" rel="noreferrer noopener" className="squiggle">
-                {profile.label} <span aria-hidden="true">↗</span>
-              </a>
-            </li>
+            <a
+              key={profile.label}
+              href={profile.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="pen-link"
+            >
+              {profile.label} ↗
+            </a>
           ))}
-        </ul>
+        </p>
       </div>
     </section>
   );
