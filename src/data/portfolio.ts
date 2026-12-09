@@ -76,7 +76,6 @@ export const portfolio = {
       { text: "Ships > starts", tone: "marigold", left: 2, top: 17, rotate: -7 },
       { text: "Hello ✳", tone: "blue", left: 58, top: 20, rotate: 9, round: true },
       { text: "Learns in public", tone: "ink", left: 22, top: 40, rotate: 4 },
-      { text: "Made in Gorakhpur", tone: "paper", left: 46, top: 57, rotate: -5 },
     ] satisfies Sticker[],
     meta: [
       { label: "Course", value: "B.Tech CSE '30" },

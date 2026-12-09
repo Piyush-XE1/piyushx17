@@ -96,8 +96,7 @@ function CopyEmailButton({ email }: { email: string }) {
 }
 
 export function Contact() {
-  const { contact, identity, about } = portfolio;
-  const hometown = about.facts.find((fact) => fact.label === "Hometown")?.value ?? "India";
+  const { contact, identity } = portfolio;
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="section contact">
@@ -115,9 +114,6 @@ export function Contact() {
           <div className="postcard-address">
             <span className="postage" aria-hidden="true">
               <span>{identity.monogram}</span>
-            </span>
-            <span className="postmark" aria-hidden="true">
-              {hometown}
             </span>
 
             <p className="postcard-to">to: you</p>
