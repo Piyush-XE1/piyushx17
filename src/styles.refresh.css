@@ -2859,7 +2859,18 @@ html {
   .project-art-04 .project-art-title,
   .project-art-05 .project-art-title,
   .project-art-06 .project-art-title {
-    padding-right: 8.5rem;
+    /* Keep the lane clear with a width cap rather than padding. Padding was
+       taken out of an already narrow 11ch box, which left about 3 characters
+       of room on phones and broke names letter by letter ("SKI / LL / SYN"). */
+    max-width: min(11ch, calc(100% - 8.5rem));
+    padding-right: 0;
+  }
+
+  /* On narrow cards the stage chip and the "View case" badge share the same
+     corner. The stage is repeated in the copy right below the card, so the
+     artwork drops it here. */
+  .project-media-button .project-art-stage {
+    display: none;
   }
 }
 
@@ -3099,7 +3110,15 @@ h4,
   box-shadow: 4px 4px 0 var(--color-paper);
 }
 
-.hero-title-side-note span:first-child {
+.hero-title-side-note::before {
+  content: attr(data-note-title);
+}
+
+.hero-title-side-note::after {
+  content: attr(data-note-detail);
+}
+
+.hero-title-side-note::before {
   font-family: var(--font-impact);
   font-size: 0.9rem;
   letter-spacing: 0.09em;
@@ -4306,4 +4325,17 @@ h4,
   .skip-link {
     transition: none;
   }
+}
+
+/* ============================================================================
+ *  TOUCH TARGETS
+ *  Inline text links ("Live project", "Project details", "Explore selected
+ *  work") are only ~14px tall. An invisible ::before widens the hit area to
+ *  at least 24px (WCAG 2.5.8) without moving any text. ::after is already the
+ *  underline, so it is left alone.
+ * ==========================================================================*/
+.arrow-link::before {
+  position: absolute;
+  inset: -0.5rem -0.25rem;
+  content: "";
 }

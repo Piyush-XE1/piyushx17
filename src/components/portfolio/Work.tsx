@@ -14,7 +14,9 @@ import { SectionHead } from "./SectionHead";
  * which is what produced "CAMPUSCONN / ECT".
  */
 function titleWithBreakPoints(title: string) {
-  const parts = title.split(/(?=[A-Z])/).filter(Boolean);
+  // Only a lowercase→uppercase seam counts, so acronyms such as "OS" in
+  // "SkillSync OS" or "UP" in "FrameUP" are never split between letters.
+  const parts = title.split(/(?<=[a-z])(?=[A-Z])/).filter(Boolean);
   return parts.length > 1 ? parts : [title];
 }
 

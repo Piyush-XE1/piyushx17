@@ -18,43 +18,54 @@ const SITE_URL = "https://piyushx17.vercel.app";
 
 const shareTitle = `${portfolio.identity.name} · ${portfolio.identity.role}`;
 
+const description =
+  "Piyush Yadav is a first-year Computer Science student at AKGEC in Ghaziabad. He builds web products end to end, and six of them are on this page.";
+
+const shareDescription =
+  "First-year CSE student at AKGEC, Ghaziabad. Six projects built end to end, from a blood donation platform to a Himalayan travel site.";
+
+/** schema.org Person, so search engines can tie the page to its profiles. */
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: portfolio.identity.name,
+  url: SITE_URL,
+  image: `${SITE_URL}/og.jpg`,
+  jobTitle: "Student Developer",
+  description,
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Ajay Kumar Garg Engineering College (AKGEC)",
+  },
+  sameAs: [
+    ...portfolio.contact.links.map((link) => link.href),
+    ...portfolio.toolkit.practice.map((link) => link.href),
+  ],
+};
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: shareTitle },
-      {
-        name: "description",
-        content:
-          "Piyush Yadav is a first-year Computer Science student at AKGEC in Ghaziabad. He builds web products end to end, and six of them are on this page.",
-      },
-      {
-        property: "og:title",
-        content: `${portfolio.identity.name} — ${portfolio.identity.role}`,
-      },
-      {
-        property: "og:description",
-        content:
-          "First-year CSE student at AKGEC, Ghaziabad. Six projects built end to end, from a blood donation platform to a Himalayan travel site.",
-      },
+      { name: "description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: shareTitle },
-      {
-        property: "og:description",
-        content:
-          "First-year CSE student at AKGEC, Ghaziabad. Six projects built end to end, from a blood donation platform to a Himalayan travel site.",
-      },
+      { property: "og:description", content: shareDescription },
       { property: "og:url", content: SITE_URL },
       { property: "og:site_name", content: portfolio.identity.name },
+      { property: "og:locale", content: "en_IN" },
       { property: "og:image", content: `${SITE_URL}/og.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: shareTitle },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: shareTitle },
+      { name: "twitter:description", content: shareDescription },
       { name: "twitter:image", content: `${SITE_URL}/og.jpg` },
       { name: "twitter:image:alt", content: shareTitle },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(personSchema) }],
   }),
   component: Portfolio,
 });

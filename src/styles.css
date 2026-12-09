@@ -2316,9 +2316,10 @@ body {
     background-color var(--dur-fast) var(--ease-px);
 }
 
+/* Labels appear on hover/focus only. The current section is marked by the long
+   tick; a permanently visible label sat on top of the page content. */
 .rail-link:hover .rail-label,
-.rail-link:focus-visible .rail-label,
-.rail-link[aria-current="location"] .rail-label {
+.rail-link:focus-visible .rail-label {
   opacity: 1;
   transform: none;
 }

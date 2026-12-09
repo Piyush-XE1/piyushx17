@@ -73,7 +73,7 @@ export const portfolio = {
   ],
 
   hero: {
-    eyebrow: "Computer Science student · Coding since 2022, building products since 2025",
+    eyebrow: "Computer Science student · Coding since 2021, building products since 2026",
     line: "I build small products end to end, and I *put them online* instead of letting them sit in a folder.",
     bio: "I'm a first-year CSE student at AKGEC, mostly self-taught. I got into this because writing a program that does something felt like a small magic trick. Still does.",
     meta: [

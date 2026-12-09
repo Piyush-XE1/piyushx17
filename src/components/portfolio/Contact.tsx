@@ -31,7 +31,7 @@ export function Contact() {
 
         <h2 id="contact-heading" className="contact-title" data-rv="mask">
           <span className="rv-inner">
-            <span>{contact.headline.lead}</span>
+            <span>{contact.headline.lead}</span>{" "}
             <span className="contact-title-serif">{contact.headline.emphasis}</span>
           </span>
         </h2>

@@ -40,6 +40,7 @@ export function KineticHeading({
       // hidden if the scroll animation never gets a chance to run.
       gsap.set(root.querySelectorAll(".k-word-inner"), {
         yPercent: 0,
+        y: 0,
         rotate: 0,
         opacity: 1,
       });
@@ -55,9 +56,13 @@ export function KineticHeading({
       });
       tl.fromTo(
         inner,
-        { yPercent: 118, rotate: 5 },
+        // `y: 0` matters: GSAP reads the stylesheet's translateY(118%) start state
+        // as a pixel `y`, and only resetting yPercent would leave that offset in
+        // place, parking every word below its mask for good.
+        { yPercent: 118, y: 0, rotate: 5 },
         {
           yPercent: 0,
+          y: 0,
           rotate: 0,
           duration: DUR.slow,
           stagger: 0.055,

@@ -41,17 +41,13 @@ export function Hero() {
     const section = sectionRef.current;
     if (!section) return;
 
-    // The per-character masks do the hiding for the name, so the row animates
-    // directly. It is excluded here or the row would be translated twice: once
-    // by this tween and again by the character timeline below.
-    const lines = section.querySelectorAll<HTMLElement>(
-      "[data-hero-line]:not(.hero-title-row) .rv-inner",
-    );
+    // The name is revealed by its per-character masks alone; the title rows are
+    // not tweened as a whole, or each letter would be translated twice.
     const extras = section.querySelectorAll<HTMLElement>("[data-hero-fade]:not(.hero-art)");
     const artwork = artworkRef.current;
 
     if (tier === "reduced" || prefersReducedMotion() || !bootGsap()) {
-      gsap.set([...lines, ...extras, artwork, ...section.querySelectorAll(".hero-char-inner")], {
+      gsap.set([...extras, artwork, ...section.querySelectorAll(".hero-char-inner")], {
         clearProps: "all",
         opacity: 1,
         y: 0,
@@ -65,7 +61,6 @@ export function Hero() {
       const chars = section.querySelectorAll<HTMLElement>(".hero-char-inner");
       const intro = gsap.timeline({ defaults: { ease: "px" }, delay: 0.08 });
       intro
-        .fromTo(lines, { yPercent: 112, y: 0 }, { yPercent: 0, y: 0, duration: 1.05, stagger: 0.1 })
         .fromTo(
           chars,
           { yPercent: 106, rotate: 6, opacity: 0 },
@@ -133,10 +128,14 @@ export function Hero() {
               </span>
             </span>
           </span>
-          <span className="hero-title-side-note" aria-hidden="true">
-            <span>Field notes / 01</span>
-            <span>{portfolio.hero.meta[0]?.value}</span>
-          </span>
+          {/* Decorative sticker. Its text is drawn from data attributes by CSS so it
+              never becomes part of the heading's text for search engines. */}
+          <span
+            className="hero-title-side-note"
+            aria-hidden="true"
+            data-note-title="Field notes / 01"
+            data-note-detail={portfolio.hero.meta[0]?.value}
+          />
         </h1>
 
         <div className="hero-editorial-grid">

@@ -32,8 +32,10 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
-    const sections = portfolio.nav
-      .map((item) => document.getElementById(item.id))
+    // The hero (#top) is watched too, so scrolling back up past About clears the
+    // highlight instead of leaving the last section marked as current.
+    const sections = ["top", ...portfolio.nav.map((item) => item.id)]
+      .map((id) => document.getElementById(id))
       .filter((section): section is HTMLElement => Boolean(section));
     if (!sections.length) return;
 
