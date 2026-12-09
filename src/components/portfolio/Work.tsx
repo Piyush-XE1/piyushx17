@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
 import { portfolio, type Project } from "@/data/portfolio";
-import { DUR, bootGsap, lockScroll, prefersReducedMotion, useReveals } from "@/lib/motion";
+import {
+  DUR,
+  bootGsap,
+  lockScroll,
+  prefersReducedMotion,
+  useMotionTier,
+  useReveals,
+  useTilt,
+} from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
 import { KineticHeading } from "./KineticHeading";
 import { SectionHead } from "./SectionHead";
@@ -76,8 +84,12 @@ function ProjectMediaButton({
   index: string;
   onOpen: () => void;
 }) {
+  const tier = useMotionTier();
+  const tiltRef = useTilt<HTMLButtonElement>(tier === "full", 3.5);
+
   return (
     <button
+      ref={tiltRef}
       type="button"
       onClick={onOpen}
       aria-label={`Open details for ${project.title}`}

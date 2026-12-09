@@ -326,6 +326,8 @@ export function useTilt<T extends HTMLElement>(enabled: boolean, max = 4): RefOb
     const el = ref.current;
     if (!el || !enabled || !bootGsap() || prefersReducedMotion() || !hasFinePointer()) return;
 
+    // Own perspective, so the lean reads as 3D without relying on a parent rule.
+    gsap.set(el, { transformPerspective: 1100 });
     const rotateX = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: EASE_NAME });
     const rotateY = gsap.quickTo(el, "rotationY", { duration: 0.6, ease: EASE_NAME });
 

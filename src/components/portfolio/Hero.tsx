@@ -5,6 +5,7 @@ import { portfolio } from "@/data/portfolio";
 import { withAccent } from "@/lib/text";
 import { bootGsap, prefersReducedMotion, scrollToId, useMotionTier, useTilt } from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
+import { HeroStickers } from "./Stickers";
 
 function LiveClock() {
   const [time, setTime] = useState("--:--");
@@ -101,6 +102,7 @@ export function Hero() {
   return (
     <section id="top" ref={sectionRef} aria-labelledby="hero-title" className="hero">
       <div className="frame hero-inner">
+        <HeroStickers />
         <div className="hero-topline" data-hero-fade>
           <p className="meta">{portfolio.hero.eyebrow}</p>
           <p className="meta hero-folio">Portfolio / 2026</p>

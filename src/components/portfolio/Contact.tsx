@@ -1,9 +1,91 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 
 import { portfolio } from "@/data/portfolio";
-import { scrollToTop, useMagnetic, useMotionTier, useReveals } from "@/lib/motion";
+import {
+  bootGsap,
+  prefersReducedMotion,
+  scrollToTop,
+  useMagnetic,
+  useMotionTier,
+  useReveals,
+} from "@/lib/motion";
 import { ArrowIcon } from "./ArrowIcon";
 import { SectionHead } from "./SectionHead";
+
+const SCRAP_COLOURS = ["#d8ff43", "#f05236", "#2554d7", "#f5f2eb"];
+
+/** A handful of paper scraps thrown up from a point, then dropped. */
+function paperBurst(origin: HTMLElement | null) {
+  if (!origin || prefersReducedMotion() || !bootGsap()) return;
+  const rect = origin.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+
+  for (let index = 0; index < 22; index++) {
+    const scrap = document.createElement("span");
+    scrap.className = "paper-scrap";
+    scrap.style.left = `${x}px`;
+    scrap.style.top = `${y}px`;
+    scrap.style.width = `${gsap.utils.random(6, 14)}px`;
+    scrap.style.height = `${gsap.utils.random(4, 9)}px`;
+    scrap.style.background = SCRAP_COLOURS[index % SCRAP_COLOURS.length];
+    document.body.appendChild(scrap);
+
+    // thrown upward in a fan, then gravity takes over
+    const angle = gsap.utils.random(-Math.PI * 0.92, -Math.PI * 0.08);
+    const speed = gsap.utils.random(90, 230);
+    gsap
+      .timeline({ onComplete: () => scrap.remove() })
+      .to(scrap, { x: Math.cos(angle) * speed, duration: 1.15, ease: "power2.out" }, 0)
+      .to(scrap, { y: Math.sin(angle) * speed, duration: 0.42, ease: "power2.out" }, 0)
+      .to(scrap, { y: `+=${gsap.utils.random(160, 280)}`, duration: 0.8, ease: "power2.in" }, 0.42)
+      .to(scrap, { rotation: gsap.utils.random(-540, 540), duration: 1.2, ease: "none" }, 0)
+      .to(scrap, { opacity: 0, duration: 0.3 }, 0.92);
+  }
+}
+
+/** Copies the address and answers with a rubber stamp and a burst of scraps. */
+function CopyEmailButton({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const timer = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      // Clipboard blocked (insecure context or denied): the mailto link still works.
+      return;
+    }
+    setCopied(true);
+    paperBurst(buttonRef.current);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 2400);
+  };
+
+  return (
+    <>
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={copy}
+        className={copied ? "copy-email is-copied" : "copy-email"}
+        data-cursor="Copy"
+      >
+        <span>{copied ? "Copied" : "Copy email"}</span>
+        <span className="copy-stamp" aria-hidden="true">
+          Copied ✓
+        </span>
+      </button>
+      <span className="sr-only" role="status">
+        {copied ? "Email address copied to the clipboard" : ""}
+      </span>
+    </>
+  );
+}
 
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -53,6 +135,12 @@ export function Contact() {
                   <span>{contact.email}</span>
                   <ArrowIcon />
                 </a>
+              ) : null}
+
+              {contact.email ? (
+                <span data-rv-item>
+                  <CopyEmailButton email={contact.email} />
+                </span>
               ) : primaryLink ? (
                 <a
                   ref={primaryLinkRef}

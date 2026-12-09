@@ -48,6 +48,19 @@ export type LogEntry = {
   detail: string;
 };
 
+/** A draggable paper sticker on the hero's pinboard (desktop only). */
+export type Sticker = {
+  text: string;
+  /** Paper colour, mapped to a class in styles.refresh.css. */
+  tone: "acid" | "coral" | "signal" | "ink" | "paper";
+  /** Starting spot: left as a % of the hero frame, top in rem. */
+  left: number;
+  top: number;
+  /** Resting rotation, in degrees. */
+  rotate: number;
+  round?: boolean;
+};
+
 export type ToolkitRow = {
   label: string;
   items: readonly string[];
@@ -76,6 +89,12 @@ export const portfolio = {
     eyebrow: "Computer Science student · Coding since 2021, building products since 2026",
     line: "I build small products end to end, and I *put them online* instead of letting them sit in a folder.",
     bio: "I'm a first-year CSE student at AKGEC, mostly self-taught. I got into this because writing a program that does something felt like a small magic trick. Still does.",
+    stickers: [
+      { text: "Ships > starts", tone: "acid", left: 55, top: 11.5, rotate: -7 },
+      { text: "Hello ✳", tone: "signal", left: 71, top: 9, rotate: 9, round: true },
+      { text: "Learns in public", tone: "ink", left: 64, top: 19, rotate: 4 },
+      { text: "Made in Gorakhpur", tone: "paper", left: 79, top: 17, rotate: -5 },
+    ] satisfies Sticker[],
     meta: [
       { label: "Course", value: "B.Tech CSE '30" },
       { label: "Status", value: "Open to internships & collaborations" },

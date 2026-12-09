@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
 
 import { portfolio } from "@/data/portfolio";
 import { About } from "@/components/portfolio/About";
@@ -13,6 +14,7 @@ import { Nav } from "@/components/portfolio/Nav";
 import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { Toolkit } from "@/components/portfolio/Toolkit";
 import { Work } from "@/components/portfolio/Work";
+import { sayHello } from "@/lib/hello";
 
 const SITE_URL = "https://piyushx17.vercel.app";
 
@@ -71,6 +73,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Portfolio() {
+  useEffect(() => sayHello(), []);
+
   return (
     <>
       <SmoothScroll />
