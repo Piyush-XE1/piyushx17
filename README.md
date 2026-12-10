@@ -72,8 +72,5 @@ typecheck rather than accumulating.
 - **Two stylesheets.** `styles.css` carries the Tailwind theme, tokens and base layer;
   `styles.refresh.css` is the editorial visual system and loads second. Reducing the duplication
   between them is the largest remaining refactor.
-- `README-lovable` history: this project is connected to
-  [Lovable](https://lovable.dev/projects/6a1e60e7-44f1-4078-a029-0f16bc67556c), which syncs from the
-  connected branch. Avoid rewriting published git history.
 
 **Live:** https://piyushx17.vercel.app
