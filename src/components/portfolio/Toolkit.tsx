@@ -1,77 +1,63 @@
-import { useRef } from "react";
-
 import { portfolio } from "@/data/portfolio";
-import { useReveals } from "@/lib/motion";
-import { ArrowIcon } from "./ArrowIcon";
-import { KineticHeading } from "./KineticHeading";
-import { SectionHead } from "./SectionHead";
+import { Doodle, Note, Title } from "./Ink";
 
+/** Tilts for the paper tags, cycled so no two neighbours lean the same way. */
+const TILTS = [-3, 2, -1, 3, -2, 1, -2.5];
+
+/**
+ * Each tool is a little paper tag. They're tossed onto the page when the row
+ * scrolls in and straighten up under the cursor.
+ */
 export function Toolkit() {
-  const sectionRef = useRef<HTMLElement>(null);
-  useReveals(sectionRef);
+  const { toolkit } = portfolio;
 
   return (
-    <section
-      id="toolkit"
-      ref={sectionRef}
-      aria-labelledby="toolkit-heading"
-      className="section-pad toolkit-section"
-    >
-      <div className="frame">
-        <SectionHead
-          label={portfolio.toolkit.label}
-          note={portfolio.toolkit.note}
-          className="section-head-space"
-        />
+    <section id="toolkit" aria-labelledby="toolkit-heading" className="section toolkit">
+      <div className="wrap">
+        <Note>
+          {toolkit.note}
+          <Doodle kind="arrow" className="note-arrow" />
+        </Note>
+        <Title id="toolkit-heading" text={toolkit.heading} />
 
-        <div className="toolkit-heading-row">
-          <KineticHeading
-            id="toolkit-heading"
-            text={portfolio.toolkit.heading}
-            className="section-title max-w-[10ch]"
-          />
-          <p className="toolkit-index-note meta" data-rv="fade">
-            No ratings,
-            <br />
-            no percentages.
-            <br />
-            Just what I open.
-          </p>
-        </div>
-
-        <dl className="toolkit-list" data-rv="stagger">
-          {portfolio.toolkit.rows.map((row, rowIndex) => (
-            <div key={row.label} className="toolkit-row" data-rv-item>
-              <span className="toolkit-row-number" aria-hidden="true">
-                {String(rowIndex + 1).padStart(2, "0")}
-              </span>
-              <dt>{row.label}</dt>
-              <dd>
-                <ul>
-                  {row.items.map((item) => (
-                    <li key={item}>
-                      <span className="tool-item">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
+        <div className="shelf">
+          {toolkit.rows.map((row, rowIndex) => (
+            <div key={row.label} className="shelf-row" data-reveal>
+              <h3 className="shelf-label">{row.label}</h3>
+              <ul className="tags">
+                {row.items.map((item, index) => (
+                  <li
+                    key={item}
+                    className={(index + rowIndex) % 4 === 0 ? "tag is-marked" : "tag"}
+                    style={
+                      {
+                        "--i": index,
+                        "--r": `${TILTS[(index + rowIndex * 2) % TILTS.length]}deg`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-        </dl>
-
-        <div className="toolkit-practice" data-rv="fade">
-          <p className="toolkit-practice-label">Practice profiles</p>
-          <ul>
-            {portfolio.toolkit.practice.map((profile) => (
-              <li key={profile.label}>
-                <a href={profile.href} target="_blank" rel="noreferrer noopener">
-                  {profile.label}
-                  <ArrowIcon />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
+
+        <p className="practice" data-reveal>
+          <span className="practice-label">where I practise</span>
+          {toolkit.practice.map((profile) => (
+            <a
+              key={profile.label}
+              href={profile.href}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="pen-link"
+            >
+              {profile.label} ↗
+            </a>
+          ))}
+        </p>
       </div>
     </section>
   );

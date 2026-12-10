@@ -1,94 +1,38 @@
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef } from "react";
 
 import { portfolio } from "@/data/portfolio";
-import { bootGsap, hasFinePointer, prefersReducedMotion } from "@/lib/motion";
+import { usePauseOffscreen } from "@/lib/motion";
+import { Doodle } from "./Ink";
 
-function MarqueeSet({ hidden = false }: { hidden?: boolean }) {
+function Run({ hidden = false }: { hidden?: boolean }) {
   return (
-    <div className="marquee-set" aria-hidden={hidden || undefined}>
-      {portfolio.marquee.map((item, index) => (
-        <span
-          key={`${item}-${index}`}
-          className={index % 2 ? "marquee-item is-outline" : "marquee-item"}
-        >
-          <span className="marquee-glyph" aria-hidden="true">
-            ✦
-          </span>
+    <ul className="ribbon-run" aria-hidden={hidden || undefined}>
+      {portfolio.marquee.map((item) => (
+        <li key={item} className="ribbon-item">
           {item}
-        </span>
+          <Doodle kind="star" className="ribbon-star" />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
 /**
- * A duplicated track keeps the loop seamless. With JS it is driven by GSAP so
- * scrolling speeds it up and it eases back to rest. Without JS, CSS owns the
- * loop; operating-system reduced-motion preferences leave the track still.
+ * One ink band across the page. It loops with a CSS keyframe on transform,
+ * which runs on the compositor, and pauses while it's off screen.
  */
 export function Marquee() {
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || !bootGsap() || prefersReducedMotion()) return;
-
-    const loop = gsap.to(track, {
-      xPercent: -50,
-      duration: 34,
-      ease: "none",
-      repeat: -1,
-    });
-
-    // Scroll velocity nudges the timeScale up; it decays back to 1 smoothly.
-    let velocity = 0;
-    const trigger = ScrollTrigger.create({
-      start: 0,
-      end: "max",
-      onUpdate: (self) => {
-        velocity = self.getVelocity();
-      },
-    });
-
-    let pausedByHover = false;
-    let speed = 1;
-    const tick = () => {
-      const target = pausedByHover ? 0 : 1 + Math.min(Math.abs(velocity) / 1400, 5);
-      speed += (target - speed) * 0.08;
-      velocity *= 0.92;
-      loop.timeScale(speed);
-    };
-    gsap.ticker.add(tick);
-
-    const onEnter = () => {
-      if (hasFinePointer()) pausedByHover = true;
-    };
-    const onLeave = () => {
-      pausedByHover = false;
-    };
-    const host = track.parentElement;
-    host?.addEventListener("pointerenter", onEnter);
-    host?.addEventListener("pointerleave", onLeave);
-
-    return () => {
-      gsap.ticker.remove(tick);
-      host?.removeEventListener("pointerenter", onEnter);
-      host?.removeEventListener("pointerleave", onLeave);
-      trigger.kill();
-      loop.kill();
-      gsap.set(track, { clearProps: "transform" });
-    };
-  }, []);
+  const bandRef = useRef<HTMLDivElement>(null);
+  usePauseOffscreen(bandRef);
 
   return (
-    <section className="marquee" aria-label="Portfolio themes">
-      <p className="sr-only">{portfolio.marquee.join(", ")}</p>
-      <div ref={trackRef} className="marquee-track" aria-hidden="true">
-        <MarqueeSet hidden />
-        <MarqueeSet hidden />
+    <div ref={bandRef} className="ribbon-wrap">
+      <div className="ribbon">
+        <div className="ribbon-track">
+          <Run />
+          <Run hidden />
+        </div>
       </div>
-    </section>
+    </div>
   );
 }

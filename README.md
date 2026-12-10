@@ -1,34 +1,39 @@
 # Piyush Yadav — Portfolio
 
-A typography-first developer portfolio with the energy of a cut-and-paste print zine: oversized
-display type, serif interruptions, highlighter colours, paper scraps and asymmetric project spreads.
-Built with TanStack Start, React 19, Tailwind CSS v4, GSAP ScrollTrigger and Lenis.
+A student's notebook for a developer portfolio. Off-white paper, black ink for print, a blue
+ballpoint for everything written by hand, and one marigold highlighter. Built with TanStack Start
+and React 19, with no animation library: every movement is CSS.
 
 ## Design system
 
-- **Palette:** warm ivory `oklch(0.963 0.013 87)`, deep ink `oklch(0.19 0.006 80)`, cobalt
-  `oklch(0.48 0.23 264)`, acid-lime highlighter, paprika-coral marks, muted ink and hairlines.
-- **Typography:** Bebas Neue for loud condensed display, Instrument Serif for expressive italic
-  interruptions, Space Grotesk for body and navigation, and local IBM Plex Mono for precise labels.
-- **Layout:** a 1400px folio grid, fluid page gutters, split oversize wordmark, stamp-like section
-  labels, cut-paper fact notes, asymmetric project spreads and outlined marquee type.
+- **Colours:** paper `#f6f2e9`, ink `#16171a`, ballpoint blue `#2340d8`, marigold `#ffb81c`.
+  Dark sections are the same ink, flipped. Nothing else.
+- **Type:** Bricolage Grotesque for print, Caveat for the pen.
+- **Hand-made bits:** doodles (`<Doodle>`) are SVG strokes with `pathLength="1"`, so one
+  dash-offset transition draws any of them. `*asterisks*` in the copy become a highlighter stroke
+  (`.hl`) or a handwritten word (`.pen`).
 
 ## Motion
 
-All motion is defined in `src/lib/motion.ts` — one easing curve, three durations, and a set of
-declarative primitives:
+Only `transform` (`translate` / `rotate` / `scale`) and `opacity` animate, so the compositor runs
+it off the main thread and it stays smooth on mid-range phones. No blend modes, filters, backdrop
+blur, smooth-scroll library or scroll-linked script. Scrolling is native.
 
-| Primitive | Behaviour |
-| --- | --- |
-| `useReveals` | Declarative scroll reveals. Tag an element with `data-rv="mask" / "fade" / "rule" / "image" / "stagger"` |
-| `KineticHeading` | Splits display headings into per-word clip masks that rise in, then counter-drift against the scroll |
-| `DotField` | Canvas-2D field of dots that ripples around the cursor, behind the About section |
-| `useTilt` / `useMagnetic` | Pointer-driven 3D lean and magnetic pull, fine pointers only |
-| `SmoothScroll` | Lenis inertia scroll driven by GSAP's ticker so scroll and tweens share one clock |
+| Piece    | Behaviour                                                                                                                                                       |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero     | The name rises out of a mask, "hi, I'm" is written in with an arrow, the highlighter sweeps, the sticky note drops. CSS keyframes, so it plays from first paint |
+| Reveals  | `useRevealObserver` adds `.is-in` to `[data-reveal]` once; the stylesheet decides what that looks like                                                          |
+| Headings | Printed words fade up, then the handwritten word is written in                                                                                                  |
+| Ribbon   | One ink band on a CSS loop, paused while off screen                                                                                                             |
+| Work     | Taped polaroids that settle into place; straighten and lift on hover                                                                                            |
+| Journey  | A ruled notebook page, written line by line; the latest year gets circled                                                                                       |
+| Toolkit  | Paper tags tossed onto the page, straightening under the cursor                                                                                                 |
+| Contact  | A postcard; "Copy email" answers with a rubber stamp and paper scraps                                                                                           |
+| Footer   | The signature writes itself                                                                                                                                     |
+| Stickers | Draggable stickers beside the name (wide screens with a mouse)                                                                                                  |
 
-Reduced motion is handled at three levels: the `prefers-reduced-motion` media query, a `.js` class
-on `<html>` so nothing is hidden when JS never mounts, and a `useMotionTier()` hook that returns
-`"reduced"` so components can skip animation setup entirely.
+Reduced motion turns all of it off. Hidden starting states only apply under `html.js`, so nothing is
+trapped invisible without JavaScript.
 
 ## Content
 
@@ -42,7 +47,7 @@ The single-page route keeps the portfolio flow:
 
 1. Navigation
 2. Hero
-3. Marquee
+3. Ribbon
 4. About
 5. Selected work
 6. Journey
@@ -69,8 +74,9 @@ typecheck rather than accumulating.
 
 - **No backend.** This is a static content site. The unused Supabase client and its migration were
   removed; contact is by email and WhatsApp.
-- **Two stylesheets.** `styles.css` carries the Tailwind theme, tokens and base layer;
-  `styles.refresh.css` is the editorial visual system and loads second. Reducing the duplication
-  between them is the largest remaining refactor.
+- **One stylesheet.** `src/styles.css` holds the whole design system, section by section.
+- `README-lovable` history: this project is connected to
+  [Lovable](https://lovable.dev/projects/6a1e60e7-44f1-4078-a029-0f16bc67556c), which syncs from the
+  connected branch. Avoid rewriting published git history.
 
 **Live:** https://piyushx17.vercel.app

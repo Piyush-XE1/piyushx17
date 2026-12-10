@@ -1,23 +1,16 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
-import gsap from "gsap";
-import { CustomEase } from "gsap/CustomEase";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, type RefObject } from "react";
 
 /* ============================================================================
- *  MOTION SYSTEM
+ *  MOTION
  *  --------------------------------------------------------------------------
- *  One easing, three durations, everything else is composition.
+ *  The page moves with CSS only: transitions and keyframes on transform and
+ *  opacity, which the browser hands to the compositor, so they stay smooth on
+ *  a mid-range phone even while the main thread is busy. Scrolling is native.
  *
- *  Easing   cubic-bezier(0.22, 1, 0.36, 1) — as a CSS token (--ease-px) and as
- *           a registered GSAP CustomEase ("px"), so CSS and JS motion match.
- *  Durations 0.6s (fast) / 0.8s (base) / 1.1s (slow). Nothing longer.
+ *  Script's only job is to say *when*: an IntersectionObserver adds .is-in to
+ *  anything tagged data-reveal the first time it scrolls into view, and the
+ *  stylesheet decides what that looks like.
  * ==========================================================================*/
-
-export const EASE_NAME = "px";
-/** CustomEase takes control points, not a cubic-bezier() string. */
-const EASE_POINTS = "0.22, 1, 0.36, 1";
-export const DUR = { fast: 0.6, base: 0.8, slow: 1.1 } as const;
-const MAGNET_PULL = 12;
 
 declare global {
   interface Window {
@@ -26,335 +19,71 @@ declare global {
   }
 }
 
-let booted = false;
-
-/** Registers plugins + easing once, on the client only. */
-export function bootGsap(): boolean {
-  if (booted) return true;
-  if (typeof window === "undefined") return false;
-  gsap.registerPlugin(ScrollTrigger, CustomEase);
-  CustomEase.create(EASE_NAME, EASE_POINTS);
-  gsap.defaults({ ease: EASE_NAME, duration: DUR.base });
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  booted = true;
-  return true;
-}
-
 /** matchMedia with a guard: SSR and any odd webview without it stay safe. */
-export function mediaQuery(query: string): MediaQueryList | null {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return null;
-  return window.matchMedia(query);
-}
-
 export function mediaMatches(query: string): boolean {
-  return mediaQuery(query)?.matches ?? false;
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  return window.matchMedia(query).matches;
 }
 
 export function prefersReducedMotion(): boolean {
   return mediaMatches("(prefers-reduced-motion: reduce)");
 }
 
-export function hasFinePointer(): boolean {
-  return mediaMatches("(pointer: fine)");
-}
-
-/** "full" = motion allowed. "reduced" = respect the OS preference, stay still. */
-export function useMotionTier(): "full" | "reduced" {
-  const [tier, setTier] = useState<"full" | "reduced">("full");
-
+/**
+ * Adds .is-in to every [data-reveal] element as it enters the viewport.
+ * Hidden starting states only apply under html.js (see the boot script in
+ * __root.tsx), so with no script, or reduced motion, everything is visible.
+ */
+export function useRevealObserver() {
   useEffect(() => {
-    const mq = mediaQuery("(prefers-reduced-motion: reduce)");
-    if (!mq) return;
-    const sync = () => setTier(mq.matches ? "reduced" : "full");
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  return tier;
-}
-
-/** True once we know the device has a mouse/trackpad (never on touch). */
-export function useFinePointer(): boolean {
-  const [fine, setFine] = useState(false);
-
-  useEffect(() => {
-    const mq = mediaQuery("(pointer: fine)");
-    if (!mq) return;
-    const sync = () => setFine(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  return fine;
-}
-
-/* ============================================================================
- *  REVEALS
- *  Declarative: tag an element, get the behaviour.
- *    data-rv="mask"  → children animate up from behind a clipping mask
- *    data-rv="fade"  → opacity only (never a fade-up; masks carry the text)
- *    data-rv="rule"  → hairline draws itself left to right
- *  ScrollTrigger "once" so nothing replays and nothing fights the user.
- * ==========================================================================*/
-
-export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true) {
-  useEffect(() => {
-    const root = scope.current;
-    if (!root || !enabled) return;
-    if (!bootGsap() || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      root.querySelectorAll<HTMLElement>('[data-rv="mask"]').forEach((el) => {
-        const inner = el.querySelectorAll<HTMLElement>(".rv-inner");
-        if (!inner.length) return;
-        gsap.fromTo(
-          inner,
-          { yPercent: 115, y: 0 },
-          {
-            yPercent: 0,
-            y: 0,
-            duration: DUR.slow,
-            stagger: 0.07,
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-          },
-        );
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="fade"]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 20 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: DUR.base,
-            delay: Number(el.dataset.rvDelay ?? 0),
-            scrollTrigger: { trigger: el, start: "top 94%", once: true },
-          },
-        );
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="stagger"]').forEach((group) => {
-        const items = group.querySelectorAll<HTMLElement>("[data-rv-item]");
-        if (!items.length) return;
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: DUR.base,
-            stagger: 0.08,
-            scrollTrigger: { trigger: group, start: "top 90%", once: true },
-          },
-        );
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="image"]').forEach((frame) => {
-        const image = frame.querySelector<HTMLElement>(".project-image");
-        const timeline = gsap.timeline({
-          scrollTrigger: { trigger: frame, start: "top 90%", once: true },
+    window.__pxMounted = true;
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (!targets.length) return;
+    if (typeof IntersectionObserver === "undefined" || prefersReducedMotion()) {
+      targets.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
         });
-        timeline.fromTo(
-          frame,
-          { clipPath: "inset(0 0 100% 0)" },
-          { clipPath: "inset(0 0 0% 0)", duration: DUR.slow },
-        );
-        if (image) {
-          timeline.fromTo(image, { scale: 1.06 }, { scale: 1, duration: DUR.slow }, 0);
-        }
-      });
-
-      root.querySelectorAll<HTMLElement>('[data-rv="rule"]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: DUR.slow,
-            scrollTrigger: { trigger: el, start: "top 97%", once: true },
-          },
-        );
-      });
-    }, root);
-
-    return () => ctx.revert();
-  }, [scope, enabled]);
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0 },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 }
 
-/* ============================================================================
- *  MAGNETIC PULL — max 12px, eased, fine pointers only.
- * ==========================================================================*/
-
-export function useMagnetic<T extends HTMLElement>(
-  enabled: boolean,
-  max: number = MAGNET_PULL,
-): RefObject<T | null> {
-  const ref = useRef<T>(null);
-
+/** Pauses an element's CSS animations while it is off screen. */
+export function usePauseOffscreen(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
-    if (!el || !enabled || !bootGsap() || prefersReducedMotion()) return;
-    if (!hasFinePointer()) return;
-
-    const setX = gsap.quickTo(el, "x", { duration: 0.7, ease: EASE_NAME });
-    const setY = gsap.quickTo(el, "y", { duration: 0.7, ease: EASE_NAME });
-
-    const onMove = (event: PointerEvent) => {
-      const rect = el.getBoundingClientRect();
-      const dx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-      const dy = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
-      setX(Math.max(-1, Math.min(1, dx)) * max);
-      setY(Math.max(-1, Math.min(1, dy)) * max);
-    };
-    const onLeave = () => {
-      setX(0);
-      setY(0);
-    };
-
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    el.addEventListener("blur", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-      el.removeEventListener("blur", onLeave);
-      gsap.killTweensOf(el);
-      gsap.set(el, { clearProps: "transform" });
-    };
-  }, [enabled, max]);
-
-  return ref;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      el.classList.toggle("is-paused", !entry.isIntersecting);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ref]);
 }
 
-/* ============================================================================
- *  INTRO HANDSHAKE
- *  The intro overlay tells the hero when to start. Also carries the
- *  "plays once per session" flag.
- * ==========================================================================*/
-
-const SESSION_KEY = "px:intro-played";
-
-export function introHasPlayed(): boolean {
-  try {
-    return window.sessionStorage.getItem(SESSION_KEY) === "1";
-  } catch {
-    return false;
-  }
+function scrollBehavior(): ScrollBehavior {
+  return prefersReducedMotion() ? "auto" : "smooth";
 }
 
-export function markIntroPlayed() {
-  try {
-    window.sessionStorage.setItem(SESSION_KEY, "1");
-  } catch {
-    /* private mode — the intro simply replays next load */
-  }
-}
-
-let finished = false;
-
-export function finishIntro() {
-  if (finished) return;
-  finished = true;
-  markIntroPlayed();
-}
-
-export function introIsDone(): boolean {
-  return finished;
-}
-
-/* ============================================================================
- *  SCROLL API — Lenis is created once, sections talk to it through this.
- * ==========================================================================*/
-
-type LenisLike = {
-  scrollTo: (
-    target: number | string | HTMLElement,
-    options?: { duration?: number; offset?: number; immediate?: boolean },
-  ) => void;
-  stop: () => void;
-  start: () => void;
-  destroy: () => void;
-};
-
-export const scrollApi: { lenis: LenisLike | null } = { lenis: null };
-
+/** Sections carry scroll-margin-top in CSS, so the fixed nav never covers them. */
 export function scrollToId(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (scrollApi.lenis) {
-    // The masthead is position: static — it scrolls away — so sections must
-    // land flush at the viewport top. There is no fixed header to clear.
-    scrollApi.lenis.scrollTo(el, { duration: DUR.slow, offset: 0 });
-    return;
-  }
-  el.scrollIntoView({
-    behavior: prefersReducedMotion() ? "auto" : "smooth",
-    block: "start",
-  });
+  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
 }
 
 export function scrollToTop() {
-  if (scrollApi.lenis) {
-    scrollApi.lenis.scrollTo(0, { duration: DUR.slow });
-    return;
-  }
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  window.scrollTo({ top: 0, behavior: scrollBehavior() });
 }
 
 export function lockScroll(locked: boolean) {
-  if (scrollApi.lenis) {
-    if (locked) scrollApi.lenis.stop();
-    else scrollApi.lenis.start();
-    return;
-  }
-  // no Lenis (reduced motion): fall back to plain overflow
-  document.body.style.overflow = locked ? "hidden" : "";
-}
-
-/* ============================================================================
- *  TILT — a restrained 3D lean toward the pointer, plus a light sheen that
- *  follows it. Fine pointers only, and skipped for reduced-motion preferences.
- * ==========================================================================*/
-
-export function useTilt<T extends HTMLElement>(enabled: boolean, max = 4): RefObject<T | null> {
-  const ref = useRef<T>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !enabled || !bootGsap() || prefersReducedMotion() || !hasFinePointer()) return;
-
-    const rotateX = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: EASE_NAME });
-    const rotateY = gsap.quickTo(el, "rotationY", { duration: 0.6, ease: EASE_NAME });
-
-    const onMove = (event: PointerEvent) => {
-      const rect = el.getBoundingClientRect();
-      const px = (event.clientX - rect.left) / rect.width;
-      const py = (event.clientY - rect.top) / rect.height;
-      el.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
-      el.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
-      rotateY((px - 0.5) * max * 2);
-      rotateX(-(py - 0.5) * max * 2);
-    };
-
-    const onLeave = () => {
-      rotateX(0);
-      rotateY(0);
-      el.style.removeProperty("--sheen-x");
-      el.style.removeProperty("--sheen-y");
-    };
-
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-      gsap.killTweensOf(el, "rotationX,rotationY");
-      gsap.set(el, { clearProps: "rotationX,rotationY" });
-    };
-  }, [enabled, max]);
-
-  return ref;
+  document.documentElement.classList.toggle("is-locked", locked);
 }
