@@ -1,12 +1,11 @@
 import { Outlet, Link, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
 import { HeadContent, Scripts } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import bricolage from "../assets/fonts/bricolage-grotesque.woff2?url";
 import caveat from "../assets/fonts/caveat.woff2?url";
 import appCss from "../styles.css?url";
 import { portfolio } from "../data/portfolio";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 /**
  * Boot script: marks the document as JS-capable so reveal animations can start
@@ -37,12 +36,8 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
+function ErrorComponent({ reset }: { reset: () => void }) {
   const router = useRouter();
-
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="wrap status-page">

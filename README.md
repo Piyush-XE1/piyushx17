@@ -72,12 +72,16 @@ Reusable components live in `src/components/portfolio/`; routing is in `src/rout
 ## Development
 
 ```sh
-npm install
-npm run dev        # vite dev on :8080
-npm run typecheck  # tsc --noEmit
-npm run lint       # eslint
-npm run build      # production build
+bun install
+bun run dev        # vite dev on :8080
+bun run typecheck  # tsc --noEmit
+bun run lint       # eslint
+bun run build      # production build
+bun run preview    # serve that build on :3000
 ```
+
+The build is plain Vite, TanStack Start and Nitro (`vite.config.ts`). Nitro detects Vercel and builds
+for it; anywhere else it produces a Node server in `.output`, so the site can be hosted elsewhere.
 
 `tsconfig` runs with `noUnusedLocals` and `noUnusedParameters` enabled, so dead code fails the
 typecheck rather than accumulating.
@@ -87,8 +91,5 @@ typecheck rather than accumulating.
 - **No backend.** This is a static content site. The unused Supabase client and its migration were
   removed; contact is by email and WhatsApp.
 - **One stylesheet.** `src/styles.css` holds the whole design system, section by section.
-- `README-lovable` history: this project is connected to
-  [Lovable](https://lovable.dev/projects/6a1e60e7-44f1-4078-a029-0f16bc67556c), which syncs from the
-  connected branch. Avoid rewriting published git history.
 
 **Live:** https://piyushx17.vercel.app
