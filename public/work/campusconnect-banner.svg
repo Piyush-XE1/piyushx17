@@ -1,4 +1,4 @@
-<svg
+<svg id="play"
   xmlns="http://www.w3.org/2000/svg"
   viewBox="200 65 1200 750"
   role="img"
@@ -9,9 +9,11 @@
     A dark graphite square scanner screen with concentric white curved lines, crosshairs and a quiet
     radar sweep.
   </desc>
+  <!-- still by default; loaded as banner.svg#play it plays once -->
   <style>
-    .sweep { transform-origin: 800px 440px; animation: sweep 6s linear infinite; }
-    .blip { animation: blip 6s linear infinite; }
+    .sweep { transform-origin: 800px 440px; }
+    svg:target .sweep { animation: sweep 6s linear 1; }
+    svg:target .blip { animation: blip 6s linear 1; }
     @keyframes sweep { to { transform: rotate(360deg); } }
     @keyframes blip { 0%, 80%, 100% { opacity: 0.25; } 90% { opacity: 1; } }
     @media (prefers-reduced-motion:reduce){*{animation:none!important}}

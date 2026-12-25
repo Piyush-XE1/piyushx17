@@ -111,46 +111,48 @@ export function Contact() {
           text={`${contact.headline.lead} *${contact.headline.emphasis}*`}
         />
 
-        <div className="postcard" data-reveal data-tilt>
-          <div className="postcard-message">
-            <p className="postcard-text">{contact.body}</p>
-            <p className="postcard-sign">— {identity.firstName}</p>
-          </div>
+        <div className="contact-desk">
+          <div className="postcard" data-reveal data-tilt>
+            <div className="postcard-message">
+              <p className="postcard-text">{contact.body}</p>
+              <p className="postcard-sign">— {identity.firstName}</p>
+            </div>
 
-          <div className="postcard-address">
-            <span className="postage" aria-hidden="true">
-              <span>{identity.monogram}</span>
-            </span>
+            <div className="postcard-address">
+              <span className="postage" aria-hidden="true">
+                <span>{identity.monogram}</span>
+              </span>
 
-            <p className="postcard-to">to: you</p>
-            <a href={`mailto:${contact.email}`} className="postcard-email">
-              {contact.email}
-            </a>
-            <div className="postcard-actions">
-              <CopyEmailButton email={contact.email} />
-              {contact.whatsapp ? (
-                <a
-                  href={contact.whatsapp}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="pen-link"
-                >
-                  WhatsApp ↗
-                </a>
-              ) : null}
+              <p className="postcard-to">to: you</p>
+              <a href={`mailto:${contact.email}`} className="postcard-email">
+                {contact.email}
+              </a>
+              <div className="postcard-actions">
+                <CopyEmailButton email={contact.email} />
+                {contact.whatsapp ? (
+                  <a
+                    href={contact.whatsapp}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="pen-link"
+                  >
+                    WhatsApp ↗
+                  </a>
+                ) : null}
+              </div>
             </div>
           </div>
-        </div>
 
-        <ul className="socials" data-reveal>
-          {contact.links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} target="_blank" rel="noreferrer noopener" className="pen-link">
-                {link.label} ↗
-              </a>
-            </li>
-          ))}
-        </ul>
+          <ul className="socials" data-reveal>
+            {contact.links.map((link, index) => (
+              <li key={link.label} style={{ "--i": index } as React.CSSProperties}>
+                <a href={link.href} target="_blank" rel="noreferrer noopener" className="pen-link">
+                  {link.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-<svg
+<svg id="play"
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 1600 1000"
   width="1600"
@@ -11,11 +11,12 @@
     A camera viewfinder frame with four corner brackets, an aperture of overlapping blades, and a
     cobalt focus box, on a deep graphite field.
   </desc>
+  <!-- still by default; loaded as banner.svg#play it plays once -->
   <style>
-    .blades { animation: turn 7s ease-in-out infinite; }
-    .hole { animation: stop 7s ease-in-out infinite; }
-    .focus { animation: focus 7s ease-in-out infinite; }
-    .rec { animation: rec 1.6s steps(1) infinite; }
+    svg:target .blades { animation: turn 7s ease-in-out 1; }
+    svg:target .hole { animation: stop 7s ease-in-out 1; }
+    svg:target .focus { animation: focus 7s ease-in-out 1; }
+    svg:target .rec { animation: rec 1.6s steps(1) 4; }
     @keyframes turn { 45%, 60% { transform: rotate(60deg); } }
     @keyframes stop { 45%, 60% { transform: scale(0.35); } }
     @keyframes focus { 45%, 60% { transform: scale(0.8); } }

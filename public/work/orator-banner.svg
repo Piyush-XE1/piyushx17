@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
   <title id="title">Orator neon-wave banner</title>
   <desc id="desc">A glowing amber orb sends out nested orange and cyan crescent waves across a deep black field, echoing the Orator logo.</desc>
+  <!-- still by default; loaded as banner.svg#play it plays once -->
   <style>
-    .wave { animation: wave 3s ease-in-out infinite; }
+    svg:target .wave { animation: wave 3s ease-in-out 2; }
     @keyframes wave { 45% { opacity: 0.35; } }
     @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>

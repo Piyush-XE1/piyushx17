@@ -1,6 +1,21 @@
 @import "tailwindcss" source(none);
 @source "../src";
 
+/* Self-hosted, Latin only: no third-party request stands before first paint. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./assets/fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("./assets/fonts/caveat.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+
 /* ============================================================================
  *  NOTEBOOK — design system
  *  --------------------------------------------------------------------------
@@ -414,6 +429,10 @@ img {
   stroke-width: 3;
   stroke-linejoin: round;
   stroke-linecap: round;
+}
+
+[data-scene].is-paused :is(.plane, .night-stars path) {
+  animation-play-state: paused;
 }
 
 @keyframes hover-drift {
@@ -1408,8 +1427,8 @@ img {
 .ribbon {
   position: relative;
   z-index: 1;
-  width: 104%;
-  margin-left: -2%;
+  width: 116%;
+  margin-left: -8%;
   overflow: clip;
   padding-block: 1.05rem;
   background: var(--ink);
@@ -1765,6 +1784,9 @@ img {
 }
 
 .polaroid-caption {
+  /* above the sheen, which would wash the text out */
+  position: relative;
+  z-index: 1;
   padding: 1.1rem 0.35rem 0;
 }
 
@@ -2580,6 +2602,70 @@ img {
   }
 }
 
+/* wide screens: the links are luggage labels tied beside the postcard */
+@media (min-width: 80rem) {
+  .contact-desk {
+    display: grid;
+    grid-template-columns: minmax(0, 62rem) 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .socials {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+    margin: 0;
+  }
+
+  .socials li {
+    position: relative;
+    rotate: calc((var(--i) - 1) * 3deg - 2deg);
+    transform-origin: 0 50%;
+    transition: rotate 0.5s var(--ease-back);
+  }
+
+  .socials li:nth-child(2) {
+    margin-left: 1.4rem;
+  }
+
+  .socials li:hover {
+    rotate: 0deg;
+  }
+
+  .contact .socials .pen-link {
+    padding: 0.7rem 1.4rem 0.75rem 3rem;
+    background: var(--marigold);
+    clip-path: polygon(1.3rem 0, 100% 0, 100% 100%, 1.3rem 100%, 0 70%, 0 30%);
+    color: var(--ink);
+    font-size: 1.75rem;
+  }
+
+  .contact .socials li:nth-child(2) .pen-link {
+    background: var(--blue);
+    color: var(--white);
+  }
+
+  .contact .socials li:nth-child(3) .pen-link {
+    background: var(--white);
+  }
+
+  /* the eyelet */
+  .socials li::after {
+    content: "";
+    position: absolute;
+    left: 1.15rem;
+    top: 50%;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid var(--ink-2);
+    border-radius: 50%;
+    background: var(--ink);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+}
+
 @media (min-width: 52rem) {
   .postcard {
     grid-template-columns: 1.1fr 1fr;
@@ -2700,6 +2786,65 @@ img {
 
 .status-link {
   background-color: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+ *  Depth on scroll. Browser-driven timelines on transform alone, so no script
+ *  runs and browsers without support simply show the page at rest.
+ * -------------------------------------------------------------------------*/
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-line {
+      animation: slide-out linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+      --slide: -5%;
+    }
+
+    .hero-line-2 {
+      --slide: 5%;
+    }
+
+    .ribbon {
+      --slide: 5%;
+      animation: slide-across linear both;
+      animation-timeline: view();
+    }
+
+    .ribbon-back {
+      --slide: -5%;
+    }
+
+    .sketch,
+    .night-sky {
+      animation: float-past linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(var(--slide));
+  }
+}
+
+@keyframes slide-across {
+  from {
+    transform: translateX(calc(var(--slide) * -1));
+  }
+  to {
+    transform: translateX(var(--slide));
+  }
+}
+
+@keyframes float-past {
+  from {
+    transform: translateY(2.25rem);
+  }
+  to {
+    transform: translateY(-2.25rem);
+  }
 }
 
 /* ---------------------------------------------------------------------------

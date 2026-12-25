@@ -1,4 +1,4 @@
-<svg
+<svg id="play"
   xmlns="http://www.w3.org/2000/svg"
   viewBox="80 60 1440 900"
   width="1600"
@@ -11,9 +11,11 @@
     A pair of offset rounded squares that suggest a donor-to-recipient connection, joined by a
     dotted line and a crimson droplet, on a deep graphite field.
   </desc>
+  <!-- still by default; loaded as banner.svg#play it plays once -->
   <style>
-    .drop { transform-origin: 800px 530px; animation: beat 1.8s ease-in-out infinite; }
-    .flow { animation: flow 1.4s linear infinite; }
+    .drop { transform-origin: 800px 530px; }
+    svg:target .drop { animation: beat 1.8s ease-in-out 3; }
+    svg:target .flow { animation: flow 1.4s linear 4; }
     @keyframes beat { 0%, 45%, 100% { transform: none; } 12% { transform: scale(1.1); } 24% { transform: scale(0.98); } 34% { transform: scale(1.05); } }
     @keyframes flow { to { stroke-dashoffset: -44; } }
     @media (prefers-reduced-motion:reduce){*{animation:none!important}}

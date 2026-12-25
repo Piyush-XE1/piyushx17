@@ -57,7 +57,7 @@ export function PlaneShape() {
 /** The plane in the hero: it flies in on load, then hangs on the breeze. */
 export function HeroPlane() {
   return (
-    <div className="hero-plane" aria-hidden="true">
+    <div className="hero-plane" aria-hidden="true" data-scene>
       <svg viewBox="0 0 260 130" className="hero-plane-trail" focusable="false">
         <path d="M4 118C44 126 92 116 104 84S84 34 66 52S84 100 132 88S196 58 222 44" />
       </svg>
@@ -205,7 +205,7 @@ export function PencilCup() {
 /** Night sky over the contact section, crossed by the plane. */
 export function NightFlight() {
   return (
-    <div className="night" aria-hidden="true" data-reveal>
+    <div className="night" aria-hidden="true" data-reveal data-scene>
       <svg viewBox="0 0 640 420" className="night-sky" focusable="false">
         <g className="night-stars">
           <path d="M70 60V84M58 72H82M61 63L79 81M79 63L61 81" />

@@ -24,6 +24,8 @@ export type Project = {
   repository: string;
   /** Project banner in /public: a real asset or an editorial vector banner. */
   image: string;
+  /** Optional 720px-wide copy of a photographic banner, for phones. */
+  imageSmall?: string;
   imageAlt: string;
 };
 
@@ -157,6 +159,7 @@ export const portfolio = {
         link: "https://thewanderingnomads.in/",
         repository: "",
         image: "/work/wandering-nomads.webp",
+        imageSmall: "/work/wandering-nomads-720.webp",
         imageAlt:
           "The Wandering Nomads black hiking wordmark on a white paper label over a Himalayan trek photograph",
       },

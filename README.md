@@ -9,20 +9,25 @@ and React 19, with no animation library: every movement is CSS.
 - **Colours:** paper `#f6f2e9`, ink `#16171a`, ballpoint blue `#2340d8`, marigold `#ffb81c`.
   Dark sections are the same ink, flipped; the toolkit is a blueprint in the ballpoint blue.
   Nothing else.
-- **Type:** Bricolage Grotesque for print, Caveat for the pen.
+- **Type:** Bricolage Grotesque for print, Caveat for the pen. Both are self-hosted in
+  `src/assets/fonts`, subset to Latin; a character outside it falls back to a system font.
 - **Hand-made bits:** doodles (`<Doodle>`) are SVG strokes with `pathLength="1"`, so one
   dash-offset transition draws any of them. `*asterisks*` in the copy become a highlighter stroke
   (`.hl`) or a handwritten word (`.pen`).
 - **Illustrations:** `Sketches.tsx` holds every drawing in one language, a ballpoint outline with a
   marigold block slightly out of register. It also generates the torn paper edges.
-- **Project art:** the SVG banners in `public/work` animate themselves and stop for reduced motion.
+- **Project art:** the SVG banners in `public/work` are still until loaded as
+  `banner.svg#play`, then play one short cycle. `useLiveArt` plays one at a time: the print under the
+  mouse, or on touch the one mid-screen.
 
 ## Motion
 
 Anything that loops animates only `transform` or `opacity`, so the compositor runs it off the main
 thread and it stays smooth on mid-range phones. Strokes and wipes (`stroke-dashoffset`, `clip-path`)
 play once. No blend modes, backdrop blur, smooth-scroll library or scroll-linked script. Scrolling is
-native. The page's own script only runs while a mouse is moving.
+native. The page's own script only runs while a mouse is moving. Depth on scroll (the name parting,
+ribbons sliding, sketches floating) uses native CSS scroll timelines, and looping scenes pause off
+screen, so a page at rest does no work.
 
 | Piece    | Behaviour                                                                                                                                 |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |

@@ -143,3 +143,68 @@ export function scrollToTop() {
 export function lockScroll(locked: boolean) {
   document.documentElement.classList.toggle("is-locked", locked);
 }
+
+/**
+ * Project banners are still drawings that move only when loaded as
+ * `banner.svg#play`. An animated image repaints every frame, so just one plays
+ * at a time, for one short cycle: the print under the mouse, or on touch the one mid-screen.
+ */
+export function useLiveArt(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const board = ref.current;
+    if (!board || prefersReducedMotion()) return;
+    const artOf = (print: Element | null) =>
+      print?.querySelector<HTMLImageElement>("img[data-art]") ?? null;
+    let playing: HTMLImageElement | null = null;
+
+    const play = (image: HTMLImageElement | null) => {
+      if (image === playing) return;
+      if (playing) playing.src = playing.src.split("#")[0];
+      playing = image;
+      if (image) image.src = `${image.src.split("#")[0]}#play`;
+    };
+
+    if (mediaMatches("(hover: hover) and (pointer: fine)")) {
+      const onOver = (event: PointerEvent) =>
+        play(artOf(event.target instanceof Element ? event.target.closest("article") : null));
+      const onLeave = () => play(null);
+      board.addEventListener("pointerover", onOver);
+      board.addEventListener("pointerleave", onLeave);
+      return () => {
+        board.removeEventListener("pointerover", onOver);
+        board.removeEventListener("pointerleave", onLeave);
+        play(null);
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const image = artOf(entry.target);
+          if (entry.isIntersecting) play(image);
+          else if (image && image === playing) play(null);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    board.querySelectorAll("article").forEach((print) => observer.observe(print));
+    return () => {
+      observer.disconnect();
+      play(null);
+    };
+  }, [ref]);
+}
+
+/** Holds the looping scenes (planes, stars) still while they're off screen. */
+export function usePauseScenes() {
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-paused", !entry.isIntersecting);
+      });
+    });
+    document.querySelectorAll("[data-scene]").forEach((scene) => observer.observe(scene));
+    return () => observer.disconnect();
+  }, []);
+}
