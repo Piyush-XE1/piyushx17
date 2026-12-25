@@ -11,7 +11,7 @@ import { Nav } from "@/components/portfolio/Nav";
 import { Toolkit } from "@/components/portfolio/Toolkit";
 import { Work } from "@/components/portfolio/Work";
 import { sayHello } from "@/lib/hello";
-import { useRevealObserver } from "@/lib/motion";
+import { usePauseScenes, useRevealObserver, useTilt } from "@/lib/motion";
 
 const SITE_URL = "https://piyushx17.vercel.app";
 
@@ -72,6 +72,8 @@ export const Route = createFileRoute("/")({
 function Portfolio() {
   useEffect(() => sayHello(), []);
   useRevealObserver();
+  useTilt();
+  usePauseScenes();
 
   return (
     <>

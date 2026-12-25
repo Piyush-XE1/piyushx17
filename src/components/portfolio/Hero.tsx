@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { portfolio } from "@/data/portfolio";
 import { withAccent } from "@/lib/text";
 import { Doodle } from "./Ink";
+import { InkTrail } from "./InkTrail";
+import { HeroPlane } from "./Sketches";
 import { HeroStickers } from "./Stickers";
 
 /** Local time in India, so a visitor can tell whether he's likely awake. */
@@ -30,7 +32,8 @@ function LiveClock() {
 }
 
 /**
- * The opening spread. Everything here animates with CSS keyframes that start
+ * The opening spread: the name is sketched in ballpoint between ruled guides,
+ * then inked over the top. Everything here animates with CSS keyframes that start
  * on first paint, so the intro plays before the app has even hydrated.
  */
 export function Hero() {
@@ -40,6 +43,7 @@ export function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-title" className="hero">
+      <InkTrail />
       <div className="wrap hero-inner">
         <p className="hero-hi" aria-hidden="true">
           hi, I'm
@@ -49,13 +53,13 @@ export function Hero() {
         <h1 id="hero-title" className="hero-name">
           <span className="sr-only">{identity.name}</span>
           <span className="hero-line" aria-hidden="true">
+            <span className="hero-sketch" data-text={identity.firstName} />
             <span className="hero-word">{identity.firstName}</span>
           </span>
           <span className="hero-line hero-line-2" aria-hidden="true">
-            <span className="hero-word">
-              {identity.lastName}
-              <span className="hero-dot">.</span>
-            </span>
+            <span className="hero-sketch" data-text={identity.lastName} />
+            <span className="hero-word">{identity.lastName}</span>
+            <span className="hero-dot">.</span>
           </span>
         </h1>
 
@@ -70,6 +74,7 @@ export function Hero() {
         </div>
 
         <LiveClock />
+        <HeroPlane />
         <HeroStickers />
       </div>
     </section>

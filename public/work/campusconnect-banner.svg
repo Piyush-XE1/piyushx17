@@ -1,6 +1,6 @@
-<svg
+<svg id="play"
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 1600 1000"
+  viewBox="200 65 1200 750"
   role="img"
   aria-labelledby="title desc"
 >
@@ -9,6 +9,15 @@
     A dark graphite square scanner screen with concentric white curved lines, crosshairs and a quiet
     radar sweep.
   </desc>
+  <!-- still by default; loaded as banner.svg#play it plays once -->
+  <style>
+    .sweep { transform-origin: 800px 440px; }
+    svg:target .sweep { animation: sweep 6s linear 1; }
+    svg:target .blip { animation: blip 6s linear 1; }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+    @keyframes blip { 0%, 80%, 100% { opacity: 0.25; } 90% { opacity: 1; } }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
   <defs>
     <pattern id="scanlines" width="640" height="9" patternUnits="userSpaceOnUse">
       <path d="M0 .5H640" stroke="#f5f2eb" stroke-opacity=".045" />
@@ -82,16 +91,14 @@
       stroke-opacity=".84"
       stroke-width="3"
     />
-    <path d="M800 440 1010 310" stroke-opacity=".82" stroke-width="2" />
-    <path d="M800 440 1050 440" stroke-opacity=".24" stroke-width="1" stroke-dasharray="5 8" />
+        <path d="M800 440 1050 440" stroke-opacity=".24" stroke-width="1" stroke-dasharray="5 8" />
   </g>
 
-  <path
-    d="M800 440 1008 311A245 245 0 0 1 1045 440Z"
-    fill="#f5f2eb"
-    fill-opacity=".055"
-    clip-path="url(#screen-clip)"
-  />
+  <!-- radar sweep -->
+  <g class="sweep" fill="#f5f2eb">
+    <path d="M800 440L1048.9 400.6A252 252 0 0 1 1052.0 440.0Z" fill-opacity="0.34" /><path d="M800 440L1039.7 362.1A252 252 0 0 1 1048.9 400.6Z" fill-opacity="0.30" /><path d="M800 440L1024.5 325.6A252 252 0 0 1 1039.7 362.1Z" fill-opacity="0.26" /><path d="M800 440L1003.9 291.9A252 252 0 0 1 1024.5 325.6Z" fill-opacity="0.22" /><path d="M800 440L978.2 261.8A252 252 0 0 1 1003.9 291.9Z" fill-opacity="0.18" /><path d="M800 440L948.1 236.1A252 252 0 0 1 978.2 261.8Z" fill-opacity="0.14" /><path d="M800 440L914.4 215.5A252 252 0 0 1 948.1 236.1Z" fill-opacity="0.10" /><path d="M800 440L877.9 200.3A252 252 0 0 1 914.4 215.5Z" fill-opacity="0.06" />
+    <path d="M800 440H1052" stroke="#f5f2eb" stroke-width="4" />
+  </g>
   <circle cx="800" cy="440" r="8" fill="#f5f2eb" />
   <circle
     cx="800"
@@ -103,9 +110,9 @@
     stroke-width="1"
   />
   <g fill="#f5f2eb" opacity=".78">
-    <circle cx="930" cy="373" r="4" />
-    <circle cx="672" cy="536" r="3" />
-    <circle cx="899" cy="568" r="3" />
+    <circle class="blip" cx="930" cy="373" r="11" />
+    <circle class="blip" style="animation-delay:-2.6s" cx="672" cy="536" r="9" />
+    <circle class="blip" style="animation-delay:-4.3s" cx="899" cy="568" r="9" />
   </g>
 
   <g fill="none" stroke="#f5f2eb" stroke-opacity=".32" stroke-width="2">

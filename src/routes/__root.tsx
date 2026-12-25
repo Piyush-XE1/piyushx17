@@ -2,6 +2,8 @@ import { Outlet, Link, createRootRouteWithContext, useRouter } from "@tanstack/r
 import { HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import bricolage from "../assets/fonts/bricolage-grotesque.woff2?url";
+import caveat from "../assets/fonts/caveat.woff2?url";
 import appCss from "../styles.css?url";
 import { portfolio } from "../data/portfolio";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -77,16 +79,14 @@ export const Route = createRootRouteWithContext<object>()({
       { name: "theme-color", content: "#F6F2E9" },
     ],
     links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@500..700&display=swap",
-      },
+      // both faces are on screen from the first frame, so fetch them with the CSS
+      ...[bricolage, caveat].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "alternate icon", href: "/favicon.ico", type: "image/x-icon" },

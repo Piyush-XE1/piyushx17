@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<svg id="play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
   <title id="title">Orator neon-wave banner</title>
   <desc id="desc">A glowing amber orb sends out nested orange and cyan crescent waves across a deep black field, echoing the Orator logo.</desc>
+  <!-- still by default; loaded as banner.svg#play it plays once -->
+  <style>
+    svg:target .wave { animation: wave 3s ease-in-out 2; }
+    @keyframes wave { 45% { opacity: 0.35; } }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
   <defs>
     <radialGradient id="field-glow" cx="58%" cy="50%" r="48%">
       <stop offset="0" stop-color="#071923" stop-opacity=".92"/>
@@ -64,11 +70,11 @@
   <circle cx="535" cy="500" r="34" fill="url(#amber-light)" filter="url(#fine-glow)"/>
 
   <path d="M592 345C696 356 757 411 760 493C763 575 711 641 592 657C636 615 654 560 653 499C652 438 633 384 592 345Z"
-    fill="url(#inner-wave)" stroke="#ffd45b" stroke-opacity=".9" stroke-width="2" filter="url(#amber-glow)"/>
+    class="wave" style="animation-delay:-3s" fill="url(#inner-wave)" stroke="#ffd45b" stroke-opacity=".9" stroke-width="2" filter="url(#amber-glow)"/>
   <path d="M665 253C832 265 923 360 929 494C935 628 843 728 665 747C734 677 773 594 772 500C771 405 732 320 665 253Z"
-    fill="url(#cyan-wave)" stroke="#6bfaff" stroke-opacity=".88" stroke-width="2" filter="url(#cyan-glow)"/>
+    class="wave" style="animation-delay:-2.75s" fill="url(#cyan-wave)" stroke="#6bfaff" stroke-opacity=".88" stroke-width="2" filter="url(#cyan-glow)"/>
   <path d="M804 143C1015 199 1129 326 1136 493C1143 660 1035 795 804 857C905 769 951 638 950 500C949 360 904 231 804 143Z"
-    fill="url(#outer-wave)" stroke="#ff9b42" stroke-opacity=".86" stroke-width="2" filter="url(#outer-glow)"/>
+    class="wave" style="animation-delay:-2.5s" fill="url(#outer-wave)" stroke="#ff9b42" stroke-opacity=".86" stroke-width="2" filter="url(#outer-glow)"/>
 
   <g fill="none" stroke="#d6f5f4" stroke-opacity=".28" stroke-width="1">
     <path d="M510 930h90m400 0h90"/>

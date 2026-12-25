@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { portfolio } from "@/data/portfolio";
 import { prefersReducedMotion, scrollToTop } from "@/lib/motion";
+import { Title } from "./Ink";
+import { NightFlight, TornEdge } from "./Sketches";
 
 const SCRAP_COLOURS = ["#2340d8", "#ffb81c", "#16171a", "#f6f2e9"];
 const random = (min: number, max: number) => min + Math.random() * (max - min);
@@ -100,51 +102,57 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="section contact">
+      <TornEdge variant={2} />
+      <NightFlight />
       <div className="wrap">
-        <h2 id="contact-heading" className="title contact-title" data-reveal>
-          {contact.headline.lead} <em className="pen">{contact.headline.emphasis}</em>
-        </h2>
+        <Title
+          id="contact-heading"
+          className="contact-title"
+          text={`${contact.headline.lead} *${contact.headline.emphasis}*`}
+        />
 
-        <div className="postcard" data-reveal>
-          <div className="postcard-message">
-            <p className="postcard-text">{contact.body}</p>
-            <p className="postcard-sign">— {identity.firstName}</p>
-          </div>
+        <div className="contact-desk">
+          <div className="postcard" data-reveal data-tilt>
+            <div className="postcard-message">
+              <p className="postcard-text">{contact.body}</p>
+              <p className="postcard-sign">— {identity.firstName}</p>
+            </div>
 
-          <div className="postcard-address">
-            <span className="postage" aria-hidden="true">
-              <span>{identity.monogram}</span>
-            </span>
+            <div className="postcard-address">
+              <span className="postage" aria-hidden="true">
+                <span>{identity.monogram}</span>
+              </span>
 
-            <p className="postcard-to">to: you</p>
-            <a href={`mailto:${contact.email}`} className="postcard-email">
-              {contact.email}
-            </a>
-            <div className="postcard-actions">
-              <CopyEmailButton email={contact.email} />
-              {contact.whatsapp ? (
-                <a
-                  href={contact.whatsapp}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="pen-link"
-                >
-                  WhatsApp ↗
-                </a>
-              ) : null}
+              <p className="postcard-to">to: you</p>
+              <a href={`mailto:${contact.email}`} className="postcard-email">
+                {contact.email}
+              </a>
+              <div className="postcard-actions">
+                <CopyEmailButton email={contact.email} />
+                {contact.whatsapp ? (
+                  <a
+                    href={contact.whatsapp}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="pen-link"
+                  >
+                    WhatsApp ↗
+                  </a>
+                ) : null}
+              </div>
             </div>
           </div>
-        </div>
 
-        <ul className="socials" data-reveal>
-          {contact.links.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} target="_blank" rel="noreferrer noopener" className="pen-link">
-                {link.label} ↗
-              </a>
-            </li>
-          ))}
-        </ul>
+          <ul className="socials" data-reveal>
+            {contact.links.map((link, index) => (
+              <li key={link.label} style={{ "--i": index } as React.CSSProperties}>
+                <a href={link.href} target="_blank" rel="noreferrer noopener" className="pen-link">
+                  {link.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

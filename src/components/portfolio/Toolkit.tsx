@@ -1,5 +1,6 @@
 import { portfolio } from "@/data/portfolio";
 import { Doodle, Note, Title } from "./Ink";
+import { PencilCup, TornEdge } from "./Sketches";
 
 /** Tilts for the paper tags, cycled so no two neighbours lean the same way. */
 const TILTS = [-3, 2, -1, 3, -2, 1, -2.5];
@@ -13,12 +14,18 @@ export function Toolkit() {
 
   return (
     <section id="toolkit" aria-labelledby="toolkit-heading" className="section toolkit">
+      <TornEdge variant={1} />
       <div className="wrap">
-        <Note>
-          {toolkit.note}
-          <Doodle kind="arrow" className="note-arrow" />
-        </Note>
-        <Title id="toolkit-heading" text={toolkit.heading} />
+        <div className="section-head">
+          <div>
+            <Note>
+              {toolkit.note}
+              <Doodle kind="arrow" className="note-arrow" />
+            </Note>
+            <Title id="toolkit-heading" text={toolkit.heading} />
+          </div>
+          <PencilCup />
+        </div>
 
         <div className="shelf">
           {toolkit.rows.map((row, rowIndex) => (

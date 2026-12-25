@@ -1,5 +1,9 @@
+import { useRef } from "react";
+
 import { portfolio, type Project } from "@/data/portfolio";
+import { useLiveArt } from "@/lib/motion";
 import { Doodle, Note, Title } from "./Ink";
+import { Camera } from "./Sketches";
 
 /** Resting tilt of each print, in degrees: scattered, never in a grid. */
 const TILTS = [-2.2, 1.6, 1.1, -1.4, -0.8, 2];
@@ -14,6 +18,7 @@ function Polaroid({ project, index }: { project: Project; index: number }) {
     <article
       className="polaroid"
       data-reveal
+      data-tilt
       aria-labelledby={`project-${index}`}
       style={{ "--r": `${TILTS[index % TILTS.length]}deg` } as React.CSSProperties}
     >
@@ -21,10 +26,15 @@ function Polaroid({ project, index }: { project: Project; index: number }) {
       <div className="polaroid-photo">
         <img
           src={project.image}
+          srcSet={
+            project.imageSmall ? `${project.imageSmall} 720w, ${project.image} 1200w` : undefined
+          }
+          sizes="(min-width: 80rem) 48rem, (min-width: 48rem) 45vw, 90vw"
+          data-art={project.image.endsWith(".svg") ? "" : undefined}
           alt={project.imageAlt}
           width={1200}
           height={750}
-          loading={index < 2 ? "eager" : "lazy"}
+          loading="lazy"
           decoding="async"
         />
         {project.stage ? (
@@ -69,17 +79,24 @@ function Polaroid({ project, index }: { project: Project; index: number }) {
 
 export function Work() {
   const { work } = portfolio;
+  const boardRef = useRef<HTMLDivElement>(null);
+  useLiveArt(boardRef);
 
   return (
     <section id="work" aria-labelledby="work-heading" className="section work">
       <div className="wrap">
-        <Note>
-          {work.intro}
-          <Doodle kind="arrow" className="note-arrow" />
-        </Note>
-        <Title id="work-heading" text={work.heading} />
+        <div className="section-head">
+          <div>
+            <Note>
+              {work.intro}
+              <Doodle kind="arrow" className="note-arrow" />
+            </Note>
+            <Title id="work-heading" text={work.heading} />
+          </div>
+          <Camera />
+        </div>
 
-        <div className="board">
+        <div ref={boardRef} className="board">
           {work.projects.map((project, index) => (
             <Polaroid key={project.title} project={project} index={index} />
           ))}

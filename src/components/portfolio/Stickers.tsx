@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { portfolio } from "@/data/portfolio";
 import { prefersReducedMotion } from "@/lib/motion";
+import { Laptop } from "./Sketches";
 
 /**
- * A pinboard of paper stickers in the hero that visitors can peel off and move.
+ * A laptop lid covered in stickers that visitors can peel off and move.
  *
  * Purely decorative (aria-hidden, never focusable) and shown only on wide
- * screens with a fine pointer, where the right side of the name has room.
+ * screens, where the right side of the name has room.
  * Positions live in CSS custom properties, so dragging never re-renders React:
  * --dx/--dy carry the offset, --tilt leans the paper into the direction of
  * travel, and the stylesheet eases it flat again on release.
@@ -115,6 +116,7 @@ export function HeroStickers() {
 
   return (
     <div ref={layerRef} className="sticker-layer" aria-hidden="true">
+      <Laptop />
       {portfolio.hero.stickers.map((sticker) => (
         <span
           key={sticker.text}

@@ -24,6 +24,8 @@ export type Project = {
   repository: string;
   /** Project banner in /public: a real asset or an editorial vector banner. */
   image: string;
+  /** Optional 720px-wide copy of a photographic banner, for phones. */
+  imageSmall?: string;
   imageAlt: string;
 };
 
@@ -33,12 +35,12 @@ export type LogEntry = {
   detail: string;
 };
 
-/** A draggable paper sticker on the hero's pinboard (desktop only). */
+/** A draggable paper sticker on the hero's laptop lid (wide screens only). */
 export type Sticker = {
   text: string;
   /** Paper colour, mapped to a .sticker-* class in styles.css. */
   tone: "marigold" | "blue" | "ink" | "paper";
-  /** Starting spot, as percentages of the empty strip right of the name. */
+  /** Starting spot, as percentages of the laptop drawing. */
   left: number;
   top: number;
   /** Resting rotation, in degrees. */
@@ -73,9 +75,9 @@ export const portfolio = {
     line: "I build small products end to end, and I *put them online* instead of letting them sit in a folder.",
     bio: "I'm a first-year CSE student at AKGEC, mostly self-taught. I got into this because writing a program that does something felt like a small magic trick. Still does.",
     stickers: [
-      { text: "Ships > starts", tone: "marigold", left: 2, top: 17, rotate: -7 },
-      { text: "Hello ✳", tone: "blue", left: 58, top: 20, rotate: 9, round: true },
-      { text: "Learns in public", tone: "ink", left: 22, top: 40, rotate: 4 },
+      { text: "Ships > starts", tone: "marigold", left: 11, top: 13, rotate: -7 },
+      { text: "Hello ✳", tone: "blue", left: 65, top: 22, rotate: 9, round: true },
+      { text: "Learns in public", tone: "ink", left: 15, top: 55, rotate: 4 },
     ] satisfies Sticker[],
     meta: [
       { label: "Course", value: "B.Tech CSE '30" },
@@ -97,7 +99,7 @@ export const portfolio = {
     note: "The person behind the screen",
     heading: "Learning *through* the work.",
     /** One short paragraph; *asterisks* get a highlighter stroke. */
-    lede: "Most of what I know came from building things badly, then fixing them. No pile of certificates, just six projects, *a few of which people actually use.*",
+    lede: "Most of what I know came from building things badly, then fixing them. No pile of certificates, just six projects, *two of which people actually use.*",
     facts: [
       { label: "College", value: "AKGEC, Ghaziabad" },
       { label: "Degree", value: "B.Tech, Computer Science" },
@@ -134,7 +136,7 @@ export const portfolio = {
         {
           year: "2026",
           title: "Picked it back up",
-          detail: "Started CSE at AKGEC and shipped six projects.",
+          detail: "Started CSE at AKGEC and built six projects.",
         },
       ] satisfies LogEntry[],
     },
@@ -157,6 +159,7 @@ export const portfolio = {
         link: "https://thewanderingnomads.in/",
         repository: "",
         image: "/work/wandering-nomads.webp",
+        imageSmall: "/work/wandering-nomads-720.webp",
         imageAlt:
           "The Wandering Nomads black hiking wordmark on a white paper label over a Himalayan trek photograph",
       },
@@ -172,6 +175,30 @@ export const portfolio = {
         repository: "https://github.com/Piyush-XE1/skillsync-os",
         image: "/work/skillsync-os.webp",
         imageAlt: "SkillSync OS S-shaped product logo fitted to a dark banner",
+      },
+      {
+        art: "05",
+        title: "Heal Connect",
+        year: "2026",
+        stage: "Prototype",
+        description:
+          "Matches blood and platelet donors with nearby requests, without ever publishing an address or phone number.",
+        stack: [
+          "TypeScript",
+          "Supabase Postgres",
+          "Row-Level Security",
+          "TanStack Start",
+          "React",
+          "Email & Google Auth",
+          "Zod",
+          "Vitest",
+          "PWA",
+        ],
+        link: "",
+        repository: "https://github.com/Piyush-XE1/heal-connect",
+        image: "/work/heal-connect-banner.svg",
+        imageAlt:
+          "Two offset rounded squares labelled donor and recipient, joined by a crimson droplet on a dotted line over a graphite grid",
       },
       {
         art: "06",
@@ -214,30 +241,6 @@ export const portfolio = {
         imageAlt:
           "A glowing amber orb with orange and cyan crescent waves, echoing the Orator logo",
       },
-      {
-        art: "05",
-        title: "Heal Connect",
-        year: "2026",
-        stage: "Prototype",
-        description:
-          "Matches blood and platelet donors with nearby requests, without ever publishing an address or phone number.",
-        stack: [
-          "TanStack Start",
-          "React",
-          "TypeScript",
-          "Supabase Postgres",
-          "Row-Level Security",
-          "Email & Google Auth",
-          "Zod",
-          "Vitest",
-          "PWA",
-        ],
-        link: "",
-        repository: "https://github.com/Piyush-XE1/heal-connect",
-        image: "/work/heal-connect-banner.svg",
-        imageAlt:
-          "Two offset rounded squares labelled donor and recipient, joined by a crimson droplet on a dotted line over a graphite grid",
-      },
     ] satisfies Project[],
   },
 
@@ -248,7 +251,11 @@ export const portfolio = {
     rows: [
       {
         label: "Languages & web",
-        items: ["C", "Python", "Java", "C++", "HTML", "CSS", "JavaScript"],
+        items: ["C", "Python", "Java", "C++", "HTML", "CSS", "JavaScript", "TypeScript"],
+      },
+      {
+        label: "Frameworks & data",
+        items: ["React", "TanStack Start", "Supabase", "Vitest"],
       },
       {
         label: "AI workflow",
@@ -258,16 +265,6 @@ export const portfolio = {
           "AI-Assisted Development",
           "Rapid Prototyping",
           "Git and GitHub",
-        ],
-      },
-      {
-        label: "How I work",
-        items: [
-          "Fast Iteration",
-          "Product Thinking",
-          "Problem Solving",
-          "Self-Directed Learning",
-          "Experimentation",
         ],
       },
     ] satisfies ToolkitRow[],
