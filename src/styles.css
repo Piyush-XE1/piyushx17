@@ -1769,6 +1769,7 @@ img {
   padding: 0.28rem 0.55rem;
   border: 2px solid currentColor;
   border-radius: 4px;
+  background: var(--ink);
   color: var(--white);
   font-weight: 800;
   font-size: 0.7rem;
@@ -1777,9 +1778,7 @@ img {
   rotate: -7deg;
 }
 
-/* on ink, so it stays readable over a photograph */
 .stamp.is-live {
-  background: var(--ink);
   color: var(--marigold);
 }
 

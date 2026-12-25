@@ -22,10 +22,10 @@ export type Project = {
   link: string;
   /** Source repository. An empty string is shown as unavailable. */
   repository: string;
-  /** Project banner in /public: a real asset or an editorial vector banner. */
+  /** 1600×1000 banner in /public: real screens of the app, on its own colours. */
   image: string;
-  /** Optional 720px-wide copy of a photographic banner, for phones. */
-  imageSmall?: string;
+  /** 800px-wide copy, for phones and the smaller prints. */
+  imageSmall: string;
   imageAlt: string;
 };
 
@@ -99,7 +99,7 @@ export const portfolio = {
     note: "The person behind the screen",
     heading: "Learning *through* the work.",
     /** One short paragraph; *asterisks* get a highlighter stroke. */
-    lede: "Most of what I know came from building things badly, then fixing them. No pile of certificates, just six projects, *two of which people actually use.*",
+    lede: "Most of what I know came from building things badly, then fixing them. No pile of certificates, just ten projects, *two of which people actually use.*",
     facts: [
       { label: "College", value: "AKGEC, Ghaziabad" },
       { label: "Degree", value: "B.Tech, Computer Science" },
@@ -136,7 +136,7 @@ export const portfolio = {
         {
           year: "2026",
           title: "Picked it back up",
-          detail: "Started CSE at AKGEC and built six projects.",
+          detail: "Started CSE at AKGEC and built ten projects.",
         },
       ] satisfies LogEntry[],
     },
@@ -154,14 +154,14 @@ export const portfolio = {
         year: "2026",
         stage: "Live",
         description:
-          "A travel site for a Himalayan tour operator, with a filterable departures board and WhatsApp booking.",
-        stack: ["Web Development", "Frontend", "UI/UX", "Custom Domain", "Travel"],
+          "A travel site for a small-group tour operator, with trips, WhatsApp booking and a dashboard the owner runs it from.",
+        stack: ["TypeScript", "TanStack Start", "Supabase", "React", "Playwright", "Custom Domain"],
         link: "https://thewanderingnomads.in/",
         repository: "",
         image: "/work/wandering-nomads.webp",
-        imageSmall: "/work/wandering-nomads-720.webp",
+        imageSmall: "/work/wandering-nomads-800.webp",
         imageAlt:
-          "The Wandering Nomads black hiking wordmark on a white paper label over a Himalayan trek photograph",
+          "The Wandering Nomads home page with a group of travellers, beside a Chandratal trip page on a phone",
       },
       {
         art: "01",
@@ -170,11 +170,13 @@ export const portfolio = {
         stage: "Live",
         description:
           "Roadmaps, side projects and habits in one screen, so a plan stops being a buried note.",
-        stack: ["React", "AI-Assisted Development", "Productivity", "EdTech"],
+        stack: ["React", "TypeScript", "Offline-First", "Capacitor Android", "Zustand", "PWA"],
         link: "https://skillsyncos.lovable.app/",
         repository: "https://github.com/Piyush-XE1/skillsync-os",
         image: "/work/skillsync-os.webp",
-        imageAlt: "SkillSync OS S-shaped product logo fitted to a dark banner",
+        imageSmall: "/work/skillsync-os-800.webp",
+        imageAlt:
+          "SkillSync OS dashboard in black and gold on a laptop and a phone, filled with sample data",
       },
       {
         art: "05",
@@ -194,11 +196,27 @@ export const portfolio = {
           "Vitest",
           "PWA",
         ],
-        link: "",
+        link: "https://livora-heal.lovable.app/",
         repository: "https://github.com/Piyush-XE1/heal-connect",
-        image: "/work/heal-connect-banner.svg",
+        image: "/work/heal-connect.webp",
+        imageSmall: "/work/heal-connect-800.webp",
         imageAlt:
-          "Two offset rounded squares labelled donor and recipient, joined by a crimson droplet on a dotted line over a graphite grid",
+          "Heal Connect home page with matched blood requests, beside its emergency guidance on a phone",
+      },
+      {
+        art: "07",
+        title: "The Wishlist",
+        year: "2026",
+        stage: "Released",
+        description:
+          "An Android app for the things you're saving up for. Put money aside and each wish fills with light until it's yours.",
+        stack: ["React", "TypeScript", "Capacitor Android", "Home Screen Widgets", "Local-First"],
+        link: "https://github.com/Piyush-XE1/The-Wishlist/releases/latest",
+        repository: "https://github.com/Piyush-XE1/The-Wishlist",
+        image: "/work/the-wishlist.webp",
+        imageSmall: "/work/the-wishlist-800.webp",
+        imageAlt:
+          "The Wishlist in its golden daylight theme, with wishes on a strip of film, beside the dark theme on a phone",
       },
       {
         art: "06",
@@ -207,39 +225,95 @@ export const portfolio = {
         stage: "Prototype",
         description:
           "Hire photographers and reel makers by occasion, city and budget. Payment waits until you approve the quote.",
-        stack: ["React", "TypeScript", "Two-Sided Marketplace", "Search & Filtering", "UI/UX"],
+        stack: [
+          "React",
+          "TypeScript",
+          "Supabase",
+          "Two-Sided Marketplace",
+          "Search & Filtering",
+          "UI/UX",
+        ],
         link: "https://frameup-sv.lovable.app/",
         repository: "",
-        image: "/work/frameup-banner.svg",
+        image: "/work/frameup.webp",
+        imageSmall: "/work/frameup-800.webp",
         imageAlt:
-          "A camera viewfinder with corner brackets, a coral aperture and a lime focus box over a graphite grid",
+          "FrameUP home page with a search bar over a wedding photograph, beside its project request form on a phone",
       },
       {
-        art: "04",
-        title: "CampusConnect",
-        year: "2026",
-        stage: "Prototype",
-        description: "An early sketch: fests and hackathons from every campus, not just your own.",
-        stack: ["Web Development", "Campus Community", "Event Discovery", "EdTech"],
-        link: "https://campusconnectx.lovable.app/",
-        repository: "",
-        image: "/work/campusconnect-banner.svg",
-        imageAlt:
-          "A dark gray square radar screen with white concentric curved scanner lines for CampusConnect",
-      },
-      {
-        art: "03",
-        title: "Orator",
+        art: "08",
+        title: "AKTU.btech",
         year: "2026",
         stage: "Prototype",
         description:
-          "An experiment in getting people to rehearse out loud instead of reading advice.",
-        stack: ["Web Development", "Communication", "UI/UX"],
-        link: "https://orator-x.lovable.app/",
+          "A study hub for my own degree: syllabus, notes and cheatsheets for 90 AKTU CSE subjects, plus an SGPA calculator.",
+        stack: ["TypeScript", "TanStack Start", "React", "PWA", "Tailwind CSS"],
+        link: "",
         repository: "",
-        image: "/work/orator-banner.svg",
+        image: "/work/aktu-btech.webp",
+        imageSmall: "/work/aktu-btech-800.webp",
         imageAlt:
-          "A glowing amber orb with orange and cyan crescent waves, echoing the Orator logo",
+          "AKTU.btech home page with a map of eight semesters, beside Data Structure notes on a phone",
+      },
+      {
+        art: "04",
+        title: "CampusRadar",
+        year: "2026",
+        stage: "Prototype",
+        description:
+          "Finds hackathons and fests beyond your own campus, and tells you straight away if you're eligible.",
+        stack: ["TypeScript", "TanStack Start", "React", "Event Discovery", "Vitest"],
+        link: "https://campusconnectx.lovable.app/",
+        repository: "",
+        image: "/work/campusradar.webp",
+        imageSmall: "/work/campusradar-800.webp",
+        imageAlt:
+          "CampusRadar map of student events around Delhi, beside a hackathon page showing eligibility on a phone",
+      },
+      {
+        art: "03",
+        title: "Orator-X",
+        year: "2026",
+        stage: "Prototype",
+        description:
+          "Speaking practice on a clock: draw a prompt, record your take, then listen back. Nothing leaves the device.",
+        stack: ["TypeScript", "React", "On-Device Audio", "Capacitor Android"],
+        link: "",
+        repository: "",
+        image: "/work/orator-x.webp",
+        imageSmall: "/work/orator-x-800.webp",
+        imageAlt:
+          "Orator-X practice categories, beside an interview prompt with talking points on a phone",
+      },
+      {
+        art: "09",
+        title: "MetaClean",
+        year: "2026",
+        stage: "Prototype",
+        description:
+          "Shows what a photo gives away, like location and camera details, and strips it out without uploading the image.",
+        stack: ["TypeScript", "React", "PWA", "Capacitor Android", "Privacy"],
+        link: "",
+        repository: "",
+        image: "/work/metaclean.webp",
+        imageSmall: "/work/metaclean-800.webp",
+        imageAlt:
+          "MetaClean home page, beside a photo inspection on a phone listing 33 hidden metadata fields",
+      },
+      {
+        art: "10",
+        title: "LockIMG",
+        year: "2026",
+        stage: "Prototype",
+        description:
+          "Turns a phone into a tracing table: position a diagram, lock it, put paper on top and draw. It won't move.",
+        stack: ["Kotlin", "Native Android", "Custom Views", "No Permissions"],
+        link: "",
+        repository: "",
+        image: "/work/lockimg.webp",
+        imageSmall: "/work/lockimg-800.webp",
+        imageAlt:
+          "LockIMG wordmark beside its doodle of a picture frame held shut by a heart padlock",
       },
     ] satisfies Project[],
   },

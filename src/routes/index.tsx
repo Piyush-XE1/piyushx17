@@ -18,10 +18,10 @@ const SITE_URL = "https://piyushx17.vercel.app";
 const shareTitle = `${portfolio.identity.name} · ${portfolio.identity.role}`;
 
 const description =
-  "Piyush Yadav is a first-year Computer Science student at AKGEC in Ghaziabad. He builds web products end to end, and six of them are on this page.";
+  "Piyush Yadav is a first-year Computer Science student at AKGEC in Ghaziabad. He builds web products end to end, and ten of them are on this page.";
 
 const shareDescription =
-  "First-year CSE student at AKGEC, Ghaziabad. Six projects built end to end, from a blood donation platform to a Himalayan travel site.";
+  "First-year CSE student at AKGEC, Ghaziabad. Ten projects built end to end, from a blood donation platform to a Himalayan travel site.";
 
 /** schema.org Person, so search engines can tie the page to its profiles. */
 const personSchema = {
