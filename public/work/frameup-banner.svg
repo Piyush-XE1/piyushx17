@@ -11,13 +11,21 @@
     A camera viewfinder frame with four corner brackets, an aperture of overlapping blades, and a
     cobalt focus box, on a deep graphite field.
   </desc>
+  <style>
+    .blades { animation: turn 7s ease-in-out infinite; }
+    .hole { animation: stop 7s ease-in-out infinite; }
+    .focus { animation: focus 7s ease-in-out infinite; }
+    .rec { animation: rec 1.6s steps(1) infinite; }
+    @keyframes turn { 45%, 60% { transform: rotate(60deg); } }
+    @keyframes stop { 45%, 60% { transform: scale(0.35); } }
+    @keyframes focus { 45%, 60% { transform: scale(0.8); } }
+    @keyframes rec { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
       <path d="M40 0H0V40" fill="none" stroke="#f5f2eb" stroke-opacity=".05" />
     </pattern>
-    <clipPath id="lens">
-      <circle cx="800" cy="470" r="150" />
-    </clipPath>
   </defs>
 
   <rect width="1600" height="1000" fill="#1d1f21" />
@@ -38,33 +46,18 @@
     <path d="M613 210v560M987 210v560M180 396h1240M180 543h1240" />
   </g>
 
-  <!-- aperture blades -->
-  <g clip-path="url(#lens)">
-    <circle cx="800" cy="470" r="150" fill="#111315" />
-    <g fill="#f05236" fill-opacity=".9">
-      <path d="M800 320l128 74-60 104z" />
-      <path d="M928 394l0 148-120 0z" />
-      <path d="M928 542l-128 74-60-104z" />
-      <path d="M800 616l-128-74 60-104z" />
-      <path d="M672 542v-148h120z" />
-      <path d="M672 394l128-74 60 104z" />
+  <!-- aperture: six blades round a hexagonal opening -->
+  <g transform="translate(800 470)">
+    <circle r="264" fill="#111315" stroke="#f5f2eb" stroke-opacity=".55" stroke-width="5" />
+    <g class="blades">
+      <circle r="230" fill="#f05236" />
+      <path d="M88.0 0.0L64.7 225.5M44.0 76.2L-163.0 168.8M-44.0 76.2L-227.6 -56.8M-88.0 0.0L-64.7 -225.5M-44.0 -76.2L163.0 -168.8M44.0 -76.2L227.6 56.8" stroke="#8e2412" stroke-width="7" fill="none" />
+      <path class="hole" d="M88.0 0.0L44.0 76.2L-44.0 76.2L-88.0 0.0L-44.0 -76.2L44.0 -76.2Z" fill="#1d1f21" stroke="#8e2412" stroke-width="7" stroke-linejoin="round" />
     </g>
-    <circle cx="800" cy="470" r="62" fill="#1d1f21" />
-    <circle cx="800" cy="470" r="62" fill="none" stroke="#f5f2eb" stroke-opacity=".35" stroke-width="3" />
+    <circle r="230" fill="none" stroke="#ffb09d" stroke-opacity=".5" stroke-width="3" />
+    <!-- focus box on the subject -->
+    <path class="focus" d="M-150 -92V-150H-92M92 -150H150V-92M150 92V150H92M-92 150H-150V92" fill="none" stroke="#d8ff43" stroke-width="7" />
   </g>
-  <circle cx="800" cy="470" r="150" fill="none" stroke="#f5f2eb" stroke-opacity=".55" stroke-width="5" />
-
-  <!-- focus box on the subject -->
-  <rect
-    x="726"
-    y="392"
-    width="148"
-    height="156"
-    fill="none"
-    stroke="#d8ff43"
-    stroke-width="3"
-    stroke-dasharray="18 12"
-  />
 
   <!-- exposure marks -->
   <g fill="#f5f2eb" fill-opacity=".45">
@@ -93,9 +86,9 @@
     font-family="'Space Grotesk','Helvetica Neue',Arial,sans-serif"
     font-size="34"
     letter-spacing="9"
-    fill="#2554d7"
+    fill="#d8ff43"
   >
     BOOK THE MOMENT
   </text>
-  <circle cx="1400" cy="876" r="10" fill="#f05236" />
+  <circle class="rec" cx="1400" cy="872" r="16" fill="#f05236" />
 </svg>

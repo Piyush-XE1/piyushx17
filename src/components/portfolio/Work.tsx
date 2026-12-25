@@ -1,5 +1,6 @@
 import { portfolio, type Project } from "@/data/portfolio";
 import { Doodle, Note, Title } from "./Ink";
+import { Camera } from "./Sketches";
 
 /** Resting tilt of each print, in degrees: scattered, never in a grid. */
 const TILTS = [-2.2, 1.6, 1.1, -1.4, -0.8, 2];
@@ -14,6 +15,7 @@ function Polaroid({ project, index }: { project: Project; index: number }) {
     <article
       className="polaroid"
       data-reveal
+      data-tilt
       aria-labelledby={`project-${index}`}
       style={{ "--r": `${TILTS[index % TILTS.length]}deg` } as React.CSSProperties}
     >
@@ -73,11 +75,16 @@ export function Work() {
   return (
     <section id="work" aria-labelledby="work-heading" className="section work">
       <div className="wrap">
-        <Note>
-          {work.intro}
-          <Doodle kind="arrow" className="note-arrow" />
-        </Note>
-        <Title id="work-heading" text={work.heading} />
+        <div className="section-head">
+          <div>
+            <Note>
+              {work.intro}
+              <Doodle kind="arrow" className="note-arrow" />
+            </Note>
+            <Title id="work-heading" text={work.heading} />
+          </div>
+          <Camera />
+        </div>
 
         <div className="board">
           {work.projects.map((project, index) => (

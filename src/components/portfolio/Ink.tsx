@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { withAccent } from "@/lib/text";
+import { inWords } from "@/lib/text";
 
 /* ============================================================================
  *  PEN & PAPER PRIMITIVES
@@ -67,7 +67,8 @@ export function Note({ children, className = "" }: { children: ReactNode; classN
 
 /**
  * A printed section heading with one word written in by hand: the *asterisk*
- * phrase in the copy is set in blue ballpoint and "written" in after the rest.
+ * phrase in the copy is set in ballpoint, "written" in after the rest of the
+ * words have landed, and underlined.
  */
 export function Title({
   text,
@@ -80,7 +81,7 @@ export function Title({
 }) {
   return (
     <h2 id={id} className={`title ${className}`} data-reveal>
-      {withAccent(text, "pen")}
+      {inWords(text, <Doodle kind="underline" className="pen-underline" />)}
     </h2>
   );
 }

@@ -1,8 +1,9 @@
 import { portfolio } from "@/data/portfolio";
 import { Doodle, Note, Title } from "./Ink";
+import { Mountain, TornEdge, YearSketch } from "./Sketches";
 
 /**
- * The journey, written into a ruled notebook: the year in the margin in pen,
+ * The journey, in a ruled notebook whose cover flips open: the year in the margin in pen,
  * one line per year. The latest year gets circled.
  */
 export function Milestones() {
@@ -11,12 +12,18 @@ export function Milestones() {
 
   return (
     <section id="journey" aria-labelledby="journey-heading" className="section journey">
+      <TornEdge variant={0} />
       <div className="wrap">
-        <Note>
-          {log.note}
-          <Doodle kind="arrow" className="note-arrow" />
-        </Note>
-        <Title id="journey-heading" text={log.title} />
+        <div className="section-head">
+          <div>
+            <Note>
+              {log.note}
+              <Doodle kind="arrow" className="note-arrow" />
+            </Note>
+            <Title id="journey-heading" text={log.title} />
+          </div>
+          <Mountain />
+        </div>
 
         <div className="notebook" data-reveal>
           <span className="notebook-rings" aria-hidden="true" />
@@ -41,9 +48,11 @@ export function Milestones() {
                   <h3 className="entry-title">{entry.title}</h3>
                   <p className="entry-detail">{entry.detail}</p>
                 </div>
+                <YearSketch year={entry.year} />
               </li>
             ))}
           </ol>
+          <span className="notebook-cover" aria-hidden="true" />
         </div>
       </div>
     </section>

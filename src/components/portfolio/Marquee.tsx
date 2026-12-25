@@ -18,8 +18,8 @@ function Run({ hidden = false }: { hidden?: boolean }) {
 }
 
 /**
- * One ink band across the page. It loops with a CSS keyframe on transform,
- * which runs on the compositor, and pauses while it's off screen.
+ * Two crossed bands. They loop with a CSS keyframe on transform, which runs on
+ * the compositor, and pause while they're off screen.
  */
 export function Marquee() {
   const bandRef = useRef<HTMLDivElement>(null);
@@ -27,6 +27,13 @@ export function Marquee() {
 
   return (
     <div ref={bandRef} className="ribbon-wrap">
+      {/* a second strip crossing behind, running the other way */}
+      <div className="ribbon ribbon-back" aria-hidden="true">
+        <div className="ribbon-track">
+          <Run hidden />
+          <Run hidden />
+        </div>
+      </div>
       <div className="ribbon">
         <div className="ribbon-track">
           <Run />

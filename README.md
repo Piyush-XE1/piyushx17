@@ -7,30 +7,37 @@ and React 19, with no animation library: every movement is CSS.
 ## Design system
 
 - **Colours:** paper `#f6f2e9`, ink `#16171a`, ballpoint blue `#2340d8`, marigold `#ffb81c`.
-  Dark sections are the same ink, flipped. Nothing else.
+  Dark sections are the same ink, flipped; the toolkit is a blueprint in the ballpoint blue.
+  Nothing else.
 - **Type:** Bricolage Grotesque for print, Caveat for the pen.
 - **Hand-made bits:** doodles (`<Doodle>`) are SVG strokes with `pathLength="1"`, so one
   dash-offset transition draws any of them. `*asterisks*` in the copy become a highlighter stroke
   (`.hl`) or a handwritten word (`.pen`).
+- **Illustrations:** `Sketches.tsx` holds every drawing in one language, a ballpoint outline with a
+  marigold block slightly out of register. It also generates the torn paper edges.
+- **Project art:** the SVG banners in `public/work` animate themselves and stop for reduced motion.
 
 ## Motion
 
-Only `transform` (`translate` / `rotate` / `scale`) and `opacity` animate, so the compositor runs
-it off the main thread and it stays smooth on mid-range phones. No blend modes, filters, backdrop
-blur, smooth-scroll library or scroll-linked script. Scrolling is native.
+Anything that loops animates only `transform` or `opacity`, so the compositor runs it off the main
+thread and it stays smooth on mid-range phones. Strokes and wipes (`stroke-dashoffset`, `clip-path`)
+play once. No blend modes, backdrop blur, smooth-scroll library or scroll-linked script. Scrolling is
+native. The page's own script only runs while a mouse is moving.
 
-| Piece    | Behaviour                                                                                                                                                       |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hero     | The name rises out of a mask, "hi, I'm" is written in with an arrow, the highlighter sweeps, the sticky note drops. CSS keyframes, so it plays from first paint |
-| Reveals  | `useRevealObserver` adds `.is-in` to `[data-reveal]` once; the stylesheet decides what that looks like                                                          |
-| Headings | Printed words fade up, then the handwritten word is written in                                                                                                  |
-| Ribbon   | One ink band on a CSS loop, paused while off screen                                                                                                             |
-| Work     | Taped polaroids that settle into place; straighten and lift on hover                                                                                            |
-| Journey  | A ruled notebook page, written line by line; the latest year gets circled                                                                                       |
-| Toolkit  | Paper tags tossed onto the page, straightening under the cursor                                                                                                 |
-| Contact  | A postcard; "Copy email" answers with a rubber stamp and paper scraps                                                                                           |
-| Footer   | The signature writes itself                                                                                                                                     |
-| Stickers | Draggable stickers beside the name (wide screens with a mouse)                                                                                                  |
+| Piece    | Behaviour                                                                                                                                 |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero     | Guides are ruled, the name is sketched in ballpoint, then inked. A paper plane flies in. The cursor leaves a fading ink line (`InkTrail`) |
+| Stickers | Stuck to a drawn laptop; drag to peel them off, double-click to put one back (wide screens)                                               |
+| Reveals  | `useRevealObserver` adds `.is-in` to `[data-reveal]` once; the stylesheet decides what that looks like                                    |
+| Headings | Words land one by one, then the handwritten word is written in and underlined                                                             |
+| Ribbon   | Two crossed bands on CSS loops, paused while off screen                                                                                   |
+| About    | An ID badge swings in on its lanyard                                                                                                      |
+| Work     | A camera flashes; prints land and develop, then get stamped. `useTilt` leans any `[data-tilt]` card toward the mouse                      |
+| Journey  | The notebook's cover flips open and the page is written line by line, with a margin drawing per year                                      |
+| Toolkit  | Paper tags swing from their holes on a blueprint                                                                                          |
+| Contact  | A plane crosses the night sky to an airmail postcard; "Copy email" answers with a rubber stamp and paper scraps                           |
+| Menu     | On phones, a blot of ink spreads from the button                                                                                          |
+| Footer   | The signature writes itself                                                                                                               |
 
 Reduced motion turns all of it off. Hidden starting states only apply under `html.js`, so nothing is
 trapped invisible without JavaScript.

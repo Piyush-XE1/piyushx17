@@ -33,12 +33,12 @@ export type LogEntry = {
   detail: string;
 };
 
-/** A draggable paper sticker on the hero's pinboard (desktop only). */
+/** A draggable paper sticker on the hero's laptop lid (wide screens only). */
 export type Sticker = {
   text: string;
   /** Paper colour, mapped to a .sticker-* class in styles.css. */
   tone: "marigold" | "blue" | "ink" | "paper";
-  /** Starting spot, as percentages of the empty strip right of the name. */
+  /** Starting spot, as percentages of the laptop drawing. */
   left: number;
   top: number;
   /** Resting rotation, in degrees. */
@@ -73,9 +73,9 @@ export const portfolio = {
     line: "I build small products end to end, and I *put them online* instead of letting them sit in a folder.",
     bio: "I'm a first-year CSE student at AKGEC, mostly self-taught. I got into this because writing a program that does something felt like a small magic trick. Still does.",
     stickers: [
-      { text: "Ships > starts", tone: "marigold", left: 2, top: 17, rotate: -7 },
-      { text: "Hello ✳", tone: "blue", left: 58, top: 20, rotate: 9, round: true },
-      { text: "Learns in public", tone: "ink", left: 22, top: 40, rotate: 4 },
+      { text: "Ships > starts", tone: "marigold", left: 11, top: 13, rotate: -7 },
+      { text: "Hello ✳", tone: "blue", left: 65, top: 22, rotate: 9, round: true },
+      { text: "Learns in public", tone: "ink", left: 15, top: 55, rotate: 4 },
     ] satisfies Sticker[],
     meta: [
       { label: "Course", value: "B.Tech CSE '30" },
