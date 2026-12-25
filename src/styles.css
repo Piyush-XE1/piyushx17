@@ -591,7 +591,6 @@ img {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
   padding-top: clamp(6.5rem, 15vh, 9.5rem);
   padding-bottom: clamp(2rem, 5vh, 3.5rem);
 }
@@ -718,6 +717,12 @@ img {
 }
 
 @media (min-width: 48rem) {
+  /* fill the screen only where there's width for it; on phones the leftover
+     height would open a gap between the name and the intro */
+  .hero-inner {
+    min-height: 100svh;
+  }
+
   .hero-lower {
     grid-template-columns: 1fr auto;
   }
@@ -1104,7 +1109,9 @@ img {
   rotate: -7deg;
 }
 
+/* on ink, so it stays readable over a photograph */
 .stamp.is-live {
+  background: var(--ink);
   color: var(--marigold);
 }
 
